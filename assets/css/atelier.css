@@ -1246,6 +1246,8 @@ main {
   display: block;
   max-width: 100%;
   height: auto;
+  font-family: var(--font-body);
+  color: var(--ink-950);
 }
 
 [data-theme="dark"] .prose .mermaid svg {
@@ -1253,10 +1255,6 @@ main {
 }
 
 /* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */
-.prose .mermaid svg {
-  font-family: var(--font-body);
-  color: var(--ink-950);
-}
 
 .prose .mermaid svg .node rect,
 .prose .mermaid svg .node circle,

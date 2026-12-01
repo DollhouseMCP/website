@@ -30,27 +30,32 @@ def load_yaml(path: pathlib.Path):
         return json.loads(out)
 
 
-def check_data_consistency(errors: list[str]) -> None:
-    products = load_yaml(ROOT / "_data/products.yml")
-    pricing = load_yaml(ROOT / "_data/pricing.yml")
-
-    valid_statuses = set(products.get("statuses", {}).keys())
-    if not valid_statuses:
-        errors.append("_data/products.yml: missing `statuses` definitions")
+def check_discount_percent(
+    label: str, monthly: float, annual: float, declared_pct, errors: list[str]
+) -> None:
+    if monthly <= 0 or declared_pct is None:
         return
+    expected_pct = round((monthly - annual) / monthly * 100)
+    if abs(expected_pct - declared_pct) > 1:
+        errors.append(
+            f"{label}: annual_discount_percent={declared_pct} "
+            f"does not match ({monthly} -> {annual} = {expected_pct}%)"
+        )
 
-    tier_ids: set[str] = set()
-    tier_plan_keys: set[str] = set()
+
+def check_tiers(
+    pricing: dict, valid_statuses: set[str], errors: list[str]
+) -> dict[str, dict]:
     tiers_by_id: dict[str, dict] = {}
+    seen_plan_keys: set[str] = set()
 
     for tier in pricing.get("tiers", []):
         tid = tier.get("id")
         if not tid:
             errors.append("_data/pricing.yml: tier missing `id`")
             continue
-        if tid in tier_ids:
+        if tid in tiers_by_id:
             errors.append(f"_data/pricing.yml: duplicate tier id `{tid}`")
-        tier_ids.add(tid)
         tiers_by_id[tid] = tier
 
         status = tier.get("status")
@@ -62,35 +67,41 @@ def check_data_consistency(errors: list[str]) -> None:
         plan_key = tier.get("plan_key")
         if not plan_key:
             errors.append(f"_data/pricing.yml: tier `{tid}` missing `plan_key`")
-        elif plan_key in tier_plan_keys:
+        elif plan_key in seen_plan_keys:
             errors.append(f"_data/pricing.yml: duplicate tier plan_key `{plan_key}`")
         else:
-            tier_plan_keys.add(plan_key)
+            seen_plan_keys.add(plan_key)
 
-        monthly = tier.get("price_monthly", 0)
-        annual = tier.get("price_annual", 0)
-        declared_pct = tier.get("annual_discount_percent")
-        if monthly > 0 and declared_pct is not None:
-            expected_pct = round((monthly - annual) / monthly * 100)
-            if abs(expected_pct - declared_pct) > 1:
-                errors.append(
-                    f"_data/pricing.yml: tier `{tid}` annual_discount_percent={declared_pct} "
-                    f"does not match ({monthly} -> {annual} = {expected_pct}%)"
-                )
+        check_discount_percent(
+            f"_data/pricing.yml tier `{tid}`",
+            tier.get("price_monthly", 0),
+            tier.get("price_annual", 0),
+            tier.get("annual_discount_percent"),
+            errors,
+        )
 
-    module_ids: set[str] = set()
-    calc_plan_keys: set[str] = set()
-    calc_annual_sum = 0
-    calc_monthly_sum = 0
+    return tiers_by_id
+
+
+def check_modules(
+    products: dict,
+    valid_statuses: set[str],
+    tiers_by_id: dict[str, dict],
+    errors: list[str],
+) -> tuple[float, float]:
+    seen_ids: set[str] = set()
+    seen_calc_keys: set[str] = set()
+    calc_annual_sum = 0.0
+    calc_monthly_sum = 0.0
 
     for mod in products.get("modules", []):
         mid = mod.get("id")
         if not mid:
             errors.append("_data/products.yml: module missing `id`")
             continue
-        if mid in module_ids:
+        if mid in seen_ids:
             errors.append(f"_data/products.yml: duplicate module id `{mid}`")
-        module_ids.add(mid)
+        seen_ids.add(mid)
 
         status = mod.get("status")
         if status not in valid_statuses:
@@ -106,27 +117,34 @@ def check_data_consistency(errors: list[str]) -> None:
 
         mod_pricing = mod.get("pricing", {})
         if not mod_pricing.get("custom"):
-            monthly = mod_pricing.get("seat_monthly", 0)
-            annual = mod_pricing.get("seat_annual", 0)
-            declared_pct = mod_pricing.get("annual_discount_percent")
-            if monthly > 0 and declared_pct is not None:
-                expected_pct = round((monthly - annual) / monthly * 100)
-                if abs(expected_pct - declared_pct) > 1:
-                    errors.append(
-                        f"_data/products.yml: module `{mid}` annual_discount_percent={declared_pct} "
-                        f"does not match ({monthly} -> {annual} = {expected_pct}%)"
-                    )
+            check_discount_percent(
+                f"_data/products.yml module `{mid}`",
+                mod_pricing.get("seat_monthly", 0),
+                mod_pricing.get("seat_annual", 0),
+                mod_pricing.get("annual_discount_percent"),
+                errors,
+            )
 
         if mod.get("calculator_included"):
             ckey = mod.get("calculator_plan_key") or mod.get("plan_key")
-            if ckey in calc_plan_keys:
+            if ckey in seen_calc_keys:
                 errors.append(
                     f"_data/products.yml: duplicate calculator plan_key `{ckey}`"
                 )
-            calc_plan_keys.add(ckey)
+            seen_calc_keys.add(ckey)
             calc_annual_sum += mod_pricing.get("seat_annual", 0)
             calc_monthly_sum += mod_pricing.get("seat_monthly", 0)
 
+    return calc_annual_sum, calc_monthly_sum
+
+
+def check_bundle_math(
+    pricing: dict,
+    tiers_by_id: dict[str, dict],
+    calc_annual_sum: float,
+    calc_monthly_sum: float,
+    errors: list[str],
+) -> None:
     rules = pricing.get("bundle_rules", {})
     business = tiers_by_id.get("business")
     if business:
@@ -151,29 +169,41 @@ def check_data_consistency(errors: list[str]) -> None:
         )
 
 
+def check_data_consistency(errors: list[str]) -> None:
+    products = load_yaml(ROOT / "_data/products.yml")
+    pricing = load_yaml(ROOT / "_data/pricing.yml")
+
+    valid_statuses = set(products.get("statuses", {}).keys())
+    if not valid_statuses:
+        errors.append("_data/products.yml: missing `statuses` definitions")
+        return
+
+    tiers_by_id = check_tiers(pricing, valid_statuses, errors)
+    calc_annual_sum, calc_monthly_sum = check_modules(
+        products, valid_statuses, tiers_by_id, errors
+    )
+    check_bundle_math(pricing, tiers_by_id, calc_annual_sum, calc_monthly_sum, errors)
+
+
 def check_css_tokens(errors: list[str]) -> None:
     css = (ROOT / "assets/css/atelier.css").read_text(encoding="utf-8")
-    markers = [
-        "/* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */",
-        "Header product dropdown, auth CTAs, status badges, chooser & pricing",
-    ]
     pure_bw = re.compile(r"#(?:fff(?:fff)?|000(?:000)?)\b", re.IGNORECASE)
 
-    # Check the Mermaid SVG block we added
-    mermaid_start = css.find(markers[0])
+    mermaid_start = css.find(
+        "/* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */"
+    )
     mermaid_end = css.find(".prose .mermaid.zoomable")
     if mermaid_start != -1 and mermaid_end != -1:
-        mermaid_section = css[mermaid_start:mermaid_end]
-        for match in pure_bw.finditer(mermaid_section):
+        for match in pure_bw.finditer(css[mermaid_start:mermaid_end]):
             errors.append(
                 f"assets/css/atelier.css: pure black/white literal `{match.group(0)}` in Mermaid CSS block"
             )
 
-    # Check the pricing/chooser/header block we added
-    pricing_start = css.find(markers[1])
+    pricing_start = css.find(
+        "Header product dropdown, auth CTAs, status badges, chooser & pricing"
+    )
     if pricing_start != -1:
-        pricing_section = css[pricing_start:]
-        for match in pure_bw.finditer(pricing_section):
+        for match in pure_bw.finditer(css[pricing_start:]):
             errors.append(
                 f"assets/css/atelier.css: pure black/white literal `{match.group(0)}` in pricing/chooser CSS block"
             )
