@@ -1,22 +1,5 @@
 {% assign tier = include.tier %}
 {% assign status_meta = site.data.products.statuses[tier.status] %}
-{% if tier.status == 'live' %}
-  {% assign resolved_cta_label = tier.cta_label %}
-  {% assign resolved_cta_url = tier.cta_url %}
-  {% assign cta_intent = '' %}
-{% elsif tier.status == 'beta' %}
-  {% assign resolved_cta_label = tier.cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = tier.cta_url %}
-  {% assign cta_intent = 'beta' %}
-{% elsif tier.status == 'early_access' %}
-  {% assign resolved_cta_label = tier.early_access_cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = tier.early_access_url %}
-  {% assign cta_intent = 'early-access' %}
-{% else %}
-  {% assign resolved_cta_label = tier.coming_soon_cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = tier.coming_soon_url %}
-  {% assign cta_intent = '' %}
-{% endif %}
 
 <article class="card card-{{ tier.lane }} pricing-card{% if tier.featured %} pricing-card-featured{% endif %}" data-tier-id="{{ tier.id }}" data-status="{{ tier.status }}">
   <div class="pricing-card-top">
@@ -56,18 +39,7 @@
   </ul>
 
   <div class="pricing-card-foot">
-    <a
-      class="button {% if tier.featured %}button-primary{% else %}button-secondary{% endif %} pricing-cta"
-      href="{{ resolved_cta_url }}"
-      {% if tier.status != 'coming_soon' %}
-      data-signup-link
-      data-signup-base="{{ site.data.pricing.signup_base_url }}"
-      data-plan-key="{{ tier.plan_key }}"
-      {% if cta_intent != '' %}data-signup-intent="{{ cta_intent }}"{% endif %}
-      {% endif %}
-    >
-      {{ resolved_cta_label }}
-    </a>
+    {% include status-cta.html item=tier primary=tier.featured extra_class="pricing-cta" %}
     {% if tier.microcopy %}
     <p class="pricing-microcopy">{{ tier.microcopy }}</p>
     {% endif %}

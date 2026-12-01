@@ -1,22 +1,7 @@
 {% assign mod = include.module %}
 {% assign status_meta = site.data.products.statuses[mod.status] %}
-{% if mod.status == 'live' %}
-  {% assign resolved_cta_label = mod.cta_label %}
-  {% assign resolved_cta_url = mod.cta_url %}
-  {% assign cta_intent = '' %}
-{% elsif mod.status == 'beta' %}
-  {% assign resolved_cta_label = mod.cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = mod.cta_url %}
-  {% assign cta_intent = 'beta' %}
-{% elsif mod.status == 'early_access' %}
-  {% assign resolved_cta_label = mod.early_access_cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = mod.early_access_url %}
-  {% assign cta_intent = 'early-access' %}
-{% else %}
-  {% assign resolved_cta_label = mod.coming_soon_cta_label | default: status_meta.default_cta_label %}
-  {% assign resolved_cta_url = mod.coming_soon_url %}
-  {% assign cta_intent = '' %}
-{% endif %}
+{% assign mod_primary = false %}
+{% if mod.status == 'live' %}{% assign mod_primary = true %}{% endif %}
 
 <article class="card card-{{ mod.lane }} module-slot" data-module-slot="{{ mod.id }}" data-status="{{ mod.status }}">
   <div class="pricing-card-top">
@@ -36,19 +21,20 @@
   {% if mod.pricing.custom %}
   <div class="module-price-strip">
     <strong class="module-price-figure">Custom annual pricing</strong>
-    <span class="module-price-note">{{ mod.pricing.min_seats }}+ seats &middot; Dedicated or single-tenant deployment</span>
+    <span class="module-price-note">{{ mod.pricing.min_seats }}+ seats &middot; Enterprise sales-assisted contract</span>
   </div>
   {% else %}
+  {% capture annual_note_text %}Billed annually per seat (save {{ mod.pricing.annual_discount_percent }}%){% endcapture %}
   <div
     class="module-price-strip"
     data-price-display
     data-price-monthly="{{ mod.pricing.seat_monthly }}"
     data-price-annual="{{ mod.pricing.seat_annual }}"
     data-monthly-note="Billed monthly per seat"
-    data-annual-note="Billed annually per seat (save 20%)"
+    data-annual-note="{{ annual_note_text }}"
   >
     <strong class="module-price-figure"><span data-price-value>${{ mod.pricing.seat_annual }}</span> <span class="pricing-unit">/ {{ mod.pricing.unit }}</span></strong>
-    <span class="module-price-note" data-price-note>Billed annually per seat (save 20%)</span>
+    <span class="module-price-note" data-price-note>{{ annual_note_text }}</span>
   </div>
   {% endif %}
 
@@ -59,18 +45,7 @@
   </ul>
 
   <div class="module-slot-foot">
-    <a
-      class="button {% if mod.status == 'live' %}button-primary{% else %}button-secondary{% endif %}"
-      href="{{ resolved_cta_url }}"
-      {% if mod.pricing.custom != true and mod.status != 'coming_soon' %}
-      data-signup-link
-      data-signup-base="{{ site.data.pricing.signup_base_url }}"
-      data-plan-key="{{ mod.plan_key }}"
-      {% if cta_intent != '' %}data-signup-intent="{{ cta_intent }}"{% endif %}
-      {% endif %}
-    >
-      {{ resolved_cta_label }}
-    </a>
+    {% include status-cta.html item=mod primary=mod_primary custom=mod.pricing.custom %}
     {% if mod.docs_url %}
     <a class="chooser-text-link" href="{{ mod.docs_url | relative_url }}">Explore architecture</a>
     {% endif %}

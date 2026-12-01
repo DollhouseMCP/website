@@ -10,11 +10,21 @@ main_class: prose
 
 <p class="lead">
   DollhouseMCP uses a straightforward two-track model: <strong>Local Open Source</strong> under AGPL-3.0-or-later
-  (always free and never metered) and the <strong>Hosted SaaS Platform</strong> governed by our
-  <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>.
+  (free to run locally and never metered) and the <strong>Hosted Commercial SaaS Platform</strong> governed by our
+  <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>, alongside sales-assisted Enterprise contracts.
 </p>
 
-<h2>Two clear paths</h2>
+<div class="callout">
+  <p>
+    <strong>Transition from the previous revenue-based selector:</strong> Earlier local MCP server releases displayed a
+    three-path licensing prompt (AGPL, a free self-certified commercial tier under $1M annual revenue, and Enterprise
+    by revenue). DollhouseMCP is simplifying to the two-track model below (Local Open Source AGPL + Hosted Commercial
+    SaaS, with sales-assisted Enterprise contracts). Older local installs may continue showing the previous prompt until
+    updated.
+  </p>
+</div>
+
+<h2>Two clear tracks plus Enterprise</h2>
 <p>
   You never have to guess which license applies. If you download and run the open-source server yourself, AGPL-3.0-or-later
   governs your use. If you subscribe to a managed workspace on <code>mcp.dollhousemcp.com</code>, your subscription is
@@ -35,20 +45,20 @@ main_class: prose
       <tr>
         <td><strong>Local Open Source</strong></td>
         <td>GNU AGPL-3.0-or-later</td>
-        <td>Always free, never metered, no sign-up required</td>
+        <td>Free to run locally, never metered, no sign-up required</td>
         <td>Local-first individuals and open-source teams running DollhouseMCP on their own hardware</td>
       </tr>
       <tr>
         <td><strong>Hosted SaaS Platform</strong></td>
         <td><a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a></td>
         <td>Free Hosted tier, 30-day no-card Pro trial, transparent per-seat plans on <a href="{{ '/pricing/' | relative_url }}">/pricing</a></td>
-        <td>Individuals and teams wanting encrypted multi-device sync, hosted permission hooks, audit history, and modular add-ons</td>
+        <td>Individuals and teams wanting encrypted multi-device sync, hosted permission hooks, workspace history, and modular add-ons</td>
       </tr>
       <tr>
         <td><strong>Enterprise &amp; Dedicated</strong></td>
         <td>Custom MSA / commercial agreement</td>
-        <td>Custom annual contract (100+ seats or dedicated tenancy)</td>
-        <td>Organizations needing single-tenant hosting, SAML SSO, custom SLAs, or non-AGPL embedding rights</td>
+        <td>Sales-assisted custom annual contract (100+ seats or custom deployment)</td>
+        <td>Organizations needing volume procurement, custom SLAs, non-AGPL commercial rights, or planned dedicated tenancy and SSO</td>
       </tr>
       <tr>
         <td><strong>This website repository</strong></td>
@@ -75,16 +85,17 @@ main_class: prose
 
 <h2>Hosted SaaS Platform (Terms of Service)</h2>
 <p>
-  The DollhouseMCP Hosted Platform &mdash; including Free Hosted, Pro, Team,
-  <strong>Dollhouse AI Supervision Gateway</strong>, and <strong>MCP-AQL Hosted Adapters</strong> &mdash; is offered as a
-  managed service under our <a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a>.
+  The DollhouseMCP Hosted Platform &mdash; starting with Free Hosted and Pro, and expanding with Team,
+  <strong>Dollhouse AI Supervision Gateway</strong> (early access), and <strong>MCP-AQL Hosted Adapters</strong>
+  (coming soon) &mdash; is offered as a managed service under our
+  <a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a>.
 </p>
 
 <ul>
   <li>Start with a permanent Free Hosted tier or a 30-day Pro trial with no credit card required.</li>
-  <li>Includes encrypted multi-device sync, hosted permission hooks, retained audit history, and zero-downtime managed updates.</li>
+  <li>Includes encrypted multi-device sync, hosted permission hooks, workspace history, and managed updates.</li>
   <li>Bring your own model provider keys for worker agents with zero token markup.</li>
-  <li>Always-on portable export and a 30-day billing grace period so your portfolio is never locked in.</li>
+  <li>Portable open-format portfolio export and a 30-day transition grace window for paid subscriptions.</li>
 </ul>
 
 <div class="callout callout-inline">
@@ -99,14 +110,15 @@ main_class: prose
 
 <h2>Enterprise and custom commercial licensing</h2>
 <p>
-  Need 100+ seats, single-tenant or dedicated infrastructure, negotiated procurement paperwork, or commercial rights to
-  embed DollhouseMCP inside proprietary software without AGPL obligations? Reach out directly for an enterprise agreement.
+  Need 100+ seats, procurement paperwork, custom commercial rights to embed DollhouseMCP inside proprietary software
+  without AGPL obligations, or early alignment on planned dedicated single-tenant hosting, SAML SSO, and SCIM? Reach out
+  directly to discuss an enterprise agreement.
 </p>
 
 <ul>
-  <li>Single-tenant or dedicated deployment options with SAML SSO and SCIM.</li>
-  <li>Custom audit retention, SLA commitments, and Data Processing Addenda (DPAs).</li>
-  <li>Commercial licensing for proprietary integration or white-label distribution.</li>
+  <li>Sales-assisted enterprise contracts, volume discounts, and procurement documentation.</li>
+  <li>Planned Enterprise roadmap: dedicated single-tenant hosting, SAML SSO, and SCIM provisioning.</li>
+  <li>Custom SLA commitments, Data Processing Addenda (DPAs), and proprietary commercial licensing.</li>
 </ul>
 
 <h2>Questions and contact</h2>

@@ -1,29 +1,30 @@
 # Canonical modular product registry for dollhousemcp.com.
 # Flip a module's `status` (live | beta | early_access | coming_soon) to
 # automatically update status badges, CTAs, header product slots, and bundle
-# calculator notes across the site without editing HTML layouts.
+# calculator availability across the site without editing HTML layouts.
+#
+# Note: `cta_url`, `early_access_url`, and `coming_soon_url` are rendered in
+# HTML as the progressive-enhancement / no-JS fallback. When JS is enabled,
+# pricing-chooser.js updates signup links to reflect the active billing
+# interval (`annual` or `monthly`).
 
 statuses:
   live:
     label: "Available now"
     tone: "live"
     default_cta_label: "Get started"
-    calculable: true
   beta:
     label: "Beta"
     tone: "beta"
     default_cta_label: "Join beta"
-    calculable: true
   early_access:
     label: "Early access"
     tone: "early-access"
     default_cta_label: "Request early access"
-    calculable: true
   coming_soon:
     label: "Coming soon"
     tone: "coming-soon"
     default_cta_label: "Join waitlist"
-    calculable: true
 
 modules:
   - id: dollhouse-mcp
@@ -32,11 +33,11 @@ modules:
     lane: "core"
     category: "Core platform"
     tagline: "Hosted portfolio sync, multi-device access, Gatekeeper permissions, and team collaboration."
-    description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with encrypted cloud sync, version history, and organization policy controls."
+    description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with hosted sync, version history, and organization policy controls."
     status: live
     show_in_nav: true
     nav_url: "/pricing/#hosted-plans"
-    cta_label: "Start 30-day free Pro trial"
+    cta_label: "Start free 30-day Pro trial"
     cta_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual"
     plan_key: "pro"
     early_access_cta_label: "Request platform early access"
@@ -46,24 +47,26 @@ modules:
     docs_url: "/building-blocks.html"
     calculator_included: true
     calculator_name: "DollhouseMCP Team"
+    calculator_tier_id: "team"
     calculator_plan_key: "team"
     pricing:
       seat_monthly: 25
       seat_annual: 20
+      annual_discount_percent: 20
       unit: "seat / month"
       custom: false
     highlights:
       - "Encrypted hosted portfolio synced across every device and MCP client"
-      - "Hosted Gatekeeper permission hooks and retained audit history"
-      - "Shared team libraries, role controls, and org-wide policy templates"
+      - "Hosted Gatekeeper permission hooks and workspace audit history"
+      - "Shared team libraries, role controls, and org-wide policy templates (Team early access)"
 
   - id: supervision-gateway
     name: "Dollhouse AI Supervision Gateway"
     short_name: "AI Supervision Gateway"
     lane: "tooling"
     category: "Supervision and guardrails"
-    tagline: "Deterministic Gatekeeper supervision, approval queues, and audit trails for autonomous AI agents."
-    description: "Supervise agent tool calls in real time with unlimited deterministic Gatekeeper checks, human-in-the-loop escalation queues, and tamper-evident audit logs while bringing your own model keys."
+    tagline: "Deterministic Gatekeeper supervision, approval queues, and audit logs for autonomous AI agents."
+    description: "Supervise agent tool calls with unlimited deterministic Gatekeeper checks, human-in-the-loop escalation queues, and compliance-ready audit trails while bringing your own model keys."
     status: early_access
     show_in_nav: true
     nav_url: "/pricing/#product-modules"
@@ -81,6 +84,7 @@ modules:
     pricing:
       seat_monthly: 42
       seat_annual: 34
+      annual_discount_percent: 19
       unit: "seat / month"
       custom: false
     highlights:
@@ -112,20 +116,21 @@ modules:
     pricing:
       seat_monthly: 10
       seat_annual: 8
+      annual_discount_percent: 20
       unit: "seat / month"
       custom: false
     highlights:
       - "Managed MCP-AQL connectors with built-in runtime introspection"
       - "Server-side schema validation and Gatekeeper permission binding"
-      - "Eliminates local adapter maintenance and credential sprawl"
+      - "Reduces local adapter maintenance and laptop credential sprawl"
 
   - id: enterprise
     name: "Enterprise & Dedicated"
     short_name: "Enterprise"
     lane: "research"
     category: "Dedicated deployment"
-    tagline: "100+ seats, dedicated or single-tenant deployment, custom SLAs, and enterprise procurement."
-    description: "Tailored commercial deployment for organizations with 100+ seats or strict compliance requirements, including dedicated tenancy, SAML SSO, SCIM provisioning, custom retention, and direct engineering support."
+    tagline: "100+ seats, dedicated deployment planning, custom SLAs, and enterprise procurement."
+    description: "Sales-assisted commercial contracts for organizations with 100+ seats or custom security and procurement needs, including custom retention and roadmap priority for dedicated tenancy and SSO."
     status: live
     show_in_nav: true
     nav_url: "/pricing/#enterprise"
@@ -143,6 +148,6 @@ modules:
       min_seats: 100
       unit: "custom annual contract"
     highlights:
-      - "100+ seats, volume pricing, and consolidated procurement"
-      - "Dedicated single-tenant hosting with SAML SSO and SCIM"
-      - "Custom SLAs, compliance exports, and bespoke commercial licensing"
+      - "100+ seats, volume pricing, and consolidated procurement paperwork"
+      - "Planned Enterprise roadmap: dedicated tenancy, SAML SSO, and SCIM"
+      - "Custom SLAs, DPA options, and commercial licensing terms"

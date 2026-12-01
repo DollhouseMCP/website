@@ -4,6 +4,8 @@ title: Pricing
 description: Transparent pricing for DollhouseMCP Hosted Platform, Team workspaces, Dollhouse AI Supervision Gateway, MCP-AQL Hosted Adapters, and Enterprise deployments. Local Open Source (AGPL-3.0) is always free.
 permalink: /pricing/
 ---
+{% assign billing = site.data.pricing.billing %}
+{% assign rules = site.data.pricing.bundle_rules %}
 
 <section class="atelier-hero">
   <div class="hero-grid">
@@ -11,18 +13,18 @@ permalink: /pricing/
       <span class="hero-kicker">Pricing &amp; modular platform</span>
       <h1>Start free. Add hosted sync, supervision, and adapters when you need them.</h1>
       <p class="lead">
-        Run Local Open Source (AGPL-3.0) free forever, or choose the Hosted Platform for encrypted multi-device sync,
-        hosted permission hooks, audit history, and team governance.
+        Run Local Open Source (AGPL-3.0) free locally, or choose the Hosted Platform for encrypted multi-device sync,
+        hosted permission hooks, workspace history, and team governance.
       </p>
       <div class="hero-actions">
         <a
           class="button button-primary"
-          href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval=annual"
+          href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}"
           data-signup-link
           data-signup-base="{{ site.data.pricing.signup_base_url }}"
           data-plan-key="pro"
         >
-          Start free 30-day Pro trial (no card required)
+          {{ billing.trial_label }}
         </a>
         <a class="button button-secondary" href="{{ '/#choose-your-path' | relative_url }}">
           Compare Local vs. Hosted
@@ -42,7 +44,7 @@ permalink: /pricing/
       <div class="panel-body">
         <ul class="metric-list">
           <li><strong>Local open source</strong><span>AGPL-3.0 &mdash; always free, never metered</span></li>
-          <li><strong>Hosted Pro trial</strong><span>30 days free, no credit card required</span></li>
+          <li><strong>Hosted Pro trial</strong><span>{{ billing.trial_days }} days free, no credit card required</span></li>
           <li><strong>Gatekeeper checks</strong><span>Unlimited deterministic policy checks</span></li>
           <li><strong>Model provider keys</strong><span>Bring your own keys, zero token markup</span></li>
         </ul>
@@ -58,12 +60,13 @@ permalink: /pricing/
         <p class="eyebrow">Hosted platform plans</p>
         <h2 class="section-heading" id="hosted-plans-heading">Individual and team plans</h2>
         <p class="section-subtle">
-          Every hosted account starts free or with a 30-day no-card Pro trial. Switch between monthly and annual billing
-          to compare per-seat savings.
+          Every hosted account starts free or with a {{ billing.trial_days }}-day no-card Pro trial. Switch between
+          monthly and annual billing to compare savings.
         </p>
       </div>
 
-      <div class="billing-toggle" role="group" aria-label="Billing interval" data-billing-toggle>
+      <fieldset class="billing-toggle" data-billing-toggle>
+        <legend class="sr-only">Billing interval</legend>
         <button
           class="billing-toggle-btn"
           type="button"
@@ -78,9 +81,9 @@ permalink: /pricing/
           data-billing-interval="annual"
           aria-pressed="true"
         >
-          Annual <span class="billing-save-pill">{{ site.data.pricing.billing.annual_discount_label }}</span>
+          Annual <span class="billing-save-pill">{{ billing.annual_discount_label }}</span>
         </button>
-      </div>
+      </fieldset>
     </div>
 
     <div class="pricing-grid reveal">
@@ -97,9 +100,9 @@ permalink: /pricing/
       <p class="eyebrow">Modular platform slots</p>
       <h2 class="section-heading" id="modules-heading">Add specialized capabilities as they launch</h2>
       <p class="section-subtle">
-        Pick individual modules à la carte, combine any two for {{ site.data.pricing.bundle_rules.two_module_discount_percent }}% off,
-        or bundle all three in Business for ${{ site.data.pricing.bundle_rules.three_module_annual_per_seat }}/seat/month billed annually.
-        Status badges reflect live availability transparently.
+        Pick individual modules à la carte, combine any two for {{ rules.two_module_discount_percent }}% off,
+        or bundle all three in {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }}/seat/month
+        billed annually. Status badges reflect live vs. early-access and upcoming availability transparently.
       </p>
     </div>
 
@@ -140,16 +143,17 @@ permalink: /pricing/
 
 <section class="prose" id="enterprise" aria-labelledby="enterprise-heading">
   <p class="eyebrow">Enterprise &amp; procurement</p>
-  <h2 id="enterprise-heading">Need 100+ seats, dedicated hosting, or custom commercial terms?</h2>
+  <h2 id="enterprise-heading">Need 100+ seats, dedicated planning, or custom commercial terms?</h2>
   <p>
-    Organizations deploying DollhouseMCP and Dollhouse AI Supervision Gateway at scale can choose single-tenant or
-    dedicated infrastructure, SAML SSO and SCIM provisioning, custom audit retention, and negotiated SLAs.
+    Organizations deploying DollhouseMCP and Dollhouse AI Supervision Gateway at scale can work directly with our team
+    on volume contracts, custom retention policies, procurement paperwork, and Enterprise roadmap capabilities including
+    dedicated single-tenant hosting, SAML SSO, and SCIM provisioning.
   </p>
 
   <div class="callout callout-inline reveal">
     <p>
-      Questions about volume pricing, dedicated deployment, or Hosted SaaS Terms of Service? Talk directly with our team
-      or review <a href="{{ '/licensing.html' | relative_url }}">Licensing</a> and
+      Questions about volume pricing, Enterprise roadmap timelines, or Hosted SaaS Terms of Service? Talk directly with
+      our team or review <a href="{{ '/licensing.html' | relative_url }}">Licensing</a> and
       <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>.
     </p>
     <div class="callout-actions">

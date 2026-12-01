@@ -51,6 +51,9 @@
   --violet: #7c3aed;
   --teal: #15803d;
   --success: #27695f;
+  --ink-on-signal: #f4f8ff;
+  --security-deny: #b91c1c;
+  --security-deny-edge: #7f1d1d;
   --radius-sm: 0.42rem;
   --radius-md: 0.85rem;
   --radius-lg: 1.3rem;
@@ -90,6 +93,9 @@
   --accent-soft: #37271d;
   --violet: #9a83dd;
   --teal: #5dcf89;
+  --ink-on-signal: #f6f9fd;
+  --security-deny: #dc2626;
+  --security-deny-edge: #991b1b;
   --shadow-soft: 0 1rem 2rem -1rem rgba(0, 0, 0, 0.4);
   --shadow-card: 0 1.55rem 2.95rem -1.2rem rgba(0, 0, 0, 0.5);
 }
@@ -1246,6 +1252,122 @@ main {
   max-width: 100%;
 }
 
+/* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */
+.prose .mermaid svg {
+  font-family: var(--font-body);
+  color: var(--ink-950);
+}
+
+.prose .mermaid svg .node rect,
+.prose .mermaid svg .node circle,
+.prose .mermaid svg .node ellipse,
+.prose .mermaid svg .node polygon,
+.prose .mermaid svg .node path {
+  fill: var(--paper);
+  stroke: var(--signal);
+  stroke-width: 1.5px;
+}
+
+.prose .mermaid svg .node.deny rect,
+.prose .mermaid svg .node.deny polygon,
+.prose .mermaid svg .node.deny path {
+  fill: var(--security-deny);
+  stroke: var(--security-deny-edge);
+}
+
+.prose .mermaid svg .node.allow rect,
+.prose .mermaid svg .node.allow polygon,
+.prose .mermaid svg .node.allow path {
+  fill: var(--tooling);
+  stroke: color-mix(in srgb, var(--tooling) 65%, var(--ink-950));
+}
+
+.prose .mermaid svg .node text,
+.prose .mermaid svg .node tspan,
+.prose .mermaid svg .nodeLabel {
+  fill: var(--ink-950);
+  color: var(--ink-950);
+}
+
+.prose .mermaid svg .node.deny text,
+.prose .mermaid svg .node.deny tspan,
+.prose .mermaid svg .node.deny .nodeLabel,
+.prose .mermaid svg .node.allow text,
+.prose .mermaid svg .node.allow tspan,
+.prose .mermaid svg .node.allow .nodeLabel {
+  fill: var(--ink-on-signal);
+  color: var(--ink-on-signal);
+}
+
+.prose .mermaid svg .edgePath .path,
+.prose .mermaid svg .edgePaths path,
+.prose .mermaid svg .flowchart-link {
+  fill: none;
+  stroke: var(--ink-500);
+  stroke-width: 1.5px;
+}
+
+.prose .mermaid svg .marker,
+.prose .mermaid svg .arrowheadPath,
+.prose .mermaid svg .arrowMarkerPath {
+  fill: var(--ink-500);
+  stroke: var(--ink-500);
+}
+
+.prose .mermaid svg .edgeLabel rect,
+.prose .mermaid svg .labelBkg {
+  fill: var(--paper-strong);
+  background-color: var(--paper-strong);
+}
+
+.prose .mermaid svg .edgeLabel text,
+.prose .mermaid svg .edgeLabel tspan,
+.prose .mermaid svg .edgeLabel span {
+  fill: var(--ink-900);
+  color: var(--ink-900);
+}
+
+.prose .mermaid svg .cluster rect {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1px;
+}
+
+.prose .mermaid svg .cluster text,
+.prose .mermaid svg .cluster-label {
+  fill: var(--ink-950);
+  color: var(--ink-950);
+}
+
+.prose .mermaid svg .actor {
+  fill: var(--paper);
+  stroke: var(--signal);
+  stroke-width: 1.5px;
+}
+
+.prose .mermaid svg text.actor,
+.prose .mermaid svg .actor tspan,
+.prose .mermaid svg .messageText,
+.prose .mermaid svg .noteText {
+  fill: var(--ink-950);
+}
+
+.prose .mermaid svg .actor-line,
+.prose .mermaid svg .messageLine0,
+.prose .mermaid svg .messageLine1 {
+  stroke: var(--ink-500);
+  stroke-width: 1.5px;
+}
+
+.prose .mermaid svg .messageLine1 {
+  stroke-dasharray: 3 3;
+}
+
+.prose .mermaid svg .note {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
 .prose .mermaid.zoomable {
   cursor: zoom-in;
 }
@@ -1774,7 +1896,7 @@ th {
 }
 
 .nav-cta-link {
-  color: #fff;
+  color: var(--ink-on-signal);
   text-decoration: none;
   font-weight: 800;
   font-size: 0.88rem;
@@ -1787,7 +1909,7 @@ th {
 
 .nav-cta-link:hover,
 .nav-cta-link:focus-visible {
-  color: #fff;
+  color: var(--ink-on-signal);
   transform: translateY(-1px);
 }
 
@@ -1818,15 +1940,15 @@ th {
 }
 
 .status-early-access {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-  background: color-mix(in srgb, var(--accent-soft) 72%, var(--paper-strong));
-  color: color-mix(in srgb, var(--accent) 76%, var(--ink-950));
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 78%, var(--paper-strong));
+  color: color-mix(in srgb, var(--accent) 56%, var(--ink-950));
 }
 
 .status-coming-soon {
-  border-color: color-mix(in srgb, var(--violet) 34%, var(--line));
+  border-color: color-mix(in srgb, var(--violet) 38%, var(--line));
   background: color-mix(in srgb, var(--violet) 12%, var(--paper-strong));
-  color: color-mix(in srgb, var(--violet) 82%, var(--ink-950));
+  color: color-mix(in srgb, var(--violet) 68%, var(--ink-950));
 }
 
 .status-highlight {
@@ -1852,13 +1974,13 @@ th {
 }
 
 [data-theme="dark"] .status-early-access {
-  background: color-mix(in srgb, var(--accent) 18%, var(--paper-strong));
-  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--paper-strong));
+  color: color-mix(in srgb, var(--accent) 72%, var(--ink-950));
 }
 
 [data-theme="dark"] .status-coming-soon {
-  background: color-mix(in srgb, var(--violet) 22%, var(--paper-strong));
-  color: #cbbcf6;
+  background: color-mix(in srgb, var(--violet) 24%, var(--paper-strong));
+  color: color-mix(in srgb, var(--violet) 62%, var(--ink-950));
 }
 
 /* Compare Local vs. Hosted chooser */
@@ -1907,6 +2029,9 @@ th {
 }
 
 .chooser-actions {
+  border: 0;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -1998,6 +2123,7 @@ th {
 .billing-toggle {
   display: inline-flex;
   align-items: center;
+  margin: 0;
   padding: 0.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -2024,7 +2150,7 @@ th {
 
 .billing-toggle-btn.is-active {
   background: linear-gradient(120deg, var(--signal-2), var(--signal));
-  color: #fff;
+  color: var(--ink-on-signal);
 }
 
 .billing-save-pill {
@@ -2032,7 +2158,7 @@ th {
   padding: 0.1rem 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  background: color-mix(in srgb, #fff 22%, transparent);
+  background: color-mix(in srgb, var(--ink-on-signal) 22%, transparent);
   color: inherit;
 }
 
@@ -2327,6 +2453,9 @@ th {
 }
 
 .calculator-presets {
+  border: 0;
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.4rem;

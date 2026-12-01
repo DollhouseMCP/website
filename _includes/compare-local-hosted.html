@@ -1,3 +1,4 @@
+{% assign billing = site.data.pricing.billing %}
 <section class="motif-band motif-band-install" id="choose-your-path" aria-labelledby="compare-heading">
   <div class="section-wrap">
     <div class="motif-strip reveal" aria-hidden="true">
@@ -24,8 +25,8 @@
           <thead>
             <tr>
               <th scope="col">Capability</th>
-              <th scope="col">Hosted Platform <span class="status-badge status-live">Recommended</span></th>
-              <th scope="col">Local Open Source <span class="status-badge status-neutral">AGPL-3.0</span></th>
+              <th scope="col">Hosted Platform <span class="status-badge status-live">Fastest cloud setup</span></th>
+              <th scope="col">Local Open Source <span class="status-badge status-neutral">Full local control &middot; AGPL-3.0</span></th>
             </tr>
           </thead>
           <tbody>
@@ -40,7 +41,8 @@
         </table>
       </div>
 
-      <div class="chooser-actions" role="group" aria-label="Choose a deployment path">
+      <fieldset class="chooser-actions">
+        <legend class="sr-only">Choose a deployment path</legend>
         <button
           class="button button-primary chooser-trigger"
           type="button"
@@ -49,7 +51,7 @@
           aria-expanded="false"
           aria-controls="chooser-panel-hosted"
         >
-          Choose Hosted Platform (Recommended)
+          Choose Hosted Platform (Cloud sync)
         </button>
         <button
           class="button button-secondary chooser-trigger"
@@ -61,17 +63,16 @@
         >
           Choose Local Open Source (AGPL)
         </button>
-      </div>
+      </fieldset>
 
       <p class="chooser-empty" data-chooser-empty>
         Select <strong>Hosted Platform</strong> or <strong>Local Open Source</strong> above to reveal setup steps for your chosen path.
       </p>
 
-      <div
+      <section
         class="chooser-panel chooser-panel-hosted"
         id="chooser-panel-hosted"
         data-chooser-panel="hosted"
-        role="region"
         aria-labelledby="chooser-hosted-heading"
         tabindex="-1"
         hidden
@@ -80,19 +81,19 @@
           <p class="eyebrow">Hosted Platform</p>
           <h3 id="chooser-hosted-heading">Start free on the Hosted Platform — no credit card required.</h3>
           <p>
-            Create a permanent Free Hosted account or try Pro free for 30 days with encrypted multi-device sync,
-            hosted Gatekeeper permission hooks, audit history, and always-on portfolio export.
+            Create a permanent Free Hosted account or try Pro free for {{ billing.trial_days }} days with encrypted
+            multi-device sync, hosted Gatekeeper permission hooks, workspace history, and portable portfolio export.
           </p>
           <div class="chooser-cta-row">
             <a
               class="button button-primary"
-              href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval=annual"
+              href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}"
             >
-              Start free 30-day Pro trial (no card required)
+              {{ billing.trial_label }}
             </a>
             <a
               class="button button-secondary"
-              href="{{ site.data.pricing.signup_base_url }}?plan=free&amp;interval=monthly"
+              href="{{ site.data.pricing.signup_base_url }}?plan=free&amp;interval={{ billing.default_interval }}"
             >
               Start with Free Hosted
             </a>
@@ -104,13 +105,12 @@
             Already have an account? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div
+      <section
         class="chooser-panel chooser-panel-local"
         id="chooser-panel-local"
         data-chooser-panel="local"
-        role="region"
         aria-labelledby="chooser-local-heading"
         tabindex="-1"
         hidden
@@ -119,7 +119,7 @@
           <p class="eyebrow">Local Open Source (AGPL-3.0-or-later)</p>
           <h3 id="chooser-local-heading">Launch the guided local installer.</h3>
           <p>
-            Always free, never metered, and runs completely on your own machine. Copy this command into a terminal
+            Free to run locally, never metered, and runs completely on your own machine. Copy this command into a terminal
             to open the local web flow for Claude Desktop, Claude Code, Cursor, VS Code, Codex, Gemini CLI, and other MCP clients.
           </p>
           <div class="install-code-block">
@@ -141,15 +141,25 @@
             or review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
           </p>
         </div>
-      </div>
+      </section>
 
       <noscript>
         <div class="callout chooser-noscript">
           <p>
-            JavaScript is disabled. Review hosted plans on the <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>
-            or view local installation instructions in the
-            <a href="https://github.com/DollhouseMCP/mcp-server/blob/main/docs/guides/quick-start.md">GitHub quick-start guide</a>.
+            <strong>JavaScript is disabled.</strong> Choose your setup directly:
           </p>
+          <ul>
+            <li>
+              <strong>Hosted Platform:</strong>
+              <a href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}">{{ billing.trial_label }}</a>
+              or compare tiers on the <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>.
+            </li>
+            <li>
+              <strong>Local Open Source (AGPL-3.0):</strong> Run
+              <code>npx @dollhousemcp/mcp-server@latest --web</code> in your terminal or read the
+              <a href="https://github.com/DollhouseMCP/mcp-server/blob/main/docs/guides/quick-start.md">GitHub quick-start guide</a>.
+            </li>
+          </ul>
         </div>
       </noscript>
     </div>

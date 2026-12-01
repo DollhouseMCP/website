@@ -20,10 +20,9 @@ exclude = [
   # Internal correctness is still fully checked: lychee resolves
   # root-relative links against the local _site build (--root-dir _site).
   "^https?://(www\\.)?dollhousemcp\\.com(/.*)?$",
-  # Hosted platform console and signup routes on mcp.dollhousemcp.com are
-  # rolling out alongside the commercial launch. Exclude them from link
-  # checks until those public endpoints are live in production.
-  "^https?://mcp\\.dollhousemcp\\.com(/.*)?$",
+  # TODO(DollhouseMCP/mcp-server#3377): Remove this narrow exclusion once the
+  # Phase 1 hosted console and signup routes are live on mcp.dollhousemcp.com.
+  "^https?://mcp\\.dollhousemcp\\.com/(console|signup)(\\?.*)?$",
   # RFC 2606 / 6761 reserved names used in documentation and examples —
   # these should never be resolved by lychee even if a tutorial references them.
   "^https?://localhost(:\\d+)?(/.*)?$",
