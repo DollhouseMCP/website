@@ -1,0 +1,150 @@
+{% assign rules = site.data.pricing.bundle_rules %}
+<div
+  class="bundle-calculator"
+  data-bundle-calculator
+  data-two-discount="{{ rules.two_module_discount_percent }}"
+  data-three-annual="{{ rules.three_module_annual_per_seat }}"
+  data-three-monthly="{{ rules.three_module_monthly_per_seat }}"
+  data-three-name="{{ rules.three_module_name }}"
+  data-three-plan-key="{{ rules.three_module_plan_key }}"
+  data-enterprise-threshold="{{ rules.enterprise_seat_threshold }}"
+  data-signup-base="{{ site.data.pricing.signup_base_url }}"
+  data-sales-email="{{ site.data.pricing.sales_email }}"
+>
+  <div class="calculator-grid">
+    <div class="calculator-controls">
+      <p class="eyebrow">Interactive bundle calculator</p>
+      <h2 id="calculator-heading">Mix modules à la carte or bundle and save.</h2>
+      <p class="section-subtle">
+        Pick 1 module at list price, combine any 2 modules for {{ rules.two_module_discount_percent }}% off, or select all 3
+        for the {{ rules.three_module_name }} at ${{ rules.three_module_annual_per_seat }}/seat/month billed annually.
+      </p>
+
+      <fieldset class="calculator-fieldset">
+        <legend>1. Select platform modules</legend>
+        <div class="calculator-module-list">
+          {% for mod in site.data.products.modules %}
+            {% if mod.calculator_included %}
+              {% assign status_meta = site.data.products.statuses[mod.status] %}
+              <label class="calculator-option" data-calc-option>
+                <input
+                  type="checkbox"
+                  name="bundle-module"
+                  value="{{ mod.id }}"
+                  data-calc-module
+                  data-module-name="{{ mod.calculator_name | default: mod.name }}"
+                  data-plan-key="{{ mod.calculator_plan_key | default: mod.plan_key }}"
+                  data-price-annual="{{ mod.pricing.seat_annual }}"
+                  data-price-monthly="{{ mod.pricing.seat_monthly }}"
+                  data-status="{{ mod.status }}"
+                  data-status-label="{{ status_meta.label }}"
+                  {% if mod.id == 'dollhouse-mcp' %}checked{% endif %}
+                />
+                <span class="calculator-option-main">
+                  <span class="calculator-option-title">
+                    <strong>{{ mod.calculator_name | default: mod.name }}</strong>
+                    <span class="status-badge status-{{ status_meta.tone }}">{{ status_meta.label }}</span>
+                  </span>
+                  <span class="calculator-option-desc">{{ mod.tagline }}</span>
+                </span>
+                <span
+                  class="calculator-option-price"
+                  data-price-display
+                  data-price-monthly="{{ mod.pricing.seat_monthly }}"
+                  data-price-annual="{{ mod.pricing.seat_annual }}"
+                >
+                  <strong data-price-value>${{ mod.pricing.seat_annual }}</strong><span>/seat/mo</span>
+                </span>
+              </label>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="calculator-seats">
+        <label class="calculator-seats-label" for="calculator-seat-input">2. Team size (seats)</label>
+        <div class="calculator-seats-row">
+          <input
+            class="calculator-seat-input"
+            id="calculator-seat-input"
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            value="{{ rules.default_seats }}"
+            inputmode="numeric"
+            data-calc-seats
+          />
+          <div class="calculator-presets" role="group" aria-label="Quick seat counts">
+            {% for preset in rules.seat_presets %}
+            <button
+              class="seat-preset{% if preset == rules.default_seats %} is-active{% endif %}"
+              type="button"
+              data-seat-preset="{{ preset }}"
+            >
+              {% if preset >= rules.enterprise_seat_threshold %}{{ preset }}+{% else %}{{ preset }}{% endif %}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel panel-primary calculator-summary" aria-live="polite">
+      <div class="panel-head">Estimated investment</div>
+      <div class="panel-body">
+        <div class="calc-tier-banner">
+          <strong data-calc-tier-name>1 module — List pricing</strong>
+          <span class="status-badge status-neutral" data-calc-interval-badge>Annual billing (20% off)</span>
+        </div>
+
+        <div class="calc-totals">
+          <div class="calc-per-seat">
+            <span class="calc-figure" data-calc-per-seat>$20</span>
+            <span class="calc-unit">/ seat / month</span>
+          </div>
+          <p class="calc-monthly-total" data-calc-total-line>
+            $200 / month for 10 seats ($2,400 billed annually)
+          </p>
+        </div>
+
+        <dl class="calc-breakdown">
+          <div>
+            <dt>Selected modules</dt>
+            <dd data-calc-selected-list>DollhouseMCP Team</dd>
+          </div>
+          <div>
+            <dt>À la carte subtotal</dt>
+            <dd data-calc-subtotal>$20 / seat / mo</dd>
+          </div>
+          <div>
+            <dt>Bundle savings</dt>
+            <dd data-calc-savings>$0 / seat / mo</dd>
+          </div>
+        </dl>
+
+        <div class="callout calc-status-note" data-calc-status-note hidden></div>
+
+        <div class="callout calc-enterprise-note" data-calc-enterprise-note hidden>
+          <p>
+            <strong>100+ seats selected:</strong> Enterprise volume discounts, dedicated single-tenant hosting,
+            SAML SSO, and custom procurement terms are available.
+          </p>
+        </div>
+
+        <div class="calc-actions">
+          <a
+            class="button button-primary pricing-cta"
+            href="{{ site.data.pricing.signup_base_url }}?plan=team&amp;interval=annual&amp;seats={{ rules.default_seats }}"
+            data-calc-cta
+          >
+            Continue with selected plan
+          </a>
+          <p class="pricing-microcopy" data-calc-microcopy>
+            30-day free Pro trial available today with no credit card required.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

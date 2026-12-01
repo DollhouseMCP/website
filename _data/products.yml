@@ -1,0 +1,148 @@
+# Canonical modular product registry for dollhousemcp.com.
+# Flip a module's `status` (live | beta | early_access | coming_soon) to
+# automatically update status badges, CTAs, header product slots, and bundle
+# calculator notes across the site without editing HTML layouts.
+
+statuses:
+  live:
+    label: "Available now"
+    tone: "live"
+    default_cta_label: "Get started"
+    calculable: true
+  beta:
+    label: "Beta"
+    tone: "beta"
+    default_cta_label: "Join beta"
+    calculable: true
+  early_access:
+    label: "Early access"
+    tone: "early-access"
+    default_cta_label: "Request early access"
+    calculable: true
+  coming_soon:
+    label: "Coming soon"
+    tone: "coming-soon"
+    default_cta_label: "Join waitlist"
+    calculable: true
+
+modules:
+  - id: dollhouse-mcp
+    name: "DollhouseMCP Platform"
+    short_name: "DollhouseMCP"
+    lane: "core"
+    category: "Core platform"
+    tagline: "Hosted portfolio sync, multi-device access, Gatekeeper permissions, and team collaboration."
+    description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with encrypted cloud sync, version history, and organization policy controls."
+    status: live
+    show_in_nav: true
+    nav_url: "/pricing/#hosted-plans"
+    cta_label: "Start 30-day free Pro trial"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual"
+    plan_key: "pro"
+    early_access_cta_label: "Request platform early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join platform waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Platform%20Updates"
+    docs_url: "/building-blocks.html"
+    calculator_included: true
+    calculator_name: "DollhouseMCP Team"
+    calculator_plan_key: "team"
+    pricing:
+      seat_monthly: 25
+      seat_annual: 20
+      unit: "seat / month"
+      custom: false
+    highlights:
+      - "Encrypted hosted portfolio synced across every device and MCP client"
+      - "Hosted Gatekeeper permission hooks and retained audit history"
+      - "Shared team libraries, role controls, and org-wide policy templates"
+
+  - id: supervision-gateway
+    name: "Dollhouse AI Supervision Gateway"
+    short_name: "AI Supervision Gateway"
+    lane: "tooling"
+    category: "Supervision and guardrails"
+    tagline: "Deterministic Gatekeeper supervision, approval queues, and audit trails for autonomous AI agents."
+    description: "Supervise agent tool calls in real time with unlimited deterministic Gatekeeper checks, human-in-the-loop escalation queues, and tamper-evident audit logs while bringing your own model keys."
+    status: early_access
+    show_in_nav: true
+    nav_url: "/pricing/#product-modules"
+    cta_label: "Add Supervision Gateway"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=supervision-gateway&interval=annual"
+    plan_key: "supervision-gateway"
+    early_access_cta_label: "Request early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=supervision-gateway&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=Dollhouse%20AI%20Supervision%20Gateway%20Waitlist"
+    docs_url: "/agent-runtime.html"
+    calculator_included: true
+    calculator_name: "Dollhouse AI Supervision Gateway"
+    calculator_plan_key: "supervision-gateway"
+    pricing:
+      seat_monthly: 42
+      seat_annual: 34
+      unit: "seat / month"
+      custom: false
+    highlights:
+      - "Unlimited deterministic Gatekeeper checks with zero per-check metering"
+      - "Centralized human approval queues and danger-zone hard blocks"
+      - "Bring your own LLM keys for worker agents with no token markup"
+
+  - id: mcp-aql-adapters
+    name: "MCP-AQL Hosted Adapters"
+    short_name: "MCP-AQL Adapters"
+    lane: "protocol"
+    category: "Protocol connectivity"
+    tagline: "Managed semantic CRUDE adapters connecting external tools and systems over MCP-AQL."
+    description: "Expose external APIs, repositories, and internal tools through unified Create, Read, Update, Delete, and Execute endpoints with runtime introspection and server-side policy binding."
+    status: coming_soon
+    show_in_nav: true
+    nav_url: "/pricing/#product-modules"
+    cta_label: "Add MCP-AQL Adapters"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=mcp-aql-adapters&interval=annual"
+    plan_key: "mcp-aql-adapters"
+    early_access_cta_label: "Request early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=mcp-aql-adapters&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=MCP-AQL%20Hosted%20Adapters%20Waitlist"
+    docs_url: "/mcp-aql.html"
+    calculator_included: true
+    calculator_name: "MCP-AQL Hosted Adapters"
+    calculator_plan_key: "mcp-aql-adapters"
+    pricing:
+      seat_monthly: 10
+      seat_annual: 8
+      unit: "seat / month"
+      custom: false
+    highlights:
+      - "Managed MCP-AQL connectors with built-in runtime introspection"
+      - "Server-side schema validation and Gatekeeper permission binding"
+      - "Eliminates local adapter maintenance and credential sprawl"
+
+  - id: enterprise
+    name: "Enterprise & Dedicated"
+    short_name: "Enterprise"
+    lane: "research"
+    category: "Dedicated deployment"
+    tagline: "100+ seats, dedicated or single-tenant deployment, custom SLAs, and enterprise procurement."
+    description: "Tailored commercial deployment for organizations with 100+ seats or strict compliance requirements, including dedicated tenancy, SAML SSO, SCIM provisioning, custom retention, and direct engineering support."
+    status: live
+    show_in_nav: true
+    nav_url: "/pricing/#enterprise"
+    cta_label: "Contact enterprise sales"
+    cta_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Enterprise%20Inquiry"
+    plan_key: "enterprise"
+    early_access_cta_label: "Contact enterprise sales"
+    early_access_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Enterprise%20Inquiry"
+    coming_soon_cta_label: "Contact enterprise sales"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Enterprise%20Inquiry"
+    docs_url: "/licensing.html"
+    calculator_included: false
+    pricing:
+      custom: true
+      min_seats: 100
+      unit: "custom annual contract"
+    highlights:
+      - "100+ seats, volume pricing, and consolidated procurement"
+      - "Dedicated single-tenant hosting with SAML SSO and SCIM"
+      - "Custom SLAs, compliance exports, and bespoke commercial licensing"

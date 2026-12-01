@@ -14,10 +14,10 @@ description: Open-source AI customization through modular building blocks, local
         personas, skills, templates, agents, memories, and ensembles.
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="https://github.com/DollhouseMCP/mcp-server">Get Started on GitHub</a>
-        <a class="button button-secondary" href="https://www.npmjs.com/package/@dollhousemcp/mcp-server">Install from NPM</a>
+        <a class="button button-primary" href="#choose-your-path">Get Started &mdash; Compare Options</a>
+        <a class="button button-secondary" href="{{ '/pricing/' | relative_url }}">View Pricing</a>
+        <a class="button button-secondary" href="https://github.com/DollhouseMCP/mcp-server">GitHub</a>
         <a class="button button-secondary" href="https://collection.dollhousemcp.com/">Browse Collection</a>
-        <a class="button button-secondary" href="https://dollhouseresearch.com/">Dollhouse Research</a>
         <a class="button button-secondary" href="{{ '/blog/' | relative_url }}">Read Blog</a>
       </div>
       <p class="section-subtle">
@@ -40,53 +40,7 @@ description: Open-source AI customization through modular building blocks, local
   </div>
 </section>
 
-<section class="motif-band motif-band-install">
-  <div class="section-wrap">
-    <div class="motif-strip reveal" aria-hidden="true">
-      <span class="motif-tile motif-a"></span>
-      <span class="motif-tile motif-b"></span>
-      <span class="motif-tile motif-c"></span>
-      <span class="motif-tile motif-d"></span>
-      <span class="motif-tile motif-e"></span>
-      <span class="motif-tile motif-f"></span>
-    </div>
-    <div class="install-band reveal">
-      <div class="install-band-copy">
-        <p class="eyebrow">Quick Install</p>
-        <h2>One command. Guided install for popular MCP clients.</h2>
-        <p>
-          Copy this command, paste it into a terminal, and run it. DollhouseMCP opens a local web flow that walks you
-          through setup for Claude Desktop, Claude Code, Cursor, VS Code, Codex, Gemini CLI, and other popular MCP clients.
-        </p>
-      </div>
-      <div class="install-band-code">
-        <section class="install-option">
-          <h3>Launch the guided installer</h3>
-          <p>
-            Copy this into a terminal and run it to start the local web installer for the major AI MCP clients.
-          </p>
-          <div class="install-code-block">
-            <button
-              class="copy-button copy-button-code"
-              type="button"
-              data-copy-text="npx @dollhousemcp/mcp-server@latest --web"
-              aria-label="Copy guided installer command"
-              title="Copy guided installer command"
-            ><span class="sr-only">Copy guided installer command</span></button>
-            <pre><code>npx @dollhousemcp/mcp-server@latest --web</code></pre>
-          </div>
-          <p class="install-hint">
-            The guided flow opens a local web server and helps install DollhouseMCP into the most popular MCP clients.
-          </p>
-          <p class="install-more">
-            Prefer to configure things yourself? See the
-            <a href="https://github.com/DollhouseMCP/mcp-server/blob/main/docs/guides/quick-start.md">full setup guide</a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  </div>
-</section>
+{% include compare-local-hosted.html %}
 
 <section class="showcase showcase-slab">
   <div class="section-wrap">
@@ -149,8 +103,8 @@ description: Open-source AI customization through modular building blocks, local
       <article class="card card-core reveal" data-card-link="{{ '/licensing.html' | relative_url }}">
         <span class="pill">Licensing</span>
         <div class="card-family card-family-core" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <h3>AGPL core, commercial licensing available</h3>
-        <p>The software is open source under AGPL-3.0-or-later, with commercial licensing available for teams that need proprietary, hosted, or enterprise procurement terms.</p>
+        <h3>Local AGPL free, Hosted SaaS optional</h3>
+        <p>Run Local Open Source free forever under AGPL-3.0-or-later, or choose the Hosted Platform under clear SaaS Terms of Service with a free tier and 30-day no-card Pro trial.</p>
       </article>
     </div>
   </div>
@@ -226,16 +180,17 @@ description: Open-source AI customization through modular building blocks, local
     </li>
     <li>
       <strong>Licensing clarity</strong>
-      <p>The open-source core stays under AGPL-3.0-or-later, while commercial licensing is available for proprietary or hosted deployment models.</p>
+      <p>Local Open Source stays free and never metered under AGPL-3.0-or-later, while Hosted Platform workspaces run under clear SaaS Terms of Service.</p>
     </li>
   </ul>
 
   <div class="callout reveal">
     <p>
-      Start with the <a href="https://github.com/DollhouseMCP/mcp-server">GitHub repository</a> or the
-      <a href="https://www.npmjs.com/package/@dollhousemcp/mcp-server">NPM package</a>, then explore
-      <a href="https://collection.dollhousemcp.com/">the Collection</a> for reusable elements and
-      <a href="{{ '/blog/' | relative_url }}">the blog</a> for deeper technical context.
+      <a href="#choose-your-path">Compare Hosted Platform vs. Local Open Source</a>, review
+      <a href="{{ '/pricing/' | relative_url }}">plans and modules</a>, or explore the
+      <a href="https://github.com/DollhouseMCP/mcp-server">GitHub repository</a>,
+      <a href="https://collection.dollhousemcp.com/">the Collection</a>, and
+      <a href="{{ '/blog/' | relative_url }}">the blog</a>.
     </p>
   </div>
 </section>

@@ -1,122 +1,124 @@
 ---
 layout: default
 title: Licensing
-description: Licensing overview for DollhouseMCP software, commercial licensing inquiries, and website content notes.
+description: Clear separation between Local Open Source (AGPL-3.0-or-later, always free) and the DollhouseMCP Hosted SaaS Platform (Terms of Service).
 main_class: prose
 ---
 
 <p class="eyebrow">Licensing</p>
-<h1>Licensing overview</h1>
+<h1>Local Open Source vs. Hosted Platform licensing</h1>
 
 <p class="lead">
-  The DollhouseMCP software project has a three-path licensing model: AGPL-3.0-or-later by default, a free commercial
-  path for organizations under $1M in annual revenue, and paid enterprise licensing for larger or white-label use.
+  DollhouseMCP uses a straightforward two-track model: <strong>Local Open Source</strong> under AGPL-3.0-or-later
+  (always free and never metered) and the <strong>Hosted SaaS Platform</strong> governed by our
+  <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>.
 </p>
 
-<h2>Licensing paths</h2>
+<h2>Two clear paths</h2>
 <p>
-  This page is meant to match the choices people now see in the MCP server setup flow. The open-source core remains
-  available under AGPL terms, while commercial use now splits into a free self-certified path for smaller organizations
-  and a paid enterprise path for larger or negotiated deployments.
+  You never have to guess which license applies. If you download and run the open-source server yourself, AGPL-3.0-or-later
+  governs your use. If you subscribe to a managed workspace on <code>mcp.dollhousemcp.com</code>, your subscription is
+  governed by the Hosted Platform Terms of Service.
 </p>
 
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
-        <th>Path</th>
-        <th>Who it fits</th>
-        <th>Summary</th>
+        <th scope="col">Track</th>
+        <th scope="col">Governing terms</th>
+        <th scope="col">Cost &amp; metering</th>
+        <th scope="col">Best fit</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>AGPL-3.0-or-later</td>
-        <td>Open-source use and teams comfortable with AGPL obligations</td>
-        <td>Default license. No sign-up required. Share-alike terms apply.</td>
+        <td><strong>Local Open Source</strong></td>
+        <td>GNU AGPL-3.0-or-later</td>
+        <td>Always free, never metered, no sign-up required</td>
+        <td>Local-first individuals and open-source teams running DollhouseMCP on their own hardware</td>
       </tr>
       <tr>
-        <td>Commercial</td>
-        <td>Organizations under $1M annual revenue</td>
-        <td>Free commercial path with attribution, telemetry acknowledgment, and revenue self-certification.</td>
+        <td><strong>Hosted SaaS Platform</strong></td>
+        <td><a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a></td>
+        <td>Free Hosted tier, 30-day no-card Pro trial, transparent per-seat plans on <a href="{{ '/pricing/' | relative_url }}">/pricing</a></td>
+        <td>Individuals and teams wanting encrypted multi-device sync, hosted permission hooks, audit history, and modular add-ons</td>
       </tr>
       <tr>
-        <td>Enterprise</td>
-        <td>Organizations over $1M annual revenue, white-label, or negotiated terms</td>
-        <td>Paid commercial licensing with direct contact, procurement support, and room for custom terms.</td>
+        <td><strong>Enterprise &amp; Dedicated</strong></td>
+        <td>Custom MSA / commercial agreement</td>
+        <td>Custom annual contract (100+ seats or dedicated tenancy)</td>
+        <td>Organizations needing single-tenant hosting, SAML SSO, custom SLAs, or non-AGPL embedding rights</td>
       </tr>
       <tr>
-        <td>This website repository</td>
+        <td><strong>This website repository</strong></td>
         <td>Proprietary repository terms</td>
-        <td>This website repository is licensed separately from the core software and is not covered by the AGPL software license.</td>
+        <td>Not applicable</td>
+        <td>Marketing site source is licensed separately from the core AGPL software</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-<h2>AGPL default</h2>
+<h2>Local Open Source (AGPL-3.0-or-later)</h2>
 <p>
-  DollhouseMCP software is released under the GNU Affero General Public License v3.0 or later. That keeps the core
-  platform open while allowing users to study, modify, run, and share the software under AGPL terms.
+  The core DollhouseMCP server is open-source software released under the GNU Affero General Public License v3.0 or later.
+  It is free to run locally and will never be usage-metered.
 </p>
 
 <ul>
-  <li>Use, modify, and distribute the software under AGPL terms.</li>
-  <li>Preserve copyright and license notices.</li>
-  <li>Provide corresponding source when AGPL obligations are triggered, including network use cases covered by the license.</li>
-  <li>No registration, telemetry opt-in, or commercial paperwork is required for the default AGPL path.</li>
+  <li>Run, study, modify, and share the open-source software locally under AGPL-3.0-or-later terms.</li>
+  <li>No account registration, telemetry opt-in, or commercial paperwork is required.</li>
+  <li>Preserve copyright and license notices, and provide corresponding source when AGPL share-alike obligations apply (including modified network deployments).</li>
+  <li>Unlimited deterministic Gatekeeper checks run locally without per-check fees.</li>
 </ul>
 
-<h2>Free commercial path</h2>
+<h2>Hosted SaaS Platform (Terms of Service)</h2>
 <p>
-  The current setup UI exposes a free commercial option for companies earning under $1,000,000 USD in annual revenue.
-  That path is meant to keep commercial adoption straightforward for smaller organizations that need different terms
-  from AGPL.
+  The DollhouseMCP Hosted Platform &mdash; including Free Hosted, Pro, Team,
+  <strong>Dollhouse AI Supervision Gateway</strong>, and <strong>MCP-AQL Hosted Adapters</strong> &mdash; is offered as a
+  managed service under our <a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a>.
 </p>
 
 <ul>
-  <li>Available to organizations under $1M in annual revenue.</li>
-  <li>Requires revenue self-certification.</li>
-  <li>Requires attribution when DollhouseMCP is used in a commercial product.</li>
-  <li>Requires acknowledgment of anonymous usage telemetry as a condition of that license path.</li>
+  <li>Start with a permanent Free Hosted tier or a 30-day Pro trial with no credit card required.</li>
+  <li>Includes encrypted multi-device sync, hosted permission hooks, retained audit history, and zero-downtime managed updates.</li>
+  <li>Bring your own model provider keys for worker agents with zero token markup.</li>
+  <li>Always-on portable export and a 30-day billing grace period so your portfolio is never locked in.</li>
 </ul>
 
-<div class="callout">
+<div class="callout callout-inline">
   <p>
-    In the product today, this is the <strong>Commercial</strong> option shown in the setup flow.
+    Compare Free Hosted, Pro, Team, Dollhouse AI Supervision Gateway, and bundle discounts on our pricing page.
   </p>
+  <div class="callout-actions">
+    <a class="button button-primary" href="{{ '/pricing/' | relative_url }}">View pricing</a>
+    <a class="button button-secondary" href="{{ '/terms/' | relative_url }}">Read Terms of Service</a>
+  </div>
 </div>
 
-<h2>Enterprise path</h2>
+<h2>Enterprise and custom commercial licensing</h2>
 <p>
-  The setup UI also exposes an <strong>Enterprise</strong> path for companies over $1M in annual revenue, white-label
-  deployments, or teams that need procurement, support, or negotiated terms.
+  Need 100+ seats, single-tenant or dedicated infrastructure, negotiated procurement paperwork, or commercial rights to
+  embed DollhouseMCP inside proprietary software without AGPL obligations? Reach out directly for an enterprise agreement.
 </p>
 
 <ul>
-  <li>Designed for larger organizations or white-label use.</li>
-  <li>Supports direct contact and follow-up for commercial terms.</li>
-  <li>Priority support and SLA options may be available depending on the engagement.</li>
-</ul>
-
-<h2>When commercial licensing may help</h2>
-<ul>
-  <li>You want to integrate DollhouseMCP into proprietary systems without AGPL obligations.</li>
-  <li>You need custom terms for hosted offerings, support, or distribution.</li>
-  <li>You want a direct licensing path for enterprise procurement or legal review.</li>
-  <li>You are building a commercial product and want the under-$1M self-certification route instead of AGPL.</li>
-  <li>You need white-label or larger-scale enterprise terms.</li>
+  <li>Single-tenant or dedicated deployment options with SAML SSO and SCIM.</li>
+  <li>Custom audit retention, SLA commitments, and Data Processing Addenda (DPAs).</li>
+  <li>Commercial licensing for proprietary integration or white-label distribution.</li>
 </ul>
 
 <h2>Questions and contact</h2>
 <p>
-  For software licensing questions or commercial inquiries, contact
+  For licensing questions, enterprise procurement, or commercial agreements, contact
   <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>.
 </p>
 
 <div class="callout">
   <p>
-    This page is a practical public summary that mirrors the current setup flow, not legal advice. For exact terms,
-    review the relevant repository license files and final commercial agreements.
+    This page is a plain-language public overview, not legal advice. For exact legal terms, review the AGPL-3.0 license
+    file in the software repository, our <a href="{{ '/terms/' | relative_url }}">Hosted Platform Terms of Service</a>,
+    and any signed enterprise agreement.
   </p>
 </div>

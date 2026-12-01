@@ -1,0 +1,164 @@
+---
+layout: default
+title: Pricing
+description: Transparent pricing for DollhouseMCP Hosted Platform, Team workspaces, Dollhouse AI Supervision Gateway, MCP-AQL Hosted Adapters, and Enterprise deployments. Local Open Source (AGPL-3.0) is always free.
+permalink: /pricing/
+---
+
+<section class="atelier-hero">
+  <div class="hero-grid">
+    <div class="reveal">
+      <span class="hero-kicker">Pricing &amp; modular platform</span>
+      <h1>Start free. Add hosted sync, supervision, and adapters when you need them.</h1>
+      <p class="lead">
+        Run Local Open Source (AGPL-3.0) free forever, or choose the Hosted Platform for encrypted multi-device sync,
+        hosted permission hooks, audit history, and team governance.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="button button-primary"
+          href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval=annual"
+          data-signup-link
+          data-signup-base="{{ site.data.pricing.signup_base_url }}"
+          data-plan-key="pro"
+        >
+          Start free 30-day Pro trial (no card required)
+        </a>
+        <a class="button button-secondary" href="{{ '/#choose-your-path' | relative_url }}">
+          Compare Local vs. Hosted
+        </a>
+        <a class="button button-secondary" href="#bundle-calculator">
+          Estimate team bundle
+        </a>
+      </div>
+      <p class="section-subtle">
+        Already have a hosted workspace? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>
+        or review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
+      </p>
+    </div>
+
+    <aside class="panel panel-primary reveal">
+      <div class="panel-head">Core commitments</div>
+      <div class="panel-body">
+        <ul class="metric-list">
+          <li><strong>Local open source</strong><span>AGPL-3.0 &mdash; always free, never metered</span></li>
+          <li><strong>Hosted Pro trial</strong><span>30 days free, no credit card required</span></li>
+          <li><strong>Gatekeeper checks</strong><span>Unlimited deterministic policy checks</span></li>
+          <li><strong>Model provider keys</strong><span>Bring your own keys, zero token markup</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="showcase" id="hosted-plans" aria-labelledby="hosted-plans-heading">
+  <div class="section-wrap">
+    <div class="pricing-section-header reveal">
+      <div>
+        <p class="eyebrow">Hosted platform plans</p>
+        <h2 class="section-heading" id="hosted-plans-heading">Individual and team plans</h2>
+        <p class="section-subtle">
+          Every hosted account starts free or with a 30-day no-card Pro trial. Switch between monthly and annual billing
+          to compare per-seat savings.
+        </p>
+      </div>
+
+      <div class="billing-toggle" role="group" aria-label="Billing interval" data-billing-toggle>
+        <button
+          class="billing-toggle-btn"
+          type="button"
+          data-billing-interval="monthly"
+          aria-pressed="false"
+        >
+          Monthly
+        </button>
+        <button
+          class="billing-toggle-btn is-active"
+          type="button"
+          data-billing-interval="annual"
+          aria-pressed="true"
+        >
+          Annual <span class="billing-save-pill">{{ site.data.pricing.billing.annual_discount_label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pricing-grid reveal">
+      {% for tier in site.data.pricing.tiers %}
+        {% include pricing-tier.html tier=tier %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="showcase showcase-slab" id="product-modules" aria-labelledby="modules-heading">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Modular platform slots</p>
+      <h2 class="section-heading" id="modules-heading">Add specialized capabilities as they launch</h2>
+      <p class="section-subtle">
+        Pick individual modules à la carte, combine any two for {{ site.data.pricing.bundle_rules.two_module_discount_percent }}% off,
+        or bundle all three in Business for ${{ site.data.pricing.bundle_rules.three_module_annual_per_seat }}/seat/month billed annually.
+        Status badges reflect live availability transparently.
+      </p>
+    </div>
+
+    <div class="card-grid module-slot-grid reveal">
+      {% for mod in site.data.products.modules %}
+        {% include module-slot.html module=mod %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="bundle-calculator" aria-labelledby="calculator-heading">
+  <div class="section-wrap reveal">
+    {% include bundle-calculator.html %}
+  </div>
+</section>
+
+<section class="showcase showcase-slab" id="guarantees" aria-labelledby="guarantees-heading">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Platform guarantees</p>
+      <h2 class="section-heading" id="guarantees-heading">Clear terms with no lock-in traps</h2>
+      <p class="section-subtle">
+        Whether you self-host under AGPL-3.0 or subscribe to the Hosted Platform, these four commitments apply across every plan.
+      </p>
+    </div>
+
+    <div class="guarantees-grid reveal">
+      {% for item in site.data.pricing.guarantees %}
+      <article class="guarantee-card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="prose" id="enterprise" aria-labelledby="enterprise-heading">
+  <p class="eyebrow">Enterprise &amp; procurement</p>
+  <h2 id="enterprise-heading">Need 100+ seats, dedicated hosting, or custom commercial terms?</h2>
+  <p>
+    Organizations deploying DollhouseMCP and Dollhouse AI Supervision Gateway at scale can choose single-tenant or
+    dedicated infrastructure, SAML SSO and SCIM provisioning, custom audit retention, and negotiated SLAs.
+  </p>
+
+  <div class="callout callout-inline reveal">
+    <p>
+      Questions about volume pricing, dedicated deployment, or Hosted SaaS Terms of Service? Talk directly with our team
+      or review <a href="{{ '/licensing.html' | relative_url }}">Licensing</a> and
+      <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>.
+    </p>
+    <div class="callout-actions">
+      <a class="button button-primary" href="mailto:{{ site.data.pricing.sales_email }}?subject=DollhouseMCP%20Enterprise%20Inquiry">
+        Contact enterprise sales
+      </a>
+      <a class="button button-secondary" href="{{ '/licensing.html' | relative_url }}">
+        Read licensing guide
+      </a>
+    </div>
+  </div>
+</section>

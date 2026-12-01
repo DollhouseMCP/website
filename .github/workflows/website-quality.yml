@@ -7,6 +7,7 @@ on:
       - "**/*.html"
       - "_layouts/**"
       - "_includes/**"
+      - "_data/**"
       - "_config.yml"
       - "_blog_posts/**"
       - "_posts/**"

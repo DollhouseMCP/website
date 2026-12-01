@@ -1,0 +1,75 @@
+{% assign tier = include.tier %}
+{% assign status_meta = site.data.products.statuses[tier.status] %}
+{% if tier.status == 'live' %}
+  {% assign resolved_cta_label = tier.cta_label %}
+  {% assign resolved_cta_url = tier.cta_url %}
+  {% assign cta_intent = '' %}
+{% elsif tier.status == 'beta' %}
+  {% assign resolved_cta_label = tier.cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = tier.cta_url %}
+  {% assign cta_intent = 'beta' %}
+{% elsif tier.status == 'early_access' %}
+  {% assign resolved_cta_label = tier.early_access_cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = tier.early_access_url %}
+  {% assign cta_intent = 'early-access' %}
+{% else %}
+  {% assign resolved_cta_label = tier.coming_soon_cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = tier.coming_soon_url %}
+  {% assign cta_intent = '' %}
+{% endif %}
+
+<article class="card card-{{ tier.lane }} pricing-card{% if tier.featured %} pricing-card-featured{% endif %}" data-tier-id="{{ tier.id }}" data-status="{{ tier.status }}">
+  <div class="pricing-card-top">
+    <span class="pill">{{ tier.eyebrow }}</span>
+    <div class="badge-group">
+      {% if tier.badge_note %}
+      <span class="status-badge status-highlight">{{ tier.badge_note }}</span>
+      {% endif %}
+      <span class="status-badge status-{{ status_meta.tone }}">{{ status_meta.label }}</span>
+    </div>
+  </div>
+
+  <div class="pricing-card-head">
+    <h3>{{ tier.name }}</h3>
+    <p class="pricing-tagline">{{ tier.tagline }}</p>
+  </div>
+
+  <div
+    class="pricing-amount"
+    data-price-display
+    data-price-monthly="{{ tier.price_monthly }}"
+    data-price-annual="{{ tier.price_annual }}"
+    data-monthly-note="{{ tier.monthly_note }}"
+    data-annual-note="{{ tier.annual_note }}"
+  >
+    <div class="pricing-figure">
+      <span class="pricing-value" data-price-value>${{ tier.price_annual }}</span>
+      <span class="pricing-unit">{{ tier.price_unit }}</span>
+    </div>
+    <p class="pricing-note" data-price-note>{{ tier.annual_note }}</p>
+  </div>
+
+  <ul class="pricing-features">
+    {% for item in tier.features %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="pricing-card-foot">
+    <a
+      class="button {% if tier.featured %}button-primary{% else %}button-secondary{% endif %} pricing-cta"
+      href="{{ resolved_cta_url }}"
+      {% if tier.status != 'coming_soon' %}
+      data-signup-link
+      data-signup-base="{{ site.data.pricing.signup_base_url }}"
+      data-plan-key="{{ tier.plan_key }}"
+      {% if cta_intent != '' %}data-signup-intent="{{ cta_intent }}"{% endif %}
+      {% endif %}
+    >
+      {{ resolved_cta_label }}
+    </a>
+    {% if tier.microcopy %}
+    <p class="pricing-microcopy">{{ tier.microcopy }}</p>
+    {% endif %}
+  </div>
+</article>
