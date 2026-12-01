@@ -83,6 +83,56 @@ def check_tiers(
     return tiers_by_id
 
 
+def validate_single_module(
+    mod: dict,
+    valid_statuses: set[str],
+    tiers_by_id: dict[str, dict],
+    seen_ids: set[str],
+    seen_calc_keys: set[str],
+    errors: list[str],
+) -> tuple[float, float]:
+    mid = mod.get("id")
+    if not mid:
+        errors.append("_data/products.yml: module missing `id`")
+        return 0.0, 0.0
+    if mid in seen_ids:
+        errors.append(f"_data/products.yml: duplicate module id `{mid}`")
+    seen_ids.add(mid)
+
+    status = mod.get("status")
+    if status not in valid_statuses:
+        errors.append(
+            f"_data/products.yml: module `{mid}` has unknown status `{status}`"
+        )
+
+    linked_tier_id = mod.get("calculator_tier_id")
+    if linked_tier_id and linked_tier_id not in tiers_by_id:
+        errors.append(
+            f"_data/products.yml: module `{mid}` calculator_tier_id `{linked_tier_id}` not found in pricing.yml"
+        )
+
+    mod_pricing = mod.get("pricing", {})
+    if not mod_pricing.get("custom"):
+        check_discount_percent(
+            f"_data/products.yml module `{mid}`",
+            mod_pricing.get("seat_monthly", 0),
+            mod_pricing.get("seat_annual", 0),
+            mod_pricing.get("annual_discount_percent"),
+            errors,
+        )
+
+    if not mod.get("calculator_included"):
+        return 0.0, 0.0
+
+    ckey = mod.get("calculator_plan_key") or mod.get("plan_key")
+    if ckey in seen_calc_keys:
+        errors.append(f"_data/products.yml: duplicate calculator plan_key `{ckey}`")
+    seen_calc_keys.add(ckey)
+    return float(mod_pricing.get("seat_annual", 0)), float(
+        mod_pricing.get("seat_monthly", 0)
+    )
+
+
 def check_modules(
     products: dict,
     valid_statuses: set[str],
@@ -95,45 +145,11 @@ def check_modules(
     calc_monthly_sum = 0.0
 
     for mod in products.get("modules", []):
-        mid = mod.get("id")
-        if not mid:
-            errors.append("_data/products.yml: module missing `id`")
-            continue
-        if mid in seen_ids:
-            errors.append(f"_data/products.yml: duplicate module id `{mid}`")
-        seen_ids.add(mid)
-
-        status = mod.get("status")
-        if status not in valid_statuses:
-            errors.append(
-                f"_data/products.yml: module `{mid}` has unknown status `{status}`"
-            )
-
-        linked_tier_id = mod.get("calculator_tier_id")
-        if linked_tier_id and linked_tier_id not in tiers_by_id:
-            errors.append(
-                f"_data/products.yml: module `{mid}` calculator_tier_id `{linked_tier_id}` not found in pricing.yml"
-            )
-
-        mod_pricing = mod.get("pricing", {})
-        if not mod_pricing.get("custom"):
-            check_discount_percent(
-                f"_data/products.yml module `{mid}`",
-                mod_pricing.get("seat_monthly", 0),
-                mod_pricing.get("seat_annual", 0),
-                mod_pricing.get("annual_discount_percent"),
-                errors,
-            )
-
-        if mod.get("calculator_included"):
-            ckey = mod.get("calculator_plan_key") or mod.get("plan_key")
-            if ckey in seen_calc_keys:
-                errors.append(
-                    f"_data/products.yml: duplicate calculator plan_key `{ckey}`"
-                )
-            seen_calc_keys.add(ckey)
-            calc_annual_sum += mod_pricing.get("seat_annual", 0)
-            calc_monthly_sum += mod_pricing.get("seat_monthly", 0)
+        annual, monthly = validate_single_module(
+            mod, valid_statuses, tiers_by_id, seen_ids, seen_calc_keys, errors
+        )
+        calc_annual_sum += annual
+        calc_monthly_sum += monthly
 
     return calc_annual_sum, calc_monthly_sum
 
