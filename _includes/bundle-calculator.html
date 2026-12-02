@@ -21,11 +21,11 @@
   <div class="calculator-grid">
     <div class="calculator-controls">
       <p class="eyebrow">Bundle calculator</p>
-      <h2 id="calculator-heading">Pick only what you need &mdash; or get all three together.</h2>
+      <h2 id="calculator-heading">Pick only what you need, or get all three together.</h2>
       <p class="section-subtle">
-        Start with one tool at standard pricing, combine any two for {{ rules.two_module_discount_percent }}% off, or
-        get all three in the {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }}/seat/month
-        billed annually.
+        Start with one tool at standard pricing. Combine any two for {{ rules.two_module_discount_percent }}% off, or
+        get all three in the {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }} per seat a
+        month billed annually.
       </p>
 
       <fieldset class="calculator-fieldset">
@@ -110,7 +110,7 @@
       <div class="panel-head">Estimated cost</div>
       <div class="panel-body">
         <div class="calc-tier-banner">
-          <strong data-calc-tier-name>1 tool &mdash; Standard pricing</strong>
+          <strong data-calc-tier-name>1 tool: standard pricing</strong>
           <span class="status-badge status-neutral" data-calc-interval-badge>{{ billing.annual_interval_badge }}</span>
         </div>
 
@@ -161,7 +161,7 @@
             {% if default_team_status != 'live' %}Request early access ({{ rules.default_seats }} seats){% else %}Continue with selected plan{% endif %}
           </a>
           <p class="pricing-microcopy" data-calc-microcopy>
-            Need an individual workspace first? Start a {{ billing.trial_days }}-day free Pro trial with no credit card required.
+            Just for yourself? Start a {{ billing.trial_days }}-day free Pro trial with no credit card required.
           </p>
         </div>
       </div>

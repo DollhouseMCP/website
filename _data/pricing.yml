@@ -87,7 +87,7 @@ tiers:
     price_annual: 20
     annual_discount_percent: 20
     price_unit: "/ seat / month"
-    annual_note: "Billed annually ($240/seat/year — save 20%)"
+    annual_note: "Billed annually ($240/seat/year, save 20%)"
     monthly_note: "Billed monthly per active seat"
     plan_key: "team"
     cta_label: "Start Team workspace"
@@ -109,7 +109,7 @@ tiers:
     lane: "tooling"
     status: early_access
     featured: false
-    badge_note: "Best team value"
+    badge_note: "Save $10/seat/mo"
     tagline: "All three tools together: DollhouseMCP Team, Dollhouse AI Supervision Gateway, and MCP-AQL Hosted Adapters."
     price_monthly: 65
     price_annual: 52
@@ -147,14 +147,14 @@ bundle_rules:
     - 100
 
 guarantees:
-  - title: "Local Open Source (AGPL-3.0) is always free"
-    body: "Run the open-source MCP server locally without usage metering, feature lockouts, or mandatory account sign-up."
+  - title: "Open source under AGPL-3.0, free to run locally"
+    body: "Run the open-source server locally under AGPL-3.0 with no usage metering, feature lockouts, or account sign-up. A commercial license is available if your organization needs non-AGPL terms."
   - title: "Unlimited rule-based Gatekeeper checks"
     body: "Rule-based permission checks and danger-zone blocks are never metered per tool call on local or hosted plans."
   - title: "Bring your own keys for worker agents"
     body: "Connect your own model provider keys for agent execution. DollhouseMCP does not add per-token markups to your LLM spend."
   - title: "30-day transition grace and portable export"
-    body: "Your elements stay yours in open formats. Paid workspaces include a 30-day grace window to export your portfolio if a subscription ends."
+    body: "You own your elements in plain, open files. Paid workspaces include a 30-day grace window to export your portfolio if a subscription ends."
 
 local_vs_hosted:
   rows:
@@ -166,13 +166,13 @@ local_vs_hosted:
       hosted: "Automatic sync across laptops, desktops, and connected MCP clients."
     - criterion: "Hosted permission hooks & audit"
       local: "Local Gatekeeper checks per machine; local logs only."
-      hosted: "Hosted permission hooks, workspace history, and approval queues (with Team & Supervision Gateway)."
+      hosted: "Hosted permission hooks, workspace history, and approval queues (with Team and Supervision Gateway)."
     - criterion: "Team & org policies"
       local: "Individual or self-managed configuration."
-      hosted: "Shared team libraries, role controls, and org-wide policies (Team early access)."
+      hosted: "Shared team libraries, role controls, and shared policies (Team early access)."
     - criterion: "Maintenance & updates"
       local: "You manage Node.js, package upgrades, and local backups."
       hosted: "Managed cloud runtime, updates, and workspace backups."
     - criterion: "License & pricing"
-      local: "AGPL-3.0-or-later — free to run locally, never metered."
-      hosted: "Hosted SaaS Terms of Service — Free tier & 30-day no-card Pro trial."
+      local: "Open source under AGPL-3.0-or-later: free to run locally, never metered. Commercial license available."
+      hosted: "Hosted SaaS Terms of Service: Free tier and 30-day Pro trial with no card required."

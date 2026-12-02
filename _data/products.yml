@@ -65,8 +65,8 @@ modules:
     short_name: "AI Supervision Gateway"
     lane: "tooling"
     category: "Supervision and guardrails"
-    tagline: "Rule-based Gatekeeper checks, human approval queues, and audit logs for AI agents."
-    description: "Monitor and gate agent tool calls with unlimited rule-based Gatekeeper checks, human approval queues, and audit logs while bringing your own model keys."
+    tagline: "Permission rules, isolated checks on mutating and network actions, approval queues, and audit logs for AI agents."
+    description: "Enforce permission rules and run isolated checks on mutating or network actions before agents execute them. Includes human approval queues and audit logs while you bring your own model keys."
     status: early_access
     show_in_nav: true
     nav_url: "/pricing/#product-modules"
@@ -89,8 +89,8 @@ modules:
       custom: false
     highlights:
       - "Unlimited rule-based Gatekeeper checks with zero per-check fees"
-      - "Centralized human approval queues and danger-zone hard blocks"
-      - "Bring your own LLM keys for worker agents with no token markup"
+      - "Isolated checks on mutating and network actions, plus human approval queues"
+      - "Audit logs and BYOK worker agents with no token markup"
 
   - id: mcp-aql-adapters
     name: "MCP-AQL Hosted Adapters"

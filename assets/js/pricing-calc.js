@@ -83,7 +83,7 @@
       return {
         subtotalPerSeat,
         perSeat: subtotalPerSeat,
-        tierLabel: "1 tool \u2014 Standard pricing",
+        tierLabel: "1 tool: standard pricing",
         planKey: selectedModules[0].planKey,
         isFullBundle: false,
       };
@@ -99,7 +99,7 @@
       return {
         subtotalPerSeat,
         perSeat: fullRate,
-        tierLabel: `All ${count} tools \u2014 ${bundleName}`,
+        tierLabel: `All ${count} tools: ${bundleName}`,
         planKey: rules.threePlanKey || "business-bundle",
         isFullBundle: true,
       };
@@ -111,7 +111,7 @@
     return {
       subtotalPerSeat,
       perSeat: discounted,
-      tierLabel: `${count}-tool bundle \u2014 ${twoDiscount}% off`,
+      tierLabel: `${count}-tool bundle: ${twoDiscount}% off`,
       planKey: `bundle-${joinedKeys}`,
       isFullBundle: false,
     };
@@ -246,7 +246,7 @@
     const trialDays = Number(rules.trialDays ?? 30);
     const microcopy = isEnterprise
       ? "Volume discounts, custom contracts, and planned Enterprise options are included in custom quotes."
-      : `Need an individual workspace first? Start a ${trialDays}-day free Pro trial with no credit card required.`;
+      : `Just for yourself? Start a ${trialDays}-day free Pro trial with no credit card required.`;
 
     return {
       count: selectedModules.length,
