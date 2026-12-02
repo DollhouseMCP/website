@@ -176,12 +176,12 @@ def check_bundle_math(
     if rules.get("three_module_annual_per_seat", 0) >= calc_annual_sum:
         errors.append(
             f"Bundle annual rate ({rules.get('three_module_annual_per_seat')}) "
-            f"must be cheaper than à la carte annual sum ({calc_annual_sum})"
+            f"must be cheaper than bought-separately annual sum ({calc_annual_sum})"
         )
     if rules.get("three_module_monthly_per_seat", 0) >= calc_monthly_sum:
         errors.append(
             f"Bundle monthly rate ({rules.get('three_module_monthly_per_seat')}) "
-            f"must be cheaper than à la carte monthly sum ({calc_monthly_sum})"
+            f"must be cheaper than bought-separately monthly sum ({calc_monthly_sum})"
         )
 
 

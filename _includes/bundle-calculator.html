@@ -20,15 +20,16 @@
 >
   <div class="calculator-grid">
     <div class="calculator-controls">
-      <p class="eyebrow">Interactive bundle calculator</p>
-      <h2 id="calculator-heading">Mix modules à la carte or bundle and save.</h2>
+      <p class="eyebrow">Bundle calculator</p>
+      <h2 id="calculator-heading">Pick only what you need &mdash; or get all three together.</h2>
       <p class="section-subtle">
-        Pick 1 module at list price, combine any 2 modules for {{ rules.two_module_discount_percent }}% off, or select all
-        modules for the {{ rules.three_module_name }} at ${{ rules.three_module_annual_per_seat }}/seat/month billed annually.
+        Start with one tool at standard pricing, combine any two for {{ rules.two_module_discount_percent }}% off, or
+        get all three in the {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }}/seat/month
+        billed annually.
       </p>
 
       <fieldset class="calculator-fieldset">
-        <legend>1. Select platform modules</legend>
+        <legend>1. Pick your tools</legend>
         <div class="calculator-module-list">
           {% for mod in site.data.products.modules %}
             {% if mod.calculator_included %}
@@ -106,10 +107,10 @@
     </div>
 
     <aside class="panel panel-primary calculator-summary" aria-live="polite">
-      <div class="panel-head">Estimated investment</div>
+      <div class="panel-head">Estimated cost</div>
       <div class="panel-body">
         <div class="calc-tier-banner">
-          <strong data-calc-tier-name>1 module — List pricing</strong>
+          <strong data-calc-tier-name>1 tool &mdash; Standard pricing</strong>
           <span class="status-badge status-neutral" data-calc-interval-badge>{{ billing.annual_interval_badge }}</span>
         </div>
 
@@ -125,11 +126,11 @@
 
         <dl class="calc-breakdown">
           <div>
-            <dt>Selected modules</dt>
+            <dt>Selected tools</dt>
             <dd data-calc-selected-list>DollhouseMCP Team</dd>
           </div>
           <div>
-            <dt>À la carte subtotal</dt>
+            <dt>Bought separately</dt>
             <dd data-calc-subtotal>$20 / seat / mo</dd>
           </div>
           <div>
@@ -140,14 +141,14 @@
 
         <div class="callout calc-status-note" data-calc-status-note{% if default_team_status == 'live' %} hidden{% endif %}>
           {% if default_team_status != 'live' %}
-          Includes pre-release module availability: DollhouseMCP Team ({{ site.data.products.statuses[default_team_status].label }}). Reserve early access when creating your workspace.
+          Includes early-access or upcoming tools: DollhouseMCP Team ({{ site.data.products.statuses[default_team_status].label }}). You can reserve early access when creating your workspace.
           {% endif %}
         </div>
 
         <div class="callout calc-enterprise-note" data-calc-enterprise-note hidden>
           <p>
-            <strong>100+ seats selected:</strong> Enterprise volume discounts, custom procurement terms, and dedicated
-            deployment planning are available via our sales team.
+            <strong>100+ seats selected:</strong> Volume discounts, custom contracts, and dedicated hosting plans are
+            available through our team.
           </p>
         </div>
 

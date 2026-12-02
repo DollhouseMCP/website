@@ -172,7 +172,7 @@ test("respects dynamic fullBundleCount when more than 3 calculable modules exist
   });
   // Only 3 of 4 selected -> 10% bundle discount instead of full-bundle flat rate
   assert.equal(Math.round(threeOfFour.perSeat * 100) / 100, 55.8);
-  assert.match(threeOfFour.tierLabel, /3-module bundle/);
+  assert.match(threeOfFour.tierLabel, /3-tool bundle/);
 });
 
 test("blank seats avoids flashing default total while keeping per-seat math visible", () => {

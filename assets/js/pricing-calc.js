@@ -73,7 +73,7 @@
       return {
         subtotalPerSeat: 0,
         perSeat: 0,
-        tierLabel: "Select a module to begin",
+        tierLabel: "Pick a tool to start",
         planKey: "pro",
         isFullBundle: false,
       };
@@ -83,7 +83,7 @@
       return {
         subtotalPerSeat,
         perSeat: subtotalPerSeat,
-        tierLabel: "1 module \u2014 List pricing",
+        tierLabel: "1 tool \u2014 Standard pricing",
         planKey: selectedModules[0].planKey,
         isFullBundle: false,
       };
@@ -99,7 +99,7 @@
       return {
         subtotalPerSeat,
         perSeat: fullRate,
-        tierLabel: `All ${count} modules \u2014 ${bundleName}`,
+        tierLabel: `All ${count} tools \u2014 ${bundleName}`,
         planKey: rules.threePlanKey || "business-bundle",
         isFullBundle: true,
       };
@@ -111,7 +111,7 @@
     return {
       subtotalPerSeat,
       perSeat: discounted,
-      tierLabel: `${count}-module bundle \u2014 ${twoDiscount}% off`,
+      tierLabel: `${count}-tool bundle \u2014 ${twoDiscount}% off`,
       planKey: `bundle-${joinedKeys}`,
       isFullBundle: false,
     };
@@ -119,7 +119,7 @@
 
   const buildTotalLine = (count, seats, interval, monthlyTotal, annualTotal) => {
     if (count === 0) {
-      return "Select one or more modules on the left to calculate team pricing.";
+      return "Pick one or more tools on the left to estimate your team price.";
     }
 
     if (seats === null) {
@@ -238,14 +238,14 @@
 
     const statusNote =
       preReleaseModules.length > 0
-        ? `Includes pre-release module availability: ${preReleaseModules
+        ? `Includes early-access or upcoming tools: ${preReleaseModules
             .map((item) => `${item.name} (${item.statusLabel})`)
-            .join(", ")}. Reserve early access when creating your workspace.`
+            .join(", ")}. You can reserve early access when creating your workspace.`
         : "";
 
     const trialDays = Number(rules.trialDays ?? 30);
     const microcopy = isEnterprise
-      ? "Volume discounts, custom procurement terms, and Enterprise roadmap alignment included in quotes."
+      ? "Volume discounts, custom contracts, and planned Enterprise options are included in custom quotes."
       : `Need an individual workspace first? Start a ${trialDays}-day free Pro trial with no credit card required.`;
 
     return {

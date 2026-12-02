@@ -58,15 +58,15 @@ modules:
     highlights:
       - "Encrypted hosted portfolio synced across every device and MCP client"
       - "Hosted Gatekeeper permission hooks and workspace audit history"
-      - "Shared team libraries, role controls, and org-wide policy templates (Team early access)"
+      - "Shared team libraries, roles, and policy templates (Team early access)"
 
   - id: supervision-gateway
     name: "Dollhouse AI Supervision Gateway"
     short_name: "AI Supervision Gateway"
     lane: "tooling"
     category: "Supervision and guardrails"
-    tagline: "Deterministic Gatekeeper supervision, approval queues, and audit logs for autonomous AI agents."
-    description: "Supervise agent tool calls with unlimited deterministic Gatekeeper checks, human-in-the-loop escalation queues, and compliance-ready audit trails while bringing your own model keys."
+    tagline: "Rule-based Gatekeeper checks, human approval queues, and audit logs for AI agents."
+    description: "Monitor and gate agent tool calls with unlimited rule-based Gatekeeper checks, human approval queues, and audit logs while bringing your own model keys."
     status: early_access
     show_in_nav: true
     nav_url: "/pricing/#product-modules"
@@ -88,7 +88,7 @@ modules:
       unit: "seat / month"
       custom: false
     highlights:
-      - "Unlimited deterministic Gatekeeper checks with zero per-check metering"
+      - "Unlimited rule-based Gatekeeper checks with zero per-check fees"
       - "Centralized human approval queues and danger-zone hard blocks"
       - "Bring your own LLM keys for worker agents with no token markup"
 
@@ -96,9 +96,9 @@ modules:
     name: "MCP-AQL Hosted Adapters"
     short_name: "MCP-AQL Adapters"
     lane: "protocol"
-    category: "Protocol connectivity"
-    tagline: "Managed semantic CRUDE adapters connecting external tools and systems over MCP-AQL."
-    description: "Expose external APIs, repositories, and internal tools through unified Create, Read, Update, Delete, and Execute endpoints with runtime introspection and server-side policy binding."
+    category: "Connectors"
+    tagline: "Hosted MCP-AQL connectors for external tools, APIs, and internal systems."
+    description: "Connect external APIs, repositories, and internal tools through unified Create, Read, Update, Delete, and Execute endpoints with runtime discovery and server-side permission checks."
     status: coming_soon
     show_in_nav: true
     nav_url: "/pricing/#product-modules"
@@ -120,17 +120,17 @@ modules:
       unit: "seat / month"
       custom: false
     highlights:
-      - "Managed MCP-AQL connectors with built-in runtime introspection"
-      - "Server-side schema validation and Gatekeeper permission binding"
-      - "Reduces local adapter maintenance and laptop credential sprawl"
+      - "Hosted MCP-AQL connectors with built-in runtime discovery"
+      - "Server-side schema checks and Gatekeeper permission rules"
+      - "Reduces local adapter setup and laptop credential sprawl"
 
   - id: enterprise
     name: "Enterprise & Dedicated"
     short_name: "Enterprise"
     lane: "research"
     category: "Dedicated deployment"
-    tagline: "100+ seats, dedicated deployment planning, custom SLAs, and enterprise procurement."
-    description: "Sales-assisted commercial contracts for organizations with 100+ seats or custom security and procurement needs, including custom retention and roadmap priority for dedicated tenancy and SSO."
+    tagline: "100+ seats, volume pricing, custom contracts, and planned dedicated hosting."
+    description: "Custom annual contracts for organizations with 100+ seats or custom security requirements, including custom retention and planned dedicated hosting, SAML SSO, and SCIM."
     status: live
     show_in_nav: true
     nav_url: "/pricing/#enterprise"
@@ -148,6 +148,6 @@ modules:
       min_seats: 100
       unit: "custom annual contract"
     highlights:
-      - "100+ seats, volume pricing, and consolidated procurement paperwork"
-      - "Planned Enterprise roadmap: dedicated tenancy, SAML SSO, and SCIM"
-      - "Custom SLAs, DPA options, and commercial licensing terms"
+      - "100+ seats, volume discounts, and custom contracts"
+      - "Planned Enterprise roadmap: dedicated hosting, SAML SSO, and SCIM"
+      - "Custom SLAs, DPA options, and commercial licensing"
