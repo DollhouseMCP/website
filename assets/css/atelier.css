@@ -1254,7 +1254,7 @@ main {
   max-width: 100%;
 }
 
-/* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */
+/* External Mermaid styling aligned with Atelier design tokens. */
 
 .prose .mermaid svg .node rect,
 .prose .mermaid svg .node circle,

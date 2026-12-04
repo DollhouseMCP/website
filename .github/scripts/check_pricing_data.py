@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate _data/products.yml, _data/pricing.yml, CSS token hygiene, and public safety."""
 
+from html.parser import HTMLParser
 import json
 import pathlib
 import re
@@ -8,6 +9,47 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+UNSAFE_SCRIPT_TOKENS = ("'unsafe-inline'", "'unsafe-eval'")
+
+PRICING_CHOOSER_TEMPLATES = (
+    "pricing.html",
+    "_includes/bundle-calculator.html",
+    "_includes/compare-local-hosted.html",
+    "_includes/module-slot.html",
+    "_includes/pricing-tier.html",
+    "_includes/status-cta.html",
+    "_includes/header.html",
+    "_includes/footer.html",
+)
+
+PRICING_CHOOSER_SCRIPTS = (
+    "assets/js/pricing-calc.js",
+    "assets/js/pricing-chooser.js",
+)
+
+FORBIDDEN_JS_PATTERNS = (
+    (re.compile(r"<\s*script\b", re.IGNORECASE), "inline <script> tag"),
+    (re.compile(r"\.style\.[a-zA-Z_$][a-zA-Z0-9_$]*\s*="), "inline element.style mutation"),
+    (
+        re.compile(r"""setAttribute\s*\(\s*["']style["']""", re.IGNORECASE),
+        "inline style attribute via setAttribute",
+    ),
+    (
+        re.compile(r"""setAttribute\s*\(\s*["']on[a-z]+["']""", re.IGNORECASE),
+        "inline on*= event handler via setAttribute",
+    ),
+    (
+        re.compile(r"\b(?:innerHTML|outerHTML)\s*="),
+        "raw HTML sink (innerHTML/outerHTML)",
+    ),
+    (
+        re.compile(r"\b(?:insertAdjacentHTML|document\.write)\s*\("),
+        "raw HTML sink (insertAdjacentHTML/document.write)",
+    ),
+    (re.compile(r"\beval\s*\("), "eval() call"),
+    (re.compile(r"\bnew\s+Function\s*\("), "new Function() call"),
+)
 
 
 def load_yaml(path: pathlib.Path):
@@ -206,7 +248,7 @@ def check_css_tokens(errors: list[str]) -> None:
     pure_bw = re.compile(r"#(?:fff(?:fff)?|000(?:000)?)\b", re.IGNORECASE)
 
     mermaid_start = css.find(
-        "/* External Mermaid styling so diagrams stay readable under strict style-src 'self' CSP. */"
+        "/* External Mermaid styling aligned with Atelier design tokens. */"
     )
     mermaid_end = css.find(".prose .mermaid.zoomable")
     if mermaid_start != -1 and mermaid_end != -1:
@@ -225,10 +267,158 @@ def check_css_tokens(errors: list[str]) -> None:
             )
 
 
+def _find_next_liquid_open(text: str, pos: int) -> tuple[int, str]:
+    idx_tag = text.find("{%", pos)
+    idx_var = text.find("{{", pos)
+    if idx_tag == -1 and idx_var == -1:
+        return -1, ""
+    if idx_var == -1 or (idx_tag != -1 and idx_tag < idx_var):
+        return idx_tag, "%}"
+    return idx_var, "}}"
+
+
+def _strip_liquid_tags(text: str) -> str:
+    """Replace Liquid tags/expressions with spaces so HTMLParser inspects markup cleanly."""
+    out: list[str] = []
+    pos = 0
+    while True:
+        start, close_delim = _find_next_liquid_open(text, pos)
+        if start == -1:
+            out.append(text[pos:])
+            return "".join(out)
+        out.append(text[pos:start])
+        end = text.find(close_delim, start + 2)
+        if end == -1:
+            out.append(text[start:])
+            return "".join(out)
+        out.append(" ")
+        pos = end + 2
+
+
+class _MetaCspExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.policies: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "meta":
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if attr_map.get("http-equiv", "").strip().lower() == "content-security-policy":
+            content = attr_map.get("content", "").strip()
+            if content:
+                self.policies.append(content)
+
+
+class _InlineHygieneParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.violations: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_lower = tag.lower()
+        if tag_lower in ("script", "style"):
+            self.violations.append(f"inline <{tag_lower}> tag is not allowed")
+
+        for raw_name, _ in attrs:
+            name = raw_name.lower()
+            if name == "style":
+                self.violations.append(f"inline style= attribute on <{tag_lower}> is not allowed")
+            elif name.startswith("on") and len(name) > 2 and name[2:].isalpha():
+                self.violations.append(
+                    f"inline event handler `{name}=` on <{tag_lower}> is not allowed"
+                )
+
+
+def parse_csp_directives(policy: str) -> dict[str, list[str]]:
+    directives: dict[str, list[str]] = {}
+    for raw_part in policy.split(";"):
+        tokens = raw_part.strip().split()
+        if not tokens:
+            continue
+        name = tokens[0].lower()
+        directives[name] = [tok.lower() for tok in tokens[1:]]
+    return directives
+
+
+def extract_headers_csp(headers_text: str) -> str | None:
+    prefix = "content-security-policy:"
+    for line in headers_text.splitlines():
+        stripped = line.strip()
+        if stripped.lower().startswith(prefix):
+            return stripped[len(prefix) :].strip()
+    return None
+
+
+def extract_meta_csp(layout_html: str) -> str | None:
+    parser = _MetaCspExtractor()
+    parser.feed(_strip_liquid_tags(layout_html))
+    return parser.policies[0] if parser.policies else None
+
+
+def validate_csp_policy(source_label: str, policy: str, errors: list[str]) -> None:
+    directives = parse_csp_directives(policy)
+    script_tokens = directives.get("script-src")
+    if script_tokens is None:
+        errors.append(f"{source_label}: CSP is missing a `script-src` directive")
+        return
+
+    for directive_name in ("script-src", "default-src"):
+        tokens = directives.get(directive_name, [])
+        for forbidden in UNSAFE_SCRIPT_TOKENS:
+            if forbidden in tokens:
+                errors.append(
+                    f"{source_label}: CSP `{directive_name}` must not contain {forbidden}"
+                )
+
+
 def check_csp_strict(errors: list[str]) -> None:
-    layout = (ROOT / "_layouts/default.html").read_text(encoding="utf-8")
-    if "'unsafe-inline'" in layout:
-        errors.append("_layouts/default.html: CSP still contains 'unsafe-inline'")
+    headers_text = (ROOT / "_headers").read_text(encoding="utf-8")
+    headers_csp = extract_headers_csp(headers_text)
+    if not headers_csp:
+        errors.append("_headers: missing Content-Security-Policy header")
+    else:
+        validate_csp_policy("_headers", headers_csp, errors)
+
+    layout_html = (ROOT / "_layouts/default.html").read_text(encoding="utf-8")
+    meta_csp = extract_meta_csp(layout_html)
+    if not meta_csp:
+        errors.append("_layouts/default.html: missing Content-Security-Policy meta tag")
+    else:
+        validate_csp_policy("_layouts/default.html", meta_csp, errors)
+
+
+def check_template_inline_hygiene(
+    label: str, html_text: str, errors: list[str]
+) -> None:
+    parser = _InlineHygieneParser()
+    parser.feed(_strip_liquid_tags(html_text))
+    for violation in parser.violations:
+        errors.append(f"{label}: {violation}")
+
+
+def check_js_inline_hygiene(label: str, js_text: str, errors: list[str]) -> None:
+    for pattern, description in FORBIDDEN_JS_PATTERNS:
+        if pattern.search(js_text):
+            errors.append(f"{label}: forbidden {description}")
+
+
+def check_inline_hygiene(errors: list[str]) -> None:
+    for rel_path in PRICING_CHOOSER_TEMPLATES:
+        path = ROOT / rel_path
+        if not path.is_file():
+            errors.append(f"{rel_path}: expected pricing/chooser template is missing")
+            continue
+        check_template_inline_hygiene(
+            rel_path, path.read_text(encoding="utf-8"), errors
+        )
+
+    for rel_path in PRICING_CHOOSER_SCRIPTS:
+        path = ROOT / rel_path
+        if not path.is_file():
+            errors.append(f"{rel_path}: expected pricing/chooser script is missing")
+            continue
+        check_js_inline_hygiene(rel_path, path.read_text(encoding="utf-8"), errors)
 
 
 def main() -> int:
@@ -236,6 +426,7 @@ def main() -> int:
     check_data_consistency(errors)
     check_css_tokens(errors)
     check_csp_strict(errors)
+    check_inline_hygiene(errors)
 
     if errors:
         print("Pricing/data validation failed:", file=sys.stderr)
@@ -243,7 +434,9 @@ def main() -> int:
             print(f" - {err}", file=sys.stderr)
         return 1
 
-    print("All pricing YAML, bundle math, CSS token, and CSP checks passed.")
+    print(
+        "All pricing YAML, bundle math, CSS token, CSP, and inline-hygiene checks passed."
+    )
     return 0
 
 
