@@ -82,9 +82,9 @@ modules:
     calculator_name: "Dollhouse AI Supervision Gateway"
     calculator_plan_key: "supervision-gateway"
     pricing:
-      seat_monthly: 42
+      seat_monthly: 42.50
       seat_annual: 34
-      annual_discount_percent: 19
+      annual_discount_percent: 20
       unit: "seat / month"
       custom: false
     highlights:

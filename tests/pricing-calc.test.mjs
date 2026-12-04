@@ -25,7 +25,7 @@ const MODULES = [
     name: "Dollhouse AI Supervision Gateway",
     planKey: "supervision-gateway",
     priceAnnual: 34,
-    priceMonthly: 42,
+    priceMonthly: 42.5,
     status: "early_access",
     statusLabel: "Early access",
   },
@@ -53,6 +53,7 @@ const RULES = {
 
 test("formatCurrency formats whole dollars and fractional cents cleanly", () => {
   assert.equal(formatCurrency(20), "$20");
+  assert.equal(formatCurrency(42.5), "$42.50");
   assert.equal(formatCurrency(48.6), "$48.60");
   assert.equal(formatCurrency(2400), "$2,400");
 });
@@ -156,9 +157,9 @@ test("all calculable modules trigger Business Bundle rate on annual and monthly"
     fullBundleCount: 3,
     rules: RULES,
   });
-  assert.equal(monthly.subtotalPerSeat, 77);
+  assert.equal(monthly.subtotalPerSeat, 77.5);
   assert.equal(monthly.perSeat, 65);
-  assert.equal(monthly.savingsPerSeat, 12);
+  assert.equal(monthly.savingsPerSeat, 12.5);
   assert.equal(monthly.monthlyTotal, 650);
 });
 

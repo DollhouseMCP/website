@@ -116,7 +116,7 @@ tiers:
     annual_discount_percent: 20
     price_unit: "/ seat / month"
     annual_note: "Billed annually (save 20% vs. monthly; saves $10/seat/mo vs. bought separately)"
-    monthly_note: "Billed monthly (saves $12/seat/mo vs. bought separately)"
+    monthly_note: "Billed monthly (saves $12.50/seat/mo vs. bought separately)"
     plan_key: "business-bundle"
     cta_label: "Start Business Bundle"
     cta_url: "https://mcp.dollhousemcp.com/signup?plan=business-bundle&interval=annual"
@@ -147,8 +147,8 @@ bundle_rules:
     - 100
 
 guarantees:
-  - title: "Open source under AGPL-3.0, free to run locally"
-    body: "Run the open-source server locally under AGPL-3.0 with no usage metering, feature lockouts, or account sign-up. A commercial license is available if your organization needs non-AGPL terms."
+  - title: "Open source under AGPL-3.0-or-later, free to run locally"
+    body: "Run the open-source server locally under AGPL-3.0-or-later with no usage metering, feature lockouts, or account sign-up. A commercial license is available if your organization needs non-AGPL terms."
   - title: "Unlimited rule-based Gatekeeper checks"
     body: "Rule-based permission checks and danger-zone blocks are never metered per tool call on local or hosted plans."
   - title: "Bring your own keys for worker agents"
