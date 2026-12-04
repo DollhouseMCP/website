@@ -1,0 +1,36 @@
+{% assign item = include.item %}
+{% assign status_meta = site.data.products.statuses[item.status] %}
+{% assign is_primary = include.primary %}
+{% assign extra_class = include.extra_class | default: '' %}
+{% assign is_custom = include.custom | default: false %}
+
+{% if item.status == 'live' %}
+  {% assign resolved_cta_label = item.cta_label %}
+  {% assign resolved_cta_url = item.cta_url %}
+  {% assign cta_intent = '' %}
+{% elsif item.status == 'beta' %}
+  {% assign resolved_cta_label = item.cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = item.cta_url %}
+  {% assign cta_intent = 'beta' %}
+{% elsif item.status == 'early_access' %}
+  {% assign resolved_cta_label = item.early_access_cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = item.early_access_url %}
+  {% assign cta_intent = 'early-access' %}
+{% else %}
+  {% assign resolved_cta_label = item.coming_soon_cta_label | default: status_meta.default_cta_label %}
+  {% assign resolved_cta_url = item.coming_soon_url %}
+  {% assign cta_intent = '' %}
+{% endif %}
+
+<a
+  class="button {% if is_primary %}button-primary{% else %}button-secondary{% endif %}{% if extra_class != '' %} {{ extra_class }}{% endif %}"
+  href="{{ resolved_cta_url }}"
+  {% if is_custom != true and item.status != 'coming_soon' and item.plan_key %}
+  data-signup-link
+  data-signup-base="{{ site.data.pricing.signup_base_url }}"
+  data-plan-key="{{ item.plan_key }}"
+  {% if cta_intent != '' %}data-signup-intent="{{ cta_intent }}"{% endif %}
+  {% endif %}
+>
+  {{ resolved_cta_label }}
+</a>

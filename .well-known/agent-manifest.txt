@@ -11,7 +11,7 @@
 ## Identity
 
 name: DollhouseMCP
-organization: Dollhouse Research (DollhouseMCP Inc.)
+organization: Dollhouse Research (Dollhouse MCP Inc.)
 site: https://dollhousemcp.com
 contact: contact@dollhousemcp.com
 type: open-source-project-documentation

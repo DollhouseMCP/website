@@ -1,0 +1,168 @@
+{% assign billing = site.data.pricing.billing %}
+<section class="motif-band motif-band-install" id="choose-your-path" aria-labelledby="compare-heading">
+  <div class="section-wrap">
+    <div class="motif-strip reveal" aria-hidden="true">
+      <span class="motif-tile motif-a"></span>
+      <span class="motif-tile motif-b"></span>
+      <span class="motif-tile motif-c"></span>
+      <span class="motif-tile motif-d"></span>
+      <span class="motif-tile motif-e"></span>
+      <span class="motif-tile motif-f"></span>
+    </div>
+
+    <div class="compare-shell reveal" data-deployment-chooser>
+      <div class="compare-header">
+        <p class="eyebrow">Choose how you run DollhouseMCP</p>
+        <h2 id="compare-heading">Compare Hosted Platform vs. Local Open Source before you install.</h2>
+        <p class="compare-lead">
+          Both options use the same building blocks (personas, skills, templates, agents, memories, and ensembles).
+          Compare the differences below, then pick a path to see setup steps.
+        </p>
+      </div>
+
+      <div class="table-wrap compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Hosted Platform <span class="status-badge status-live">Fastest cloud setup</span></th>
+              <th scope="col">Local Open Source <span class="status-badge status-neutral">Full local control &middot; AGPL-3.0</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in site.data.pricing.local_vs_hosted.rows %}
+            <tr>
+              <th scope="row">{{ row.criterion }}</th>
+              <td>{{ row.hosted }}</td>
+              <td>{{ row.local }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <fieldset class="chooser-actions">
+        <legend class="sr-only">Choose a deployment path</legend>
+        <button
+          class="button button-primary chooser-trigger"
+          type="button"
+          id="chooser-btn-hosted"
+          data-chooser-trigger="hosted"
+          aria-expanded="false"
+          aria-controls="chooser-panel-hosted"
+        >
+          Choose Hosted Platform (Cloud sync)
+        </button>
+        <button
+          class="button button-secondary chooser-trigger"
+          type="button"
+          id="chooser-btn-local"
+          data-chooser-trigger="local"
+          aria-expanded="false"
+          aria-controls="chooser-panel-local"
+        >
+          Choose Local Open Source (AGPL)
+        </button>
+      </fieldset>
+
+      <p class="chooser-empty" data-chooser-empty>
+        Select <strong>Hosted Platform</strong> or <strong>Local Open Source</strong> above to reveal setup steps for your chosen path.
+      </p>
+
+      <section
+        class="chooser-panel chooser-panel-hosted"
+        id="chooser-panel-hosted"
+        data-chooser-panel="hosted"
+        aria-labelledby="chooser-hosted-heading"
+        tabindex="-1"
+        hidden
+      >
+        <div class="chooser-panel-body">
+          <p class="eyebrow">Hosted Platform</p>
+          <h3 id="chooser-hosted-heading">Start free on the Hosted Platform. No credit card required.</h3>
+          <p>
+            Create a permanent Free Hosted account or try Pro free for {{ billing.trial_days }} days with synced
+            portfolios across devices, hosted Gatekeeper permission hooks, workspace history, and open-format export.
+          </p>
+          <div class="chooser-cta-row">
+            <a
+              class="button button-primary"
+              href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}"
+            >
+              {{ billing.trial_label }}
+            </a>
+            <a
+              class="button button-secondary"
+              href="{{ site.data.pricing.signup_base_url }}?plan=free&amp;interval={{ billing.default_interval }}"
+            >
+              Start with Free Hosted
+            </a>
+            <a class="chooser-text-link" href="{{ '/pricing/' | relative_url }}">
+              Compare all plans &amp; modules
+            </a>
+          </div>
+          <p class="chooser-note">
+            Already have an account? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="chooser-panel chooser-panel-local"
+        id="chooser-panel-local"
+        data-chooser-panel="local"
+        aria-labelledby="chooser-local-heading"
+        tabindex="-1"
+        hidden
+      >
+        <div class="chooser-panel-body">
+          <p class="eyebrow">Local Open Source (AGPL-3.0-or-later)</p>
+          <h3 id="chooser-local-heading">Launch the guided local installer.</h3>
+          <p>
+            Open source under AGPL-3.0, with a commercial license available. Free to run locally on your own machine,
+            with no metering. Copy this command into a terminal to open the guided setup flow for Claude Desktop,
+            Claude Code, Cursor, VS Code, Codex, Gemini CLI, and other MCP clients.
+          </p>
+          <div class="install-code-block">
+            <button
+              class="copy-button copy-button-code"
+              type="button"
+              data-copy-text="npx @dollhousemcp/mcp-server@latest --web"
+              aria-label="Copy guided installer command"
+              title="Copy guided installer command"
+            ><span class="sr-only">Copy guided installer command</span></button>
+            <pre><code>npx @dollhousemcp/mcp-server@latest --web</code></pre>
+          </div>
+          <p class="install-hint">
+            The guided flow opens a local web server and configures DollhouseMCP for your installed MCP clients.
+          </p>
+          <p class="install-more">
+            Prefer manual configuration? See the
+            <a href="https://github.com/DollhouseMCP/mcp-server/blob/main/docs/guides/quick-start.md">full setup guide</a>
+            or review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
+          </p>
+        </div>
+      </section>
+
+      <noscript>
+        <div class="callout chooser-noscript">
+          <p>
+            <strong>JavaScript is disabled.</strong> Choose your setup directly:
+          </p>
+          <ul>
+            <li>
+              <strong>Hosted Platform:</strong>
+              <a href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}">{{ billing.trial_label }}</a>
+              or compare tiers on the <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>.
+            </li>
+            <li>
+              <strong>Local Open Source (AGPL-3.0):</strong> Run
+              <code>npx @dollhousemcp/mcp-server@latest --web</code> in your terminal or read the
+              <a href="https://github.com/DollhouseMCP/mcp-server/blob/main/docs/guides/quick-start.md">GitHub quick-start guide</a>.
+            </li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</section>

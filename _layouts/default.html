@@ -19,7 +19,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} Blog Feed" href="{{ '/blog/feed.xml' | relative_url }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/atelier.css' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/atelier.css' | relative_url }}?v=20261202a" />
   </head>
   <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
     <div class="page-noise" aria-hidden="true"></div>
@@ -32,6 +32,8 @@
 
     {% include footer.html %}
     <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/pricing-calc.js' | relative_url }}?v=20261202c" defer></script>
+    <script src="{{ '/assets/js/pricing-chooser.js' | relative_url }}?v=20261202a" defer></script>
     {% if page.mermaid %}
     <script src="{{ '/assets/js/mermaid.min.js' | relative_url }}?v=20260516a" defer></script>
     <script src="{{ '/assets/js/mermaid-init.js' | relative_url }}?v=20260516c" defer></script>

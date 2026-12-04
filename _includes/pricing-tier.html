@@ -1,0 +1,47 @@
+{% assign tier = include.tier %}
+{% assign status_meta = site.data.products.statuses[tier.status] %}
+
+<article class="card card-{{ tier.lane }} pricing-card{% if tier.featured %} pricing-card-featured{% endif %}" data-tier-id="{{ tier.id }}" data-status="{{ tier.status }}">
+  <div class="pricing-card-top">
+    <span class="pill">{{ tier.eyebrow }}</span>
+    <div class="badge-group">
+      {% if tier.badge_note %}
+      <span class="status-badge status-highlight">{{ tier.badge_note }}</span>
+      {% endif %}
+      <span class="status-badge status-{{ status_meta.tone }}">{{ status_meta.label }}</span>
+    </div>
+  </div>
+
+  <div class="pricing-card-head">
+    <h3>{{ tier.name }}</h3>
+    <p class="pricing-tagline">{{ tier.tagline }}</p>
+  </div>
+
+  <div
+    class="pricing-amount"
+    data-price-display
+    data-price-monthly="{{ tier.price_monthly }}"
+    data-price-annual="{{ tier.price_annual }}"
+    data-monthly-note="{{ tier.monthly_note }}"
+    data-annual-note="{{ tier.annual_note }}"
+  >
+    <div class="pricing-figure">
+      <span class="pricing-value" data-price-value>${{ tier.price_annual }}</span>
+      <span class="pricing-unit">{{ tier.price_unit }}</span>
+    </div>
+    <p class="pricing-note" data-price-note>{{ tier.annual_note }}</p>
+  </div>
+
+  <ul class="pricing-features">
+    {% for item in tier.features %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="pricing-card-foot">
+    {% include status-cta.html item=tier primary=tier.featured extra_class="pricing-cta" %}
+    {% if tier.microcopy %}
+    <p class="pricing-microcopy">{{ tier.microcopy }}</p>
+    {% endif %}
+  </div>
+</article>

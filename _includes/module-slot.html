@@ -1,0 +1,53 @@
+{% assign mod = include.module %}
+{% assign status_meta = site.data.products.statuses[mod.status] %}
+{% assign mod_primary = false %}
+{% if mod.status == 'live' %}{% assign mod_primary = true %}{% endif %}
+
+<article class="card card-{{ mod.lane }} module-slot" data-module-slot="{{ mod.id }}" data-status="{{ mod.status }}">
+  <div class="pricing-card-top">
+    <span class="pill">{{ mod.category }}</span>
+    <span class="status-badge status-{{ status_meta.tone }}">{{ status_meta.label }}</span>
+  </div>
+
+  <div class="card-family card-family-{{ mod.lane }}" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <div class="module-slot-head">
+    <h3>{{ mod.name }}</h3>
+    <p class="module-tagline">{{ mod.tagline }}</p>
+  </div>
+
+  <p class="module-description">{{ mod.description }}</p>
+
+  {% if mod.pricing.custom %}
+  <div class="module-price-strip">
+    <strong class="module-price-figure">Custom annual pricing</strong>
+    <span class="module-price-note">{{ mod.pricing.min_seats }}+ seats &middot; Custom annual contract</span>
+  </div>
+  {% else %}
+  {% capture annual_note_text %}Billed annually per seat (save {{ mod.pricing.annual_discount_percent }}%){% endcapture %}
+  <div
+    class="module-price-strip"
+    data-price-display
+    data-price-monthly="{{ mod.pricing.seat_monthly }}"
+    data-price-annual="{{ mod.pricing.seat_annual }}"
+    data-monthly-note="Billed monthly per seat"
+    data-annual-note="{{ annual_note_text }}"
+  >
+    <strong class="module-price-figure"><span data-price-value>${{ mod.pricing.seat_annual }}</span> <span class="pricing-unit">/ {{ mod.pricing.unit }}</span></strong>
+    <span class="module-price-note" data-price-note>{{ annual_note_text }}</span>
+  </div>
+  {% endif %}
+
+  <ul class="pricing-features">
+    {% for item in mod.highlights %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="module-slot-foot">
+    {% include status-cta.html item=mod primary=mod_primary custom=mod.pricing.custom %}
+    {% if mod.docs_url %}
+    <a class="chooser-text-link" href="{{ mod.docs_url | relative_url }}">Explore architecture</a>
+    {% endif %}
+  </div>
+</article>

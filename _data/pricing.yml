@@ -1,0 +1,178 @@
+# Structured pricing tiers, bundle rules, and platform guarantees for /pricing/.
+# Flip any tier's `status` (live | beta | early_access | coming_soon) to
+# transition badges and CTAs cleanly without editing HTML layouts.
+#
+# Signup query-parameter contract (documented for mcp.dollhousemcp.com/signup):
+#   ?plan=<plan_key>&interval=<annual|monthly>[&seats=<N>][&intent=<early-access|beta>]
+# For 2-module calculator selections, `plan` uses `bundle-<key1>+<key2>`
+# (URL-encoded as `bundle-<key1>%2B<key2>` by URLSearchParams).
+# YAML `cta_url` and `early_access_url` values serve as the no-JS fallback.
+
+signup_base_url: "https://mcp.dollhousemcp.com/signup"
+console_url: "https://mcp.dollhousemcp.com/console"
+sales_email: "contact@dollhousemcp.com"
+
+billing:
+  default_interval: "annual"
+  annual_discount_label: "Save up to 22%"
+  annual_interval_badge: "Annual billing"
+  monthly_interval_badge: "Monthly billing"
+  trial_days: 30
+  trial_label: "Start free 30-day Pro trial (no card required)"
+
+tiers:
+  - id: free
+    name: "Free Hosted"
+    eyebrow: "Individual"
+    lane: "core"
+    status: live
+    featured: false
+    tagline: "Personal hosted portfolio with multi-device sync and zero credit card required."
+    price_monthly: 0
+    price_annual: 0
+    annual_discount_percent: 0
+    price_unit: "/ month"
+    annual_note: "Free forever for personal hosted use"
+    monthly_note: "Free forever for personal hosted use"
+    plan_key: "free"
+    cta_label: "Start free hosted account"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=free&interval=annual"
+    early_access_cta_label: "Request Free Hosted access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=free&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=Free%20Hosted%20Waitlist"
+    microcopy: "No credit card required. Export your portfolio anytime."
+    features:
+      - "Hosted MCP endpoint across your personal devices"
+      - "Core starter elements and personal portfolio sync"
+      - "Unlimited rule-based Gatekeeper checks"
+      - "Portable portfolio export in open file formats"
+
+  - id: pro
+    name: "Pro"
+    eyebrow: "Power users"
+    lane: "core"
+    status: live
+    featured: true
+    badge_note: "30-day free trial"
+    tagline: "Expanded hosted sync, hosted permission hooks, workspace history, and priority support."
+    price_monthly: 9
+    price_annual: 7
+    annual_discount_percent: 22
+    price_unit: "/ month"
+    annual_note: "Billed $84/year (save 22% vs. monthly)"
+    monthly_note: "Billed monthly, cancel anytime"
+    plan_key: "pro"
+    cta_label: "Start free 30-day Pro trial"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual"
+    early_access_cta_label: "Request Pro early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join Pro waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Pro%20Waitlist"
+    microcopy: "No credit card required for your 30-day trial."
+    features:
+      - "Everything in Free Hosted with expanded portfolio capacity"
+      - "Hosted permission hooks and retained audit history"
+      - "Multi-client profile sync across Claude, Cursor, VS Code, and CLI"
+      - "Portable portfolio export and billing grace window"
+
+  - id: team
+    name: "Team"
+    eyebrow: "Organizations"
+    lane: "protocol"
+    status: early_access
+    featured: false
+    tagline: "Shared element libraries, role-based access, and org-wide policy controls for teams."
+    price_monthly: 25
+    price_annual: 20
+    annual_discount_percent: 20
+    price_unit: "/ seat / month"
+    annual_note: "Billed annually ($240/seat/year, save 20%)"
+    monthly_note: "Billed monthly per active seat"
+    plan_key: "team"
+    cta_label: "Start Team workspace"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual"
+    early_access_cta_label: "Request Team early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join Team waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Team%20Waitlist"
+    microcopy: "Combine with Supervision Gateway or MCP-AQL Adapters below."
+    features:
+      - "Shared team portfolios with versioned publishing"
+      - "Role-based access controls and org-wide Gatekeeper policies"
+      - "Centralized audit logs across connected MCP clients"
+      - "Eligible for multi-module bundle discounts below"
+
+  - id: business
+    name: "Business Bundle"
+    eyebrow: "All 3 tools"
+    lane: "tooling"
+    status: early_access
+    featured: false
+    badge_note: "Save $10/seat/mo"
+    tagline: "All three tools together: DollhouseMCP Team, Dollhouse AI Supervision Gateway, and MCP-AQL Hosted Adapters."
+    price_monthly: 65
+    price_annual: 52
+    annual_discount_percent: 20
+    price_unit: "/ seat / month"
+    annual_note: "Billed annually (save 20% vs. monthly; saves $10/seat/mo vs. bought separately)"
+    monthly_note: "Billed monthly (saves $12.50/seat/mo vs. bought separately)"
+    plan_key: "business-bundle"
+    cta_label: "Start Business Bundle"
+    cta_url: "https://mcp.dollhousemcp.com/signup?plan=business-bundle&interval=annual"
+    early_access_cta_label: "Request Business Bundle early access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=business-bundle&interval=annual&intent=early-access"
+    coming_soon_cta_label: "Join Business Bundle waitlist"
+    coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Business%20Bundle%20Waitlist"
+    microcopy: "Includes all three tools on one bill as each rolls out."
+    features:
+      - "DollhouseMCP Team workspace and shared policies"
+      - "Dollhouse AI Supervision Gateway with unlimited rule-based checks"
+      - "MCP-AQL Hosted Adapters as connectors launch"
+      - "One invoice, priority support, and grace-period export"
+
+bundle_rules:
+  two_module_discount_percent: 10
+  three_module_monthly_per_seat: 65
+  three_module_annual_per_seat: 52
+  three_module_name: "Business Bundle"
+  three_module_plan_key: "business-bundle"
+  enterprise_seat_threshold: 100
+  default_seats: 10
+  seat_presets:
+    - 5
+    - 10
+    - 25
+    - 50
+    - 100
+
+guarantees:
+  - title: "Open source under AGPL-3.0-or-later, free to run locally"
+    body: "Run the open-source server locally under AGPL-3.0-or-later with no usage metering, feature lockouts, or account sign-up. A commercial license is available if your organization needs non-AGPL terms."
+  - title: "Unlimited rule-based Gatekeeper checks"
+    body: "Rule-based permission checks and danger-zone blocks are never metered per tool call on local or hosted plans."
+  - title: "Bring your own keys for worker agents"
+    body: "Connect your own model provider keys for agent execution. DollhouseMCP does not add per-token markups to your LLM spend."
+  - title: "30-day transition grace and portable export"
+    body: "You own your elements in plain, open files. Paid workspaces include a 30-day grace window to export your portfolio if a subscription ends."
+
+local_vs_hosted:
+  rows:
+    - criterion: "Where data lives"
+      local: "Plain files in your local portfolio on disk, with optional GitHub backup."
+      hosted: "Encrypted hosted workspace with portable open-format export."
+    - criterion: "Multi-device sync"
+      local: "Manual or Git-managed sync between machines."
+      hosted: "Automatic sync across laptops, desktops, and connected MCP clients."
+    - criterion: "Hosted permission hooks & audit"
+      local: "Local Gatekeeper checks per machine; local logs only."
+      hosted: "Hosted permission hooks, workspace history, and approval queues (with Team and Supervision Gateway)."
+    - criterion: "Team & org policies"
+      local: "Individual or self-managed configuration."
+      hosted: "Shared team libraries, role controls, and shared policies (Team early access)."
+    - criterion: "Maintenance & updates"
+      local: "You manage Node.js, package upgrades, and local backups."
+      hosted: "Managed cloud runtime, updates, and workspace backups."
+    - criterion: "License & pricing"
+      local: "Open source under AGPL-3.0-or-later: free to run locally, never metered. Commercial license available."
+      hosted: "Hosted SaaS Terms of Service: Free tier and 30-day Pro trial with no card required."

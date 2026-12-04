@@ -47,6 +47,7 @@ exclude:
   - vendor
   - Gemfile
   - Gemfile.lock
+  - tests
 
 # Include specific files
 include:
