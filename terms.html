@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Terms of Service
-description: Plain-language summary of the DollhouseMCP Hosted Platform Terms of Service covering data portability, trials, and open-source separation.
+description: Hosted Platform Terms of Service for Dollhouse MCP Inc. covering hosted workspaces, billing, 30-day transition grace, data portability, and open-source separation.
 permalink: /terms/
 main_class: prose
 ---
@@ -11,55 +11,260 @@ main_class: prose
 
 <div class="callout">
   <p>
-    <strong>Plain-language summary:</strong> Full binding Hosted Platform Terms of Service will be published at this URL
-    prior to general availability and paid billing activation. Nothing on this page constitutes legal advice.
+    <strong>Effective Date:</strong> December 7, 2026<br>
+    <strong>Last Updated:</strong> December 7, 2026<br>
+    <strong>Operator:</strong> Dollhouse MCP Inc., a Delaware corporation (&ldquo;DollhouseMCP,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)<br>
+    <strong>Service Covered:</strong> The DollhouseMCP Hosted Platform (<code>mcp.dollhousemcp.com</code>, our web console, hosted MCP endpoints, and hosted APIs &mdash; collectively, the &ldquo;Hosted Platform&rdquo; or &ldquo;Service&rdquo;).
   </p>
 </div>
 
-<p class="lead">
-  Hosted workspaces on <code>mcp.dollhousemcp.com</code> are provided by Dollhouse MCP Inc. under our Hosted Platform
-  Terms of Service. Local self-hosted installations of the open-source server remain separately governed by AGPL-3.0-or-later.
-</p>
-
-<h2>Scope of hosted service</h2>
+<h2>1. Agreement and Scope (Strict Separation from Local Open Source)</h2>
 <p>
-  These terms apply when you create an account on the DollhouseMCP Hosted Platform (Free Hosted and Pro, plus upcoming
-  Team, Dollhouse AI Supervision Gateway, MCP-AQL Hosted Adapters, and Enterprise Dedicated offerings as they become
-  available). They do not restrict your rights under AGPL-3.0-or-later when running the open-source software locally.
+  By clicking &ldquo;I agree&rdquo; during account registration, creating an account on <code>mcp.dollhousemcp.com</code>,
+  or accessing or using the Hosted Platform, you agree to be bound by these Hosted Platform Terms of Service (these
+  &ldquo;Terms&rdquo;), together with our <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> (collectively, the
+  &ldquo;Agreement&rdquo;). If you use the Hosted Platform on behalf of a company or other legal entity, you represent
+  that you have authority to bind that entity, and &ldquo;you&rdquo; refers to that entity.
 </p>
-
-<h2>Your data and portable export</h2>
+<p><strong>Strict Separation from Local Open Source Software:</strong></p>
 <ul>
-  <li>You retain full ownership of all personas, skills, templates, agents, memories, ensembles, and policy rules you store on the Hosted Platform.</li>
-  <li>Portable portfolio export in standard open file formats is provided so you can move back to Local Open Source at any time.</li>
-  <li>You connect your own model provider API keys for worker agents; DollhouseMCP does not resell or mark up third-party LLM tokens.</li>
+  <li>
+    <strong>Local Open Source (<code>AGPL-3.0-or-later</code>):</strong> The downloadable open-source DollhouseMCP
+    server (<code>@dollhousemcp/mcp-server</code>) is licensed separately under the <strong>GNU Affero General Public
+    License v3.0 or later (AGPL-3.0-or-later)</strong>. Nothing in these Terms restricts, limits, or alters your rights
+    or obligations under AGPL-3.0-or-later when you download, run, modify, or self-host the open-source software on your
+    own hardware. Local Open Source installations are free to run locally, require no account registration, and are never
+    usage-metered.
+  </li>
+  <li>
+    <strong>Hosted Platform (These Terms):</strong> The Hosted Platform (including our managed cloud infrastructure,
+    billing systems, and proprietary hosted modules) is operated by Dollhouse MCP Inc. as a commercial SaaS service under
+    these Terms rather than under AGPL-3.0-or-later; public open-source server code remains separately available under
+    AGPL-3.0-or-later in our public repositories. Using the Hosted Platform does <strong>not</strong> impose AGPL
+    share-alike obligations on your private Customer Content or work product.
+  </li>
+  <li>
+    <strong>Enterprise Agreements:</strong> Organizations executing a mutually signed Master Subscription Agreement
+    (&ldquo;MSA&rdquo;), Order Form, or Data Processing Addendum (&ldquo;DPA&rdquo;) with Dollhouse MCP Inc. (for
+    example, 100+ seat deployments, dedicated hosting, or custom commercial/self-hosted licenses) are governed by those
+    signed agreements, which supersede these Terms to the extent of any conflict.
+  </li>
 </ul>
 
-<h2>Trials, subscriptions, and transition grace window</h2>
+<h2>2. Description of the Hosted Platform</h2>
+<p>
+  The Hosted Platform provides a managed workspace for organizing, syncing, and governing AI agent building blocks
+  &mdash; including personas, skills, templates, agents, memories, ensembles, and permission policies &mdash; across
+  supported Model Context Protocol (MCP) clients.
+</p>
 <ul>
-  <li>Free Hosted accounts and 30-day Pro trials require no credit card up front.</li>
-  <li>Paid subscriptions will renew on the monthly or annual interval selected at checkout and can be cancelled at any time before renewal.</li>
-  <li>When paid billing is active, cancelled or lapsed workspaces receive a 30-day transition grace window with read and export access before archived workspace cleanup.</li>
+  <li>
+    <strong>Available Self-Serve Individual Plans:</strong>
+    <ul>
+      <li><strong>Free Hosted ($0):</strong> Individual hosted workspace with anti-abuse protections, multi-device portfolio sync, unlimited rule-based Gatekeeper checks, and starter capacity limits.</li>
+      <li><strong>Pro ($9/month billed monthly, or $7/month billed annually at $84/year):</strong> Expanded individual hosted capacity, hosted permission hooks, retained workspace history, and email support.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Upcoming and Early-Access Offerings:</strong> Multi-user <strong>Team</strong> workspaces, the
+    <strong>Dollhouse AI Supervision Gateway</strong> (early access), <strong>MCP-AQL Hosted Adapters</strong> (coming
+    soon), and the <strong>Business Bundle</strong> are offered only as and when designated live on our
+    <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>. Features labeled &ldquo;Beta,&rdquo; &ldquo;Early
+    Access,&rdquo; or &ldquo;Coming Soon&rdquo; are subject to Section 11 (Beta, Early-Access, and Preview Features).
+  </li>
 </ul>
 
-<h2>Acceptable use and security</h2>
+<h2>3. Account Eligibility, Registration, and Security</h2>
+<ol>
+  <li><strong>Eligibility:</strong> You must be at least 18 years old (or the age of majority in your jurisdiction, if higher) and legally capable of entering into a binding contract to create a Hosted Platform account.</li>
+  <li><strong>Registration and Consent:</strong> You may register using a supported authentication method (such as GitHub OAuth or email magic link). During self-serve signup, you must affirmatively accept these Terms and acknowledge our Privacy Policy; we record the date and time of your acceptance for compliance records.</li>
+  <li><strong>Accurate Information and Anti-Abuse:</strong> You agree to provide accurate registration information and not to create multiple Free Hosted accounts to circumvent usage quotas, rate limits, or anti-bot protections (including Cloudflare Turnstile).</li>
+  <li><strong>Credential Responsibility:</strong> You are responsible for maintaining the confidentiality of your login methods, multi-factor authentication (TOTP) credentials, hosted hook credentials, OAuth grants, and any third-party model provider API keys you configure in your local or connected MCP clients. Notify us promptly at <a href="mailto:security@dollhousemcp.com">security@dollhousemcp.com</a> if you suspect unauthorized access to your account.</li>
+</ol>
+
+<h2>4. Free Tier, Introductory Trials, and Promotional Codes</h2>
+<ol>
+  <li><strong>No Credit Card Required Up Front:</strong> Free Hosted accounts and our introductory Pro trial (configured for 30 days by default, or the duration shown at signup) require no credit card up front.</li>
+  <li><strong>Promotional and Event Codes:</strong> We may issue time-limited promotional or partner codes (redeemable via signup links or in your Account Portal Billing tab) granting temporary access to paid tiers or modules. Promotional codes have no cash value, are non-transferable, cannot be stacked unless explicitly stated, and are subject to redemption caps and expiration dates.</li>
+  <li><strong>Expiration of No-Card Trials and Promotional Grants:</strong> When a no-card introductory trial or promotional grant ends without an active paid subscription, you will <strong>not</strong> be automatically charged. Your account will return automatically to Free Hosted limits. Any existing portfolio elements exceeding Free Hosted quotas remain readable, deletable, and exportable (Section 7); new writes exceeding Free Hosted limits are paused until you upgrade to a paid plan or reduce your workspace usage within Free Hosted limits.</li>
+</ol>
+
+<h2>5. Paid Subscriptions, Billing, Cancellation, and Refunds</h2>
+<ol>
+  <li><strong>Payment Processing via Stripe:</strong> Paid self-serve subscriptions are priced and billed in U.S. Dollars (USD) and processed exclusively by <strong>Stripe, Inc.</strong> through Stripe-hosted Checkout and the Stripe Customer Portal. Dollhouse MCP Inc. does not collect, process, or store your full payment card number.</li>
+  <li><strong>Recurring Billing and Auto-Renewal:</strong> When you purchase a paid monthly or annual subscription, you authorize Stripe to charge your chosen payment method at the start of each billing period and <strong>automatically at each renewal</strong> (monthly or annually, matching the interval you select at checkout) until you cancel. Applicable sales tax, VAT, or GST may be added where required by law.</li>
+  <li><strong>Managing Your Subscription:</strong> You may update payment methods, download invoices and receipts, switch between available billing intervals, or upgrade/downgrade your plan through the <strong>Stripe Customer Portal</strong> linked from your Account Portal Billing tab. Plan changes (and seat quantity adjustments, once multi-seat plans become available) take effect and are prorated according to the terms displayed in Stripe Checkout or the Stripe Customer Portal at the time of the change.</li>
+  <li><strong>1-Click Cancellation:</strong> You may cancel your paid subscription at any time with no cancellation fees via the Stripe Customer Portal (or by emailing <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>, where we respond within 2 business days). Cancellation stops future recurring charges and takes effect at the end of your current paid billing period, after which your lapsed paid module(s) enter the 30-day read-only and export grace window (Section 7).</li>
+  <li><strong>Failed Payments:</strong> If a recurring payment fails, Stripe automatically retries payment according to Stripe&rsquo;s retry schedule and sends payment-failure notifications to your billing email address. While a subscription is past due during Stripe&rsquo;s retry window, your workspace remains active with a payment-update notice; if payment is not resolved and the subscription ends or becomes unpaid, affected paid modules enter the 30-day read-only and export grace window (Section 7).</li>
+  <li>
+    <strong>Refund Policy:</strong>
+    <ul>
+      <li>Because every new account includes a permanent Free Hosted tier and a no-card introductory trial so you can evaluate the Hosted Platform before paying, subscription fees are generally <strong>non-refundable</strong> once a billing period begins, except as stated below or required by applicable law.</li>
+      <li><strong>Refund Exceptions:</strong> We will issue a full or pro-rata refund if: (a) you were charged due to a verified billing error or duplicate charge; (b) you request a refund within <strong>7 days of your initial paid subscription purchase</strong>; or (c) you request a refund within <strong>14 days of an annual subscription renewal</strong>. To request a refund, email <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a> with your account email and invoice details.</li>
+      <li><strong>Billing Disputes and Chargebacks:</strong> Please contact us first if you see an unfamiliar or incorrect charge so we can resolve it promptly. If a payment dispute or chargeback is filed, we may temporarily pause paid entitlement upgrades on the disputed account while the dispute is under review.</li>
+    </ul>
+  </li>
+  <li><strong>Price Changes:</strong> We may adjust subscription prices for future renewal periods by providing at least <strong>30 days&rsquo; advance written notice</strong> (by email to your account email address and in the Account Portal) before the new price takes effect. Continued use after your next renewal constitutes acceptance; you may cancel before renewal without penalty.</li>
+</ol>
+
+<h2>6. Quotas, Bring Your Own Keys (BYOK), and Optional AI Supervision Credits</h2>
+<ol>
+  <li><strong>Plan Quotas:</strong> Each hosted tier includes capacity limits (such as portfolio elements, hosted storage, concurrent active sessions, and history windows) as published on our <a href="{{ '/pricing/' | relative_url }}">Pricing page</a> and displayed in your Account Portal Billing tab. When a quota is reached, new writes exceeding the limit return a clear error with upgrade or cleanup options; existing portfolio elements remain readable, deletable, and exportable.</li>
+  <li><strong>Unlimited Rule-Based Gatekeeper Checks:</strong> Deterministic rule-based Gatekeeper permission checks (allow/deny/ask rules, path/ownership policies, and danger-zone blocks) are <strong>unlimited and unmetered</strong> across every local and hosted tier.</li>
+  <li><strong>Bring Your Own Keys (BYOK) &mdash; No Worker Inference Resale:</strong> Dollhouse MCP Inc. does <strong>not</strong> pay for, resell, proxy, or mark up third-party LLM inference for your worker AI agents. You supply and pay for your own model provider API keys directly under your agreements with those providers. Free Hosted and Pro plans perform <strong>zero LLM inference calls</strong> on Dollhouse servers.</li>
+  <li>
+    <strong>Optional AI Supervision Credits (When Available):</strong> When the Dollhouse AI Supervision Gateway becomes generally available for Team, Business, or Enterprise plans, eligible subscriptions will include a pooled monthly allowance of <strong>Supervision Credits</strong> strictly for optional, real-time isolated LLM evaluations of escalated mutating, network, or ambiguous actions. Subscribers choose their over-limit policy in the Account Portal:
+    <ul>
+      <li><strong>Human Confirm Fallback (Default Fail-Safe):</strong> When credits reach zero, escalated actions pause for explicit human approval. <strong>Exhausting billing credits will never silently downgrade a security check to &ldquo;allow.&rdquo;</strong></li>
+      <li><strong>Metered Spend Cap:</strong> Optional metered overage billed in arrears up to your configured monthly spend cap, automatically falling back to Human Confirm once your cap is reached.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>7. 30-Day Transition Grace Window and Data Portability</h2>
+<p>We do not hold customer data hostage or charge switching fees:</p>
+<ol>
+  <li>
+    <strong>30-Day Read-Only and Export Grace Window (Lapsed Paid Subscriptions):</strong> When a paid subscription ends (via cancellation, non-renewal, or unpaid lapse), each lapsed paid module enters a <strong>30-day read-only and export grace period</strong>. During this 30-day window:
+    <ul>
+      <li>New writes or mutations on the lapsed paid module are paused (for core hosted portfolios, activity within Free Hosted limits may continue);</li>
+      <li>All existing portfolio elements remain readable and exportable, existing workspace history remains viewable within your plan&rsquo;s history window, and past invoices remain downloadable via the Stripe Customer Portal; and</li>
+      <li>When multi-module subscriptions are active, lapsing one module affects only that module without interrupting any other active paid modules.</li>
+    </ul>
+  </li>
+  <li><strong>Always-Open Portable Export:</strong> You can export your hosted portfolio elements (personas, skills, templates, agents, memories, and ensembles, together with their tags, metadata, and content) at any time via <strong>Export Portfolio</strong> in the Account Portal as a portable, documented JSON bundle &mdash; regardless of whether your account is Active, Trialing, Past Due, in Grace Read-Only, or Free Hosted. We charge <strong>zero data-egress or switching fees</strong> (aligned with GDPR data portability and the EU Data Act).</li>
+  <li><strong>Post-Grace Status:</strong> After a 30-day grace window expires without renewal, your workspace transitions to Free Hosted limits. We will provide advance written notice to your account email address before archiving or deleting any stored portfolio data exceeding Free Hosted quotas.</li>
+</ol>
+
+<h2>8. Intellectual Property and Data Ownership</h2>
+<ol>
+  <li><strong>You Own Your Authored Content and Work Product:</strong> As between you and Dollhouse MCP Inc., you retain 100% ownership of all personas, skills, templates, agents, memories, ensembles, policy rules, prompts, files, and outputs that you author, upload, or store on the Hosted Platform (&ldquo;Customer Content&rdquo;), excluding Dollhouse-provided starter templates described in Section 8.3.</li>
+  <li><strong>Limited Operational License:</strong> You grant Dollhouse MCP Inc. a limited, non-exclusive, worldwide, royalty-free license solely for the duration of your account to host, store, transmit, sync, back up, validate, and process your Customer Content as necessary to provide, secure, and support the Hosted Platform for you. We do <strong>not</strong> sell your Customer Content and do <strong>not</strong> use your private Customer Content to train our own or third-party AI models without your explicit prior opt-in consent.</li>
+  <li><strong>Dollhouse Platform IP and Starter Elements:</strong> Dollhouse MCP Inc. and its licensors retain all right, title, and interest in and to the Hosted Platform, proprietary hosted infrastructure, curated starter packs, user interfaces, documentation, and trademarks and trade names (including &ldquo;DollhouseMCP&rdquo; and &ldquo;Dollhouse Research,&rdquo; a registered trade name of Dollhouse MCP Inc.). For any Dollhouse-provided starter elements seeded into your workspace, we grant you a perpetual, non-exclusive, royalty-free license to use, modify, and export them for your personal or internal business use (including in Local Open Source installations), while Dollhouse MCP Inc. retains ownership of the underlying starter templates.</li>
+  <li><strong>Feedback:</strong> If you voluntarily submit suggestions, bug reports, or feature ideas regarding the Hosted Platform (&ldquo;Feedback&rdquo;), you grant us a perpetual, irrevocable, royalty-free license to use and incorporate that Feedback without restriction or obligation to you.</li>
+  <li><strong>Copyright Complaints (DMCA):</strong> If you believe content hosted on the Service infringes your copyright, send a written notice compliant with 17 U.S.C. &sect; 512(c)(3) to <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a> (Subject: &ldquo;Copyright / DMCA Notice&rdquo;). We respond to valid notices and may terminate accounts of repeat infringers in appropriate circumstances.</li>
+</ol>
+
+<h2>9. Acceptable Use Policy</h2>
+<p>You agree to use the Hosted Platform lawfully and responsibly. You will <strong>not</strong> (and will not permit others using your account to):</p>
+<ol>
+  <li>Violate any applicable local, state, national, or international law, regulation, or third-party intellectual property, privacy, or contractual right;</li>
+  <li>Attempt to bypass, disable, probe, or circumvent authentication, Cloudflare Turnstile anti-bot checks, rate limits, usage quotas, tenant isolation controls, or Gatekeeper permission policies;</li>
+  <li>Upload, transmit, or execute malware, exploit payloads, denial-of-service traffic, spam, or unauthorized automated scraping against the Hosted Platform;</li>
+  <li>Resell, sublicense, white-label, or operate a commercial multi-tenant service on top of a Free Hosted or solo Pro account without a separate commercial agreement with Dollhouse MCP Inc.;</li>
+  <li>Store or transmit regulated <strong>Protected Health Information (PHI)</strong> subject to HIPAA, payment card primary account numbers (PAN) subject to PCI-DSS, classified government information, or other specially regulated datasets unless you have executed a separate written Enterprise agreement (such as a Business Associate Agreement) explicitly authorizing that use &mdash; which is not currently offered on self-serve plans.</li>
+</ol>
+<p>We may investigate suspected violations and suspend or terminate accounts that materially breach this Section 9 or threaten the security or stability of the Hosted Platform.</p>
+
+<h2>10. Third-Party Services</h2>
 <p>
-  You are responsible for keeping account credentials and connected model keys secure and for using hosted endpoints
-  and supervision policies in compliance with applicable law. Security issues can be reported through our
-  <a href="{{ '/security/' | relative_url }}">Security</a> resources.
+  The Hosted Platform integrates with or relies on third-party services such as <strong>GitHub</strong> (optional sign-in
+  and optional repository portfolio sync), <strong>Stripe</strong> (billing), <strong>Cloudflare</strong> (DNS, edge
+  security, and Turnstile), and any <strong>AI model providers or MCP clients</strong> you choose to connect. Your use
+  of third-party services is governed by those providers&rsquo; own terms and privacy policies. Dollhouse MCP Inc. is
+  not responsible for the availability, accuracy, or security of third-party AI models or external services outside our
+  control.
 </p>
 
-<h2>Enterprise agreements</h2>
+<h2>11. Beta, Early-Access, and Preview Features</h2>
 <p>
-  Enterprise accounts (100+ seats or custom commercial deployments) may execute a mutually signed Master Subscription
-  Agreement (MSA) and Data Processing Addendum (DPA) that supersede standard online terms.
+  From time to time, we may offer features labeled &ldquo;Beta,&rdquo; &ldquo;Early Access,&rdquo; &ldquo;Preview,&rdquo;
+  or &ldquo;Coming Soon&rdquo; (such as Team workspaces, the Dollhouse AI Supervision Gateway, or MCP-AQL Hosted
+  Adapters prior to general availability). Beta and early-access features are provided <strong>&ldquo;as is&rdquo;</strong>
+  for evaluation and may change, have lower availability, or be discontinued at our discretion.
 </p>
+
+<h2>12. Privacy and Data Protection</h2>
+<p>
+  Our collection, use, retention, and deletion of personal data are governed by our
+  <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>. For business customers subject to GDPR, UK GDPR, or
+  similar data-protection laws on Team, Business, or Enterprise plans, our Data Processing Addendum (<code>/dpa</code>,
+  available upon request via <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a> and published ahead
+  of Team, Business, and Enterprise general availability) will govern our processing of Customer Personal Data as a
+  processor.
+</p>
+
+<h2>13. Term, Self-Serve Deletion, and Termination</h2>
+<ol>
+  <li><strong>Term:</strong> This Agreement begins when you create an account or accept these Terms and continues until your account is deleted or terminated.</li>
+  <li>
+    <strong>Self-Serve Account Deletion:</strong> You may permanently delete your Hosted Platform account at any time via <strong>Delete Account</strong> in the Account Portal by entering <code>DELETE</code> to confirm. Before deletion executes:
+    <ul>
+      <li>You must disconnect any connected third-party integration credentials (such as GitHub portfolio sync) so tokens can be cleanly revoked; and</li>
+      <li>In multi-administrator deployments, a sole remaining account administrator must assign another administrator before deleting their account.</li>
+    </ul>
+    <p>
+      Our deletion workflow <strong>cancels active Stripe subscriptions synchronously first (aborting deletion if
+      cancellation cannot be confirmed)</strong> so you are never left with an active recurring subscription after
+      account deletion, then immediately revokes active sessions, OAuth grants, and hosted hook credentials and deletes
+      your workspace data as described in our Privacy Policy. We strongly recommend running <strong>Export
+      Portfolio</strong> before deleting your account, as deletion is irreversible.
+    </p>
+  </li>
+  <li><strong>Termination or Suspension by DollhouseMCP:</strong> We may suspend or terminate your access immediately if (a) you materially breach Section 9 (Acceptable Use) or jeopardize platform security, (b) required by law, or (c) your account remains materially past due beyond applicable retry and grace periods. Where practicable and lawful, we will give you advance notice and an opportunity to export your Customer Content. We may also discontinue the Free Hosted tier or a specific hosted feature with at least <strong>30 days&rsquo; advance notice</strong> and full portfolio export access.</li>
+  <li><strong>Survival:</strong> Sections 1, 5 (for accrued payment obligations), 7, 8, 10, 14, 15, 16, 17, and 18 survive termination.</li>
+</ol>
+
+<h2>14. Disclaimers of Warranties</h2>
+<p>
+  THE HOSTED PLATFORM AND ALL RELATED DOCUMENTATION AND BETA FEATURES ARE PROVIDED <strong>&ldquo;AS IS&rdquo;</strong>
+  AND <strong>&ldquo;AS AVAILABLE,&rdquo;</strong> WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY. TO THE
+  MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DOLLHOUSE MCP INC. DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM COURSE OF
+  DEALING OR USAGE OF TRADE. WE DO NOT WARRANT THAT THE HOSTED PLATFORM WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPLETELY
+  SECURE, OR THAT AI AGENT OUTPUTS OR PERMISSION CHECKS WILL PREVENT EVERY UNDESIRED ACTION BY THIRD-PARTY AI MODELS. YOU
+  REMAIN RESPONSIBLE FOR REVIEWING AND APPROVING HIGH-IMPACT ACTIONS PERFORMED BY YOUR AI AGENTS.
+</p>
+
+<h2>15. Limitation of Liability</h2>
+<p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:</p>
+<ol>
+  <li><strong>Exclusion of Indirect Damages:</strong> NEITHER PARTY WILL BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, GOODWILL, OR DATA, ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE HOSTED PLATFORM, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</li>
+  <li><strong>Aggregate Liability Cap:</strong> EXCEPT FOR YOUR PAYMENT OBLIGATIONS OR BREACH OF SECTION 9 (ACCEPTABLE USE), DOLLHOUSE MCP INC.&rsquo;S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT WILL NOT EXCEED THE GREATER OF: (A) THE TOTAL SUBSCRIPTION FEES PAID BY YOU TO DOLLHOUSE MCP INC. FOR THE HOSTED PLATFORM DURING THE <strong>TWELVE (12) MONTHS</strong> IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO LIABILITY, OR (B) <strong>ONE HUNDRED U.S. DOLLARS ($100 USD)</strong>.</li>
+  <li><strong>Jurisdictional Carve-Out:</strong> Some jurisdictions do not allow the exclusion of certain warranties or limitation of certain liabilities; in those jurisdictions, our liability is limited to the fullest extent permitted by law.</li>
+</ol>
+
+<h2>16. Indemnification</h2>
+<p>
+  You agree to defend, indemnify, and hold harmless Dollhouse MCP Inc., its officers, directors, employees, and agents
+  from and against any third-party claims, damages, liabilities, and reasonable attorneys&rsquo; fees arising out of or
+  relating to: (a) your Customer Content (including any claim that your Customer Content infringes third-party
+  intellectual property or privacy rights), (b) your breach of Section 9 (Acceptable Use Policy), or (c) your violation of
+  applicable law in connection with your use of the Hosted Platform.
+</p>
+
+<h2>17. Governing Law and Dispute Resolution</h2>
+<ol>
+  <li><strong>Governing Law:</strong> This Agreement is governed by the laws of the <strong>State of Delaware</strong>, excluding its conflict-of-laws principles and the U.N. Convention on Contracts for the International Sale of Goods.</li>
+  <li><strong>Informal Resolution First:</strong> Before filing any formal legal claim, both parties agree to attempt in good faith to resolve the dispute informally by contacting the other party in writing (for Dollhouse MCP Inc., at <a href="mailto:legal@dollhousemcp.com">legal@dollhousemcp.com</a> or <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>) for at least <strong>30 days</strong>.</li>
+  <li><strong>Venue:</strong> Subject to applicable mandatory consumer protection laws, any dispute not resolved informally will be brought exclusively in the state or federal courts located in <strong>New Castle County, Delaware</strong>, and each party consents to personal jurisdiction and venue in those courts.</li>
+</ol>
+
+<h2>18. Changes to These Terms and General Provisions</h2>
+<ol>
+  <li><strong>Changes to Terms:</strong> We may update these Terms from time to time. For material changes, we will provide at least <strong>30 days&rsquo; advance notice</strong> via email to your account email address and/or a prominent notice in the Account Portal, and update the &ldquo;Last Updated&rdquo; date above. Your continued use of the Hosted Platform after the effective date of updated Terms constitutes acceptance; if you disagree, you may export your portfolio and cancel or delete your account before the changes take effect.</li>
+  <li><strong>Entire Agreement and Precedence:</strong> These Terms, our Privacy Policy, and any applicable Order Form or signed Enterprise MSA/DPA constitute the entire agreement regarding the Hosted Platform.</li>
+  <li><strong>Assignment:</strong> You may not assign this Agreement without our prior written consent, except to a successor in a merger or acquisition with notice to us. We may assign this Agreement in connection with a merger, acquisition, reorganization, or sale of substantially all assets.</li>
+  <li><strong>Force Majeure:</strong> Neither party is liable for delays or failures caused by events beyond reasonable control (such as natural disasters, internet backbone outages, war, or third-party cloud provider outages), except for payment obligations.</li>
+  <li><strong>Severability and Waiver:</strong> If any provision is held unenforceable, the remaining provisions remain in full effect. Failure to enforce any right is not a waiver.</li>
+  <li><strong>Export Compliance:</strong> You agree not to use the Hosted Platform in violation of applicable U.S. export control or economic sanctions laws (including OFAC restrictions).</li>
+  <li>
+    <strong>Contact Information:</strong>
+    <ul>
+      <li><strong>Billing &amp; General Support:</strong> <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a> (typical response within 2 business days)</li>
+      <li><strong>Legal Notices:</strong> <a href="mailto:legal@dollhousemcp.com">legal@dollhousemcp.com</a> (or <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>)</li>
+      <li><strong>Security Reports:</strong> <a href="mailto:security@dollhousemcp.com">security@dollhousemcp.com</a></li>
+      <li><strong>Mailing Address:</strong> Dollhouse MCP Inc., c/o A Registered Agent, Inc., 8 The Green, Suite A, Dover, DE 19901</li>
+    </ul>
+  </li>
+</ol>
 
 <div class="callout">
   <p>
-    This page is a plain-language summary published ahead of full legal terms. For draft contract copies, enterprise
-    DPAs, or legal inquiries, contact <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>. See also
-    <a href="{{ '/licensing.html' | relative_url }}">Licensing</a> and
+    Related resources: <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>,
+    <a href="{{ '/subprocessors/' | relative_url }}">Subprocessors</a>,
+    <a href="{{ '/licensing.html' | relative_url }}">Licensing</a>,
+    <a href="{{ '/security/' | relative_url }}">Security</a>, and
     <a href="{{ '/pricing/' | relative_url }}">Pricing</a>.
   </p>
 </div>

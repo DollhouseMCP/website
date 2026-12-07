@@ -1,0 +1,254 @@
+---
+layout: default
+title: Privacy Policy
+description: Hosted Platform Privacy Policy for Dollhouse MCP Inc. covering data minimization, metadata-only hosted hooks, self-serve export and deletion, subprocessors, and privacy rights.
+permalink: /privacy/
+main_class: prose
+---
+
+<p class="eyebrow">Legal</p>
+<h1>Hosted Platform Privacy Policy</h1>
+
+<div class="callout">
+  <p>
+    <strong>Effective Date:</strong> December 7, 2026<br>
+    <strong>Last Updated:</strong> December 7, 2026<br>
+    <strong>Operator / Data Controller:</strong> Dollhouse MCP Inc., a Delaware corporation (&ldquo;DollhouseMCP,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
+  </p>
+</div>
+
+<h2>1. Overview and Scope</h2>
+<p>
+  This Privacy Policy explains how Dollhouse MCP Inc. collects, uses, stores, shares, and deletes personal data when you
+  visit <code>dollhousemcp.com</code> or use the <strong>DollhouseMCP Hosted Platform</strong>
+  (<code>mcp.dollhousemcp.com</code>, our web console, hosted MCP endpoints, and hosted APIs).
+</p>
+<p>
+  <strong>Local Open Source Separation:</strong> If you download and run the open-source
+  <code>@dollhousemcp/mcp-server</code> locally on your own computer without connecting to the Hosted Platform,
+  <strong>your portfolio data remains on your machine</strong> and is not transmitted to Dollhouse MCP Inc. servers.
+  This Privacy Policy applies to our website and the Hosted Platform.
+</p>
+<p><strong>Controller vs. Processor Roles:</strong></p>
+<ul>
+  <li>We act as a <strong>Data Controller</strong> (or &ldquo;Business&rdquo; under California law) for account registration details, authentication logs, billing metadata, website security logs, and support communications.</li>
+  <li>For business and organizational workspaces storing Customer Content on the Hosted Platform, we process Customer Content on your instructions as a <strong>Data Processor</strong> (or &ldquo;Service Provider&rdquo;).</li>
+</ul>
+
+<h2>2. Information We Collect</h2>
+<p>We collect only the data reasonably necessary to operate, secure, and bill for the Hosted Platform:</p>
+
+<h3>A. Account and Authentication Information</h3>
+<ul>
+  <li><strong>Identity Details:</strong> Your email address, display name, and &mdash; if you sign in via <strong>GitHub OAuth</strong> &mdash; your GitHub user ID, username, and verified primary email address provided by GitHub.</li>
+  <li><strong>Magic-Link, Password, and Multi-Factor Auth:</strong> Email addresses submitted for magic-link login, credentials for invited local-password accounts where applicable, and (if you enroll) protected TOTP multi-factor authenticator configuration and backup codes.</li>
+  <li><strong>Legal Consent Records:</strong> The date and time when you accept our Terms of Service and acknowledge this Privacy Policy during self-serve signup.</li>
+  <li><strong>Optional Integrations:</strong> If you voluntarily connect a third-party integration (such as GitHub portfolio sync), we store the scoped OAuth token metadata required to perform that sync until you disconnect it.</li>
+</ul>
+
+<h3>B. Billing and Subscription Metadata (No Raw Card Storage)</h3>
+<ul>
+  <li><strong>Payment Processing:</strong> Paid subscriptions are processed by <strong>Stripe, Inc.</strong> via Stripe-hosted Checkout and the Stripe Customer Portal. <strong>We never receive, see, or store your full payment card number, CVV, or bank account credentials.</strong></li>
+  <li><strong>Stored Billing Records:</strong> We store your Stripe customer and subscription identifiers, active plan tier, billing interval, subscription status, grace-period dates, promotional code redemption records, and (when applicable) monthly usage counters.</li>
+</ul>
+
+<h3>C. Hosted Portfolio Content and Workspace Data</h3>
+<ul>
+  <li>Personas, skills, templates, agents, memories, ensembles, tags, metadata, workspace settings, and sync job metadata that you intentionally create, upload, or sync to your hosted workspace.</li>
+</ul>
+
+<h3>D. Hosted Gatekeeper Permission Hooks (Metadata-Minimized Architecture)</h3>
+<p>When you connect local CLI or IDE permission hooks to the Hosted Platform:</p>
+<ul>
+  <li><strong>Client-Side File-Body Stripping:</strong> For file-modification tools (such as <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, and <code>NotebookEdit</code>), our hook client strips file bodies and diff content <strong>locally on your machine</strong> before transmission so file contents are not sent to hosted hook endpoints.</li>
+  <li><strong>In-Transit Policy Evaluation and Metadata-Only Persistence:</strong> Other tool-call metadata needed to evaluate your permission rules (such as tool names, file paths, or command strings) is evaluated in transit; server-side hosted hook approval records persist only cryptographic input hashes and policy decision metadata rather than raw tool inputs.</li>
+</ul>
+
+<h3>E. Security, Anti-Abuse, and Operational Telemetry</h3>
+<ul>
+  <li><strong>Anti-Bot and Rate Limiting:</strong> During self-serve signup, <strong>Cloudflare Turnstile</strong> verifies that requests come from a genuine browser session, and our rate limiter temporarily tracks IP address and email rate-limit counters to prevent abuse.</li>
+  <li><strong>Operational and Audit Logs:</strong> Session presence, authentication events, security audit logs, Gatekeeper approval/block logs, and error diagnostics (such as IP address, user-agent, timestamps, and request identifiers).</li>
+</ul>
+
+<h3>F. Communications</h3>
+<ul>
+  <li>Information you provide when you email <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>, <a href="mailto:privacy@dollhousemcp.com">privacy@dollhousemcp.com</a>, or <a href="mailto:security@dollhousemcp.com">security@dollhousemcp.com</a>.</li>
+</ul>
+
+<h2>3. Cookies, Browser Storage, and Do Not Track / GPC</h2>
+<p>The Hosted Platform uses <strong>strictly necessary, first-party cookies</strong> solely to authenticate sessions and protect against CSRF, login-replay, and OAuth state tampering:</p>
+<ul>
+  <li>Session authentication cookies</li>
+  <li>CSRF protection cookies</li>
+  <li>Login-state, signup-intent, and third-party integration OAuth state cookies</li>
+</ul>
+<p>
+  In addition, our signup page loads <strong>Cloudflare Turnstile</strong> solely for anti-bot security verification;
+  Cloudflare may set strictly necessary security tokens or cookies in accordance with Cloudflare&rsquo;s privacy policy.
+</p>
+<p>
+  We do <strong>not</strong> use third-party advertising cookies, behavioral ad pixels, cross-site ad tracking, or
+  third-party client-side analytics scripts on <code>dollhousemcp.com</code> or <code>mcp.dollhousemcp.com</code>.
+</p>
+<p>
+  <strong>Do Not Track (DNT) and Global Privacy Control (GPC):</strong> Because we do not sell personal information or
+  engage in cross-context behavioral advertising, our website and Hosted Platform honor Global Privacy Control (GPC) and
+  Do Not Track (DNT) signals by default.
+</p>
+
+<h2>4. How We Use Your Information (and What We Never Do)</h2>
+<p>We use personal data strictly to:</p>
+<ol>
+  <li><strong>Provide and Sync the Service:</strong> Authenticate you, isolate your workspace, sync your portfolio across connected MCP clients, and enforce your configured Gatekeeper permission policies;</li>
+  <li><strong>Process Subscriptions and Quotas:</strong> Provision trials and promotional codes, sync Stripe subscription status, enforce plan quotas, and provide 30-day transition grace windows for lapsed paid subscriptions;</li>
+  <li><strong>Send Essential Transactional Communications:</strong> Deliver magic-link sign-in emails, account invitations, material legal or security notices, and (where enabled) optional usage alerts. Payment receipts, invoices, and payment-failure notices are delivered by Stripe;</li>
+  <li><strong>Maintain Security and Prevent Abuse:</strong> Run Cloudflare Turnstile verification, enforce rate limits, detect fraud or payment disputes, and maintain tamper-evident security audit logs;</li>
+  <li><strong>Comply with Legal Obligations:</strong> Respond to lawful requests, enforce our Terms, and satisfy tax and accounting requirements.</li>
+</ol>
+<p><strong>What We NEVER Do:</strong></p>
+<ul>
+  <li><strong>No Selling Personal Data:</strong> We do not sell your personal information or share it for cross-context behavioral advertising.</li>
+  <li><strong>No AI Model Training on Private Customer Portfolios:</strong> We do <strong>not</strong> train our own or third-party AI models on your private hosted portfolio elements, memories, prompts, or workspace data without your explicit, affirmative opt-in consent.</li>
+  <li><strong>No Automated Profiling with Legal Effects:</strong> We do not engage in automated decision-making or profiling producing legal or similarly significant effects on individuals (anti-bot checks on signup are used solely to block automated abuse).</li>
+  <li><strong>No Worker LLM Key Proxying:</strong> Free Hosted and Pro tiers make zero LLM inference calls on our servers; you connect your own model provider keys directly in your MCP client.</li>
+</ul>
+
+<h2>5. Legal Bases for Processing (EEA, UK, and Switzerland)</h2>
+<p>Where GDPR or UK GDPR applies, we rely on the following legal bases:</p>
+<ul>
+  <li><strong>Performance of a Contract (Art. 6(1)(b)):</strong> Providing your Hosted Platform workspace, authentication, portfolio sync, export, and paid subscription features.</li>
+  <li><strong>Legitimate Interests (Art. 6(1)(f)):</strong> Securing the Hosted Platform, preventing signup abuse (Turnstile and rate limiting), diagnosing operational errors, and maintaining security audit trails, balanced against your rights.</li>
+  <li><strong>Legal Obligation (Art. 6(1)(c)):</strong> Retaining required billing/tax records and responding to valid legal process.</li>
+  <li><strong>Consent (Art. 6(1)(a)):</strong> Where explicitly requested (for example, optional product updates or future opt-in features), which you may withdraw at any time.</li>
+</ul>
+
+<h2>6. How We Share Information and Subprocessors</h2>
+<p>We share personal data only with vetted service providers (&ldquo;Subprocessors&rdquo;) required to operate the Hosted Platform, or as required by law:</p>
+<ul>
+  <li>
+    <strong>Active Infrastructure and Service Subprocessors:</strong>
+    <ul>
+      <li><strong>Hetzner Online GmbH / Hetzner Cloud</strong> &mdash; Hosted compute, PostgreSQL database hosting, and backups (United States and/or European Union).</li>
+      <li><strong>Cloudflare, Inc.</strong> &mdash; DNS, TLS edge proxy, DDoS/WAF protection, and Cloudflare Turnstile anti-bot verification on signup.</li>
+      <li><strong>Stripe, Inc.</strong> &mdash; Payment processing, Checkout, Customer Portal, invoicing, tax/receipt delivery, and subscription webhooks.</li>
+      <li><strong>GitHub, Inc.</strong> &mdash; Used only if you sign in via GitHub OAuth or explicitly connect GitHub portfolio sync.</li>
+      <li><strong>Resend, Inc.</strong> &mdash; Transactional email delivery (magic-link sign-in and account invitation emails) over mandatory STARTTLS/TLS (United States, default AWS <code>us-east-1</code>).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Optional / Planned Future Subprocessors (Not Active on Current Free Hosted or Pro Plans):</strong>
+    <ul>
+      <li><strong>Amazon Web Services (AWS)</strong> &mdash; Planned credential vault for future MCP-AQL Hosted Adapters and optional Enterprise Dedicated hosting when elected.</li>
+      <li><strong>Zero-Data-Retention (ZDR) Supervisor Model Provider</strong> &mdash; Planned isolated evaluator endpoint used solely for optional Dollhouse AI Supervision Gateway escalations once launched (never used on Free Hosted or Pro; bypassed for Enterprise BYOK/VPC).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Legal and Corporate Transfers:</strong> We may disclose information if required by valid legal process (such as a subpoena or court order) or in connection with a merger, acquisition, or asset sale (with notice before personal data becomes subject to a materially different privacy policy).
+  </li>
+</ul>
+<p>
+  A current Subprocessors Registry is maintained at <a href="{{ '/subprocessors/' | relative_url }}">/subprocessors/</a>.
+  For customers under a Data Processing Addendum, we will update the registry and provide at least <strong>30 days&rsquo;
+  advance notice</strong> before authorizing a new subprocessor for Customer Personal Data.
+</p>
+
+<h2>7. International Data Transfers</h2>
+<p>
+  Dollhouse MCP Inc. is a U.S.-incorporated company, and our subprocessors (including Stripe, Cloudflare, GitHub, Resend,
+  and our Hetzner hosting infrastructure) may process data in the United States and/or the European Union. Where personal
+  data is transferred from the EEA, UK, or Switzerland to a country not deemed to provide an adequate level of
+  protection, we rely on appropriate safeguards such as the European Commission&rsquo;s Standard Contractual Clauses
+  (SCCs) and the UK International Data Transfer Addendum (IDTA).
+</p>
+
+<h2>8. Data Retention</h2>
+<p>We retain personal data only for as long as needed for the purposes described in this Policy:</p>
+<ul>
+  <li><strong>Account and Portfolio Data:</strong> Retained while your account is active (and during any 30-day post-lapse grace window) until you delete individual elements or delete your account.</li>
+  <li><strong>Workspace History and Operational Logs:</strong> Your plan tier governs the in-console history window and target retention schedule (currently targeting <strong>7 days</strong> on Free Hosted, <strong>30 days</strong> on Pro and Team, <strong>90 days</strong> on Business, and custom retention on Enterprise, as displayed in your Account Portal). User-scoped operational and Gatekeeper approval logs are deleted immediately upon self-serve account deletion, and server-side retention pruning schedules are enforced as configured.</li>
+  <li><strong>Deleted Account Records and Mandatory Retention:</strong> When you delete your account, your portfolio content and user-scoped workspace data are immediately purged from active application tables (Section 9). We retain a minimal anonymized account tombstone (including your Terms acceptance timestamp as proof of consent), tamper-evident security audit logs, payload-free global Stripe webhook deduplication IDs, and &mdash; until cleanup completes &mdash; minimal Stripe cancellation references. Stripe independently retains invoicing and tax records as required by financial and tax law. Database backups expire on a rolling backup cycle.</li>
+</ul>
+
+<h2>9. Self-Serve Export and Account Deletion</h2>
+<p>You control your data directly inside the Account Portal:</p>
+<ol>
+  <li><strong>Export Your Portfolio Anytime:</strong> Click <strong>Export Portfolio</strong> to download a complete, open JSON bundle containing all six hosted portfolio element types (personas, skills, templates, agents, memories, and ensembles), together with their tags, metadata, and content. Export is always available across every account status (Active, Trialing, Past Due, Grace Read-Only, and Free Hosted) and fails closed rather than delivering a silently incomplete backup.</li>
+  <li>
+    <strong>Delete Your Account Anytime:</strong> Use <strong>Delete Account</strong> and enter <code>DELETE</code> to confirm. If you have connected third-party integration credentials (such as GitHub sync), disconnect them first so tokens are cleanly revoked; in multi-administrator deployments, a sole remaining account administrator must assign another administrator first. Our deletion process automatically:
+    <ul>
+      <li>Cancels any active Stripe subscriptions synchronously first (aborting deletion if cancellation fails so you are never left with an active recurring subscription);</li>
+      <li>Revokes active browser sessions, OAuth grants, and hosted hook credentials;</li>
+      <li>Marks your account as deleted, scrubs your active user profile record, and immediately purges user-scoped workspace tables (portfolio elements, memories, sessions, hook credentials, approval logs, billing bindings, and user settings); and</li>
+      <li>Clears your browser session cookies.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>10. Security Practices</h2>
+<p>We implement technical and organizational safeguards designed to protect your data, including:</p>
+<ul>
+  <li><strong>Encryption in Transit:</strong> Mandatory HTTPS/TLS for all production web, API, and MCP connections, and mandatory STARTTLS/implicit TLS for outbound transactional SMTP email.</li>
+  <li><strong>Tenant Isolation:</strong> PostgreSQL Row-Level Security (RLS) enforcing per-user data boundaries at the database layer.</li>
+  <li><strong>Application and Webhook Hardening:</strong> Strict Content-Security-Policy (CSP), CSRF protection, Origin validation, per-IP and per-email rate limiting, Cloudflare Turnstile anti-bot checks, and HMAC-SHA256 verification of Stripe webhooks with a replay-window limit.</li>
+  <li><strong>Privacy-Minimized Hosted Hooks:</strong> Client-side stripping of file bodies for <code>Write</code>/<code>Edit</code> tool calls and metadata-only server-side approval persistence.</li>
+  <li><strong>Credential Envelope Encryption:</strong> Stored third-party OAuth integration tokens (such as optional GitHub portfolio sync tokens) are protected with per-token AES-256 envelope encryption at the application layer.</li>
+</ul>
+<p>
+  No online service can guarantee 100% security. Please report suspected vulnerabilities responsibly to
+  <a href="mailto:security@dollhousemcp.com">security@dollhousemcp.com</a> per our
+  <a href="{{ '/security/' | relative_url }}">Security Policy</a>. Note that the Hosted Platform does not currently hold
+  third-party compliance certifications such as SOC 2 Type II, ISO 27001, or HIPAA BAA availability.
+</p>
+
+<h2>11. Your Privacy Rights (GDPR, UK GDPR, CCPA/CPRA, and U.S. State Laws)</h2>
+<p>Depending on where you live, you may have the right to:</p>
+<ul>
+  <li><strong>Access and Know</strong> what personal data we hold about you;</li>
+  <li><strong>Correct (Rectify)</strong> inaccurate personal data;</li>
+  <li><strong>Delete (Erase)</strong> your personal data (available self-serve via Delete Account);</li>
+  <li><strong>Export (Portability)</strong> your portfolio in a structured, machine-readable JSON format (available self-serve via Export Portfolio);</li>
+  <li><strong>Restrict or Object</strong> to certain processing based on legitimate interests;</li>
+  <li><strong>Withdraw Consent</strong> where processing relies on consent;</li>
+  <li><strong>Opt Out of Sale / Targeted Advertising:</strong> We do not sell personal data or engage in cross-context behavioral advertising, so there is no sale to opt out of;</li>
+  <li><strong>Non-Discrimination:</strong> We will never discriminate against you for exercising your privacy rights; and</li>
+  <li><strong>Lodge a Complaint</strong> with your local supervisory authority (such as your EU Data Protection Authority or the UK ICO) or state Attorney General.</li>
+</ul>
+<p>
+  To exercise any right that cannot be completed self-serve in your Account Portal, email
+  <a href="mailto:privacy@dollhousemcp.com">privacy@dollhousemcp.com</a> or
+  <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a>. We will verify your identity and respond within
+  <strong>30 days</strong> (or within the statutory deadline required by applicable law, such as 45 days under
+  CCPA/CPRA).
+</p>
+
+<h2>12. Children&rsquo;s Privacy</h2>
+<p>
+  The Hosted Platform is intended solely for individuals aged <strong>18 and older</strong>, and we do not knowingly
+  collect personal data from anyone under 18. If you believe someone under 18 has provided personal data to us, contact
+  <a href="mailto:privacy@dollhousemcp.com">privacy@dollhousemcp.com</a> and we will delete it promptly.
+</p>
+
+<h2>13. Changes to This Privacy Policy</h2>
+<p>
+  We may update this Privacy Policy periodically. If we make material changes, we will notify you at least <strong>30
+  days in advance</strong> via email to your account email address and/or a prominent notice in the Account Portal, and
+  update the &ldquo;Last Updated&rdquo; date at the top of this page.
+</p>
+
+<h2>14. Contact Us</h2>
+<p>For privacy questions, data-subject requests, or DPA inquiries:</p>
+<ul>
+  <li><strong>Privacy Email:</strong> <a href="mailto:privacy@dollhousemcp.com">privacy@dollhousemcp.com</a></li>
+  <li><strong>General / Legal Email:</strong> <a href="mailto:contact@dollhousemcp.com">contact@dollhousemcp.com</a> (or <a href="mailto:legal@dollhousemcp.com">legal@dollhousemcp.com</a>)</li>
+  <li><strong>Security Email:</strong> <a href="mailto:security@dollhousemcp.com">security@dollhousemcp.com</a></li>
+  <li><strong>Mailing Address:</strong> Dollhouse MCP Inc., c/o A Registered Agent, Inc., 8 The Green, Suite A, Dover, DE 19901</li>
+</ul>
+
+<div class="callout">
+  <p>
+    Related resources: <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>,
+    <a href="{{ '/subprocessors/' | relative_url }}">Subprocessors</a>,
+    <a href="{{ '/security/' | relative_url }}">Security</a>, and
+    <a href="{{ '/pricing/' | relative_url }}">Pricing</a>.
+  </p>
+</div>
