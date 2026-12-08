@@ -2,13 +2,10 @@
 layout: default
 title: DollhouseMCP 2.0
 description: Open-source AI customization through modular building blocks, local portfolio workflows, MCP-AQL, and safety-aware agent execution.
-hero_videos: true
 ---
 
-{% assign hero_videos = site.data.videos %}
-{% assign first_video = hero_videos | first %}
 <section class="atelier-hero">
-  <div class="hero-grid hero-grid-with-video">
+  <div class="hero-grid hero-grid-with-console">
     <div class="reveal">
       <span class="hero-kicker">DollhouseMCP 2.0</span>
       <h1>Building blocks for AI customization.</h1>
@@ -29,29 +26,20 @@ hero_videos: true
       </p>
     </div>
 
-    <aside class="panel panel-primary hero-video-panel" aria-label="DollhouseMCP explainer videos">
-      <h2 class="panel-head" id="hero-video-heading" aria-live="polite" aria-atomic="true">1 / {{ hero_videos.size }} · {{ first_video.title | escape }}</h2>
-      <div class="panel-body">
-        <video class="hero-video-player" id="hero-video" controls preload="none" playsinline
-          width="1280" height="720" aria-labelledby="hero-video-heading"
-          src="{{ first_video.video_url | escape }}" poster="{{ first_video.poster_url | escape }}"></video>
-        <fieldset class="hero-video-options" id="hero-video-options" hidden>
-          <legend class="sr-only">Choose an explainer</legend>
-          {% for video in hero_videos %}
-          <button type="button" aria-controls="hero-video" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-            data-video-url="{{ video.video_url | escape }}"
-            data-poster-url="{{ video.poster_url | escape }}">{{ video.title | escape }}</button>
-          {% endfor %}
-        </fieldset>
-        <noscript>
-          <ul class="hero-video-fallback" aria-label="Explainer videos">
-            {% for video in hero_videos %}
-            <li><a href="{{ video.video_url | escape }}">{{ video.title | escape }} ({{ video.duration | escape }})</a></li>
-            {% endfor %}
-          </ul>
-        </noscript>
-      </div>
-    </aside>
+    <figure class="hero-console-showcase">
+      <picture class="hero-console-picture hero-console-picture--light">
+        <source type="image/webp" srcset="{{ '/assets/img/hero/console-stack-light.webp' | relative_url }}">
+        <img src="{{ '/assets/img/hero/console-stack-light.png' | relative_url }}"
+          alt="DollhouseMCP Management Console showing layered Portfolio, Permissions, Logs, Metrics, and Setup views"
+          width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high">
+      </picture>
+      <picture class="hero-console-picture hero-console-picture--dark">
+        <source type="image/webp" srcset="{{ '/assets/img/hero/console-stack-dark.webp' | relative_url }}">
+        <img src="{{ '/assets/img/hero/console-stack-dark.png' | relative_url }}"
+          alt="DollhouseMCP Management Console showing layered Portfolio, Permissions, Logs, Metrics, and Setup views"
+          width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high">
+      </picture>
+    </figure>
   </div>
 </section>
 
