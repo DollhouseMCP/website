@@ -2,10 +2,13 @@
 layout: default
 title: DollhouseMCP 2.0
 description: Open-source AI customization through modular building blocks, local portfolio workflows, MCP-AQL, and safety-aware agent execution.
+hero_videos: true
 ---
 
+{% assign hero_videos = site.data.videos %}
+{% assign first_video = hero_videos | first %}
 <section class="atelier-hero">
-  <div class="hero-grid">
+  <div class="hero-grid hero-grid-with-video">
     <div class="reveal">
       <span class="hero-kicker">DollhouseMCP 2.0</span>
       <h1>Building blocks for AI customization.</h1>
@@ -26,15 +29,40 @@ description: Open-source AI customization through modular building blocks, local
       </p>
     </div>
 
-    <aside class="panel panel-primary reveal">
-      <div class="panel-head">At a Glance</div>
+    <aside class="panel panel-primary hero-video-panel" aria-labelledby="hero-video-heading">
+      <h2 class="panel-head" id="hero-video-heading">See DollhouseMCP in action</h2>
       <div class="panel-body">
-        <ul class="metric-list">
-          <li><strong>Package</strong><span><code>@dollhousemcp/mcp-server</code></span></li>
-          <li><strong>Starter content</strong><span>38 bundled elements</span></li>
-          <li><strong>Runtime</strong><span>MCP-AQL + Gatekeeper + agent loop</span></li>
-          <li><strong>Software license</strong><span>AGPL-3.0-or-later</span></li>
-        </ul>
+        <video class="hero-video-player" id="hero-video" controls preload="none" playsinline
+          width="1280" height="720" aria-label="{{ first_video.title | escape }}" aria-describedby="hero-video-caption"
+          src="{{ first_video.video_url | escape }}" poster="{{ first_video.poster_url | escape }}"></video>
+        <div class="hero-video-options" id="hero-video-options" role="group" aria-label="Choose an explainer" hidden>
+          {% for video in hero_videos %}
+          <button type="button" aria-controls="hero-video" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-title="{{ video.title | escape }}" data-description="{{ video.description | escape }}"
+            data-duration="{{ video.duration | escape }}" data-video-url="{{ video.video_url | escape }}"
+            data-poster-url="{{ video.poster_url | escape }}">{{ forloop.index }}. {{ video.title | escape }}</button>
+          {% endfor %}
+        </div>
+        <p class="hero-video-caption" id="hero-video-caption" aria-live="polite" aria-atomic="true">
+          <span id="hero-video-description">{{ first_video.description | escape }}</span>
+          <span id="hero-video-duration">{{ first_video.duration | escape }}</span>
+        </p>
+        <noscript>
+          <ul class="hero-video-fallback" aria-label="Explainer videos">
+            {% for video in hero_videos %}
+            <li><a href="{{ video.video_url | escape }}">{{ video.title | escape }} ({{ video.duration | escape }})</a></li>
+            {% endfor %}
+          </ul>
+        </noscript>
+      </div>
+      <div class="hero-video-facts">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Package</dt><dd><code>@dollhousemcp/mcp-server</code></dd>
+          <dt>Starter content</dt><dd>38 bundled elements</dd>
+          <dt>Runtime</dt><dd>MCP-AQL + Gatekeeper + agent loop</dd>
+          <dt>Software license</dt><dd>AGPL-3.0-or-later</dd>
+        </dl>
       </div>
     </aside>
   </div>
