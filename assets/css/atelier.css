@@ -37,7 +37,7 @@
   --ink-500: #677893;
   --line: #c8d5e9;
   --paper: #eef4ff;
-  --paper-strong: #ffffff;
+  --paper-strong: #fafcff;
   --surface-1: #dbe8ff;
   --surface-2: #f6f9ff;
   --signal: #1e40af;
@@ -62,7 +62,8 @@
   --radius-angled: 0.95rem;
   --shadow-soft: 0 0.95rem 1.8rem -1.15rem rgba(17, 40, 74, 0.34);
   --shadow-card: 0 1.5rem 2.9rem -1.35rem rgba(13, 35, 69, 0.4);
-  --max-width: 72rem;
+  --max-width: 85rem;
+  --prose-width: 72rem;
   --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -223,6 +224,7 @@ pre code {
   gap: 1rem;
   border-bottom: 1px solid var(--line);
   padding: 0.62rem var(--gutter);
+  padding-inline: max(var(--gutter), calc((100% - var(--max-width)) / 2));
   background: color-mix(in srgb, var(--paper-strong) 88%, transparent);
   backdrop-filter: blur(8px);
 }
@@ -424,7 +426,7 @@ main {
 
 .atelier-hero {
   position: relative;
-  padding: clamp(2.7rem, 8vw, 5.4rem) var(--gutter) clamp(2.2rem, 5vw, 3.5rem);
+  padding-block: clamp(2.7rem, 8vw, 5.4rem) clamp(2.2rem, 5vw, 3.5rem);
 }
 
 .atelier-hero::before {
@@ -457,6 +459,10 @@ main {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 1.8rem;
   align-items: start;
+}
+
+.hero-grid-with-video {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
 }
 
 .hero-kicker {
@@ -504,13 +510,13 @@ main {
 }
 
 .button-primary {
-  color: #fff;
+  color: var(--ink-on-signal);
   background: linear-gradient(120deg, var(--signal-2), var(--signal));
   box-shadow: var(--shadow-soft);
 }
 
 .button-primary:hover {
-  color: #fff;
+  color: var(--ink-on-signal);
   transform: translateY(-1px);
 }
 
@@ -570,6 +576,11 @@ main {
 
 .hero-video-panel .panel-head {
   margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .hero-video-player {
@@ -592,11 +603,11 @@ main {
 }
 
 .hero-video-options button {
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 999px;
   padding: var(--radius-sm) var(--radius-md);
   color: var(--ink-900);
-  background: var(--surface-2);
+  background: transparent;
   font: inherit;
   font-size: var(--step--1);
   font-weight: 700;
@@ -605,9 +616,12 @@ main {
 
 .hero-video-options button:hover,
 .hero-video-options button[aria-pressed="true"] {
-  border-color: var(--signal);
   color: var(--signal);
   background: var(--surface-1);
+}
+
+.hero-video-options button[aria-pressed="true"] {
+  border-color: var(--signal);
 }
 
 .hero-video-options button:focus-visible {
@@ -615,67 +629,8 @@ main {
   outline-offset: 2px;
 }
 
-.hero-video-caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--radius-md);
-  margin: var(--radius-md) 0 0;
-  color: var(--ink-700);
-  font-size: var(--step--1);
-}
-
-#hero-video-duration {
-  font-family: var(--font-mono);
-}
-
 .hero-video-fallback {
   margin-bottom: 0;
-}
-
-.hero-video-facts {
-  border-top: 1px solid var(--line);
-  padding: var(--radius-md);
-  background: var(--surface-2);
-  font-size: var(--step--1);
-}
-
-.hero-video-facts h3 {
-  margin: 0 0 var(--radius-sm);
-  font-size: inherit;
-}
-
-.hero-video-facts dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0 var(--radius-md);
-  margin: 0;
-}
-
-.hero-video-facts dt {
-  font-weight: 700;
-}
-
-.hero-video-facts dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 52rem) {
-  .hero-grid.hero-grid-with-video {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 64rem) {
-  .hero-video-options:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1.2fr 0.9fr 1fr;
-  }
-
-  .hero-video-options button {
-    padding-inline: calc(var(--radius-sm) / 2);
-  }
 }
 
 .metric-list {
@@ -760,15 +715,15 @@ main {
   min-height: 0.62rem;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--line) 82%, var(--paper-strong));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 65%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-on-signal) 65%, transparent);
 }
 
-.motif-a { background: linear-gradient(90deg, var(--signal-2), color-mix(in srgb, var(--signal) 80%, #fff)); }
-.motif-b { background: linear-gradient(90deg, color-mix(in srgb, var(--signal) 80%, #fff), var(--signal)); }
-.motif-c { background: linear-gradient(90deg, var(--protocol-2), color-mix(in srgb, var(--protocol) 78%, #fff)); }
-.motif-d { background: linear-gradient(90deg, color-mix(in srgb, var(--tooling-2) 78%, #fff), var(--tooling)); }
-.motif-e { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #fff)); }
-.motif-f { background: linear-gradient(90deg, color-mix(in srgb, var(--signal) 32%, #fff), color-mix(in srgb, var(--protocol) 28%, #fff)); }
+.motif-a { background: linear-gradient(90deg, var(--signal-2), color-mix(in srgb, var(--signal) 80%, var(--ink-on-signal))); }
+.motif-b { background: linear-gradient(90deg, color-mix(in srgb, var(--signal) 80%, var(--ink-on-signal)), var(--signal)); }
+.motif-c { background: linear-gradient(90deg, var(--protocol-2), color-mix(in srgb, var(--protocol) 78%, var(--ink-on-signal))); }
+.motif-d { background: linear-gradient(90deg, color-mix(in srgb, var(--tooling-2) 78%, var(--ink-on-signal)), var(--tooling)); }
+.motif-e { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 65%, var(--ink-on-signal))); }
+.motif-f { background: linear-gradient(90deg, color-mix(in srgb, var(--signal) 32%, var(--ink-on-signal)), color-mix(in srgb, var(--protocol) 28%, var(--ink-on-signal))); }
 
 .motif-caption {
   margin: 0.5rem 0 0;
@@ -893,7 +848,7 @@ main {
   padding: 0;
   border-radius: 0.55rem;
   background: color-mix(in srgb, var(--ink-950) 16%, #0b1629);
-  border-color: color-mix(in srgb, #ffffff 18%, transparent);
+  border-color: color-mix(in srgb, var(--ink-on-signal) 18%, transparent);
   color: #f7fbff;
 }
 
@@ -920,7 +875,7 @@ main {
 .copy-button-code:hover,
 .copy-button-code:focus-visible {
   background: color-mix(in srgb, var(--signal-2) 28%, #0b1629);
-  color: #ffffff;
+  color: var(--ink-on-signal);
 }
 
 .copy-button-code[data-copy-state="copied"] {
@@ -1083,14 +1038,14 @@ main {
   width: 0.78rem;
   height: 0.58rem;
   border-radius: 0.18rem;
-  border: 1px solid color-mix(in srgb, #fff 68%, var(--line));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink-on-signal) 68%, var(--line));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink-on-signal) 72%, transparent);
 }
 
-.card-family span:nth-child(1) { background: color-mix(in srgb, var(--family-1) 92%, #fff); }
-.card-family span:nth-child(2) { background: color-mix(in srgb, var(--family-2) 88%, #fff); }
-.card-family span:nth-child(3) { background: color-mix(in srgb, var(--family-3) 88%, #fff); }
-.card-family span:nth-child(4) { background: color-mix(in srgb, var(--family-4) 88%, #fff); }
+.card-family span:nth-child(1) { background: color-mix(in srgb, var(--family-1) 92%, var(--ink-on-signal)); }
+.card-family span:nth-child(2) { background: color-mix(in srgb, var(--family-2) 88%, var(--ink-on-signal)); }
+.card-family span:nth-child(3) { background: color-mix(in srgb, var(--family-3) 88%, var(--ink-on-signal)); }
+.card-family span:nth-child(4) { background: color-mix(in srgb, var(--family-4) 88%, var(--ink-on-signal)); }
 
 .pill {
   align-self: flex-start;
@@ -1266,14 +1221,14 @@ main {
   height: 1.75rem;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--signal-2), var(--accent));
-  color: #fff;
+  color: var(--ink-on-signal);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .prose {
-  width: min(var(--max-width), calc(100% - 2 * var(--gutter)));
+  width: min(var(--prose-width), calc(100% - 2 * var(--gutter)));
   margin: 0 auto;
   padding: clamp(1.25rem, 4vw, 2.35rem) 0 3rem;
 }
@@ -2836,6 +2791,10 @@ th {
 }
 
 @media (max-width: 44rem) {
+  .hero-video-options button {
+    padding-inline: var(--radius-sm);
+  }
+
   .pricing-grid,
   .guarantees-grid {
     grid-template-columns: 1fr;
