@@ -160,6 +160,8 @@
       rules,
       signupBase,
       salesEmail,
+      fallbackCta,
+      selectionComingSoon,
     } = context;
 
     if (isEnterprise && seats !== null) {
@@ -174,10 +176,12 @@
       };
     }
 
-    if (count === 0) {
+    if (!signupBase || count === 0 || selectionComingSoon) {
       return {
-        ctaHref: buildSignupUrl(signupBase, { plan: "pro", interval }),
-        ctaLabel: `Start free ${rules.trialDays ?? 30}-day Pro trial`,
+        ctaHref: signupBase && fallbackCta.planKey
+          ? buildSignupUrl(signupBase, { plan: fallbackCta.planKey, interval })
+          : fallbackCta.href || "#hosted-plans",
+        ctaLabel: fallbackCta.label || "View hosted plans",
       };
     }
 
@@ -211,8 +215,9 @@
     const seats = input.seats === null || input.seats === undefined ? null : Number(input.seats);
     const fullBundleCount = Number(input.fullBundleCount || 3);
     const rules = input.rules || {};
-    const signupBase = input.signupBase || "https://mcp.dollhousemcp.com/signup";
+    const signupBase = input.signupBase;
     const salesEmail = input.salesEmail || "contact@dollhousemcp.com";
+    const fallbackCta = input.fallbackCta || {};
     const enterpriseThreshold = Number(rules.enterpriseThreshold ?? 100);
 
     const tier = resolvePricingTier(selectedModules, interval, fullBundleCount, rules);
@@ -221,6 +226,9 @@
     const annualTotal = monthlyTotal === null ? null : monthlyTotal * 12;
     const isEnterprise = seats !== null && seats >= enterpriseThreshold;
     const preReleaseModules = selectedModules.filter((item) => item.status !== "live");
+    const bundleComingSoon = tier.isFullBundle && input.businessStatus === "coming_soon";
+    const selectionComingSoon =
+      bundleComingSoon || preReleaseModules.some((item) => item.status === "coming_soon");
 
     const cta = buildCtaDetails({
       count: selectedModules.length,
@@ -234,19 +242,28 @@
       rules,
       signupBase,
       salesEmail,
+      fallbackCta,
+      selectionComingSoon,
     });
 
-    const statusNote =
-      preReleaseModules.length > 0
-        ? `Includes early-access or upcoming tools: ${preReleaseModules
-            .map((item) => `${item.name} (${item.statusLabel})`)
-            .join(", ")}. You can reserve early access when creating your workspace.`
-        : "";
+    const statusNotes = [];
+    if (preReleaseModules.length > 0) {
+      const tools = preReleaseModules.map((item) => `${item.name} (${item.statusLabel})`).join(", ");
+      statusNotes.push(`Includes early-access or upcoming tools: ${tools}.`);
+    }
+    if (bundleComingSoon) {
+      statusNotes.push(`${rules.threeName || "Business Bundle"} is coming soon.`);
+    }
 
     const trialDays = Number(rules.trialDays ?? 30);
-    const microcopy = isEnterprise
-      ? "Volume discounts, custom contracts, and planned Enterprise options are included in custom quotes."
-      : `Just for yourself? Start a ${trialDays}-day free Pro trial with no credit card required.`;
+    let microcopy = "";
+    if (isEnterprise) {
+      microcopy = "Volume discounts, custom contracts, and planned Enterprise options are included in custom quotes.";
+    } else if (!signupBase) {
+      microcopy = "Hosted plans are coming soon.";
+    } else if (fallbackCta.planKey === "pro") {
+      microcopy = `Just for yourself? Start a ${trialDays}-day free Pro trial with no credit card required.`;
+    }
 
     return {
       count: selectedModules.length,
@@ -275,7 +292,7 @@
         monthlyTotal,
         annualTotal
       ),
-      statusNote,
+      statusNote: statusNotes.join(" "),
       ctaHref: cta.ctaHref,
       ctaLabel: cta.ctaLabel,
       microcopy,

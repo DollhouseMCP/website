@@ -1,3 +1,4 @@
+{% assign nav_live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
 <header class="site-header">
   <a class="brand" href="{{ '/' | relative_url }}">
     <img class="brand-logo" src="{{ '/assets/images/dollhouse-org-orange-chimney.svg' | relative_url }}" alt="DollhouseMCP logo" />
@@ -48,8 +49,12 @@
     <a class="nav-key-link" href="https://www.npmjs.com/package/@dollhousemcp/mcp-server">NPM</a>
     <a class="nav-key-link" href="https://collection.dollhousemcp.com/">Collection</a>
     <span class="nav-auth-group">
-      <a class="nav-auth-link" href="https://mcp.dollhousemcp.com/console">Sign in</a>
-      <a class="nav-cta-link" href="https://mcp.dollhousemcp.com/signup">Get started</a>
+      {% if nav_live_tier %}
+        <a class="nav-auth-link" href="{{ site.data.pricing.console_url }}">Sign in</a>
+        <a class="nav-cta-link" href="{{ site.data.pricing.signup_base_url }}">Get started</a>
+      {% else %}
+        <a class="nav-cta-link" href="{{ '/pricing/#hosted-plans' | relative_url }}">Hosted plans coming soon</a>
+      {% endif %}
     </span>
   </nav>
 </header>

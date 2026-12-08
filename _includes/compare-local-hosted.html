@@ -1,4 +1,13 @@
 {% assign billing = site.data.pricing.billing %}
+{% assign chooser_pro = site.data.pricing.tiers | where: 'id', 'pro' | first %}
+{% assign chooser_free = site.data.pricing.tiers | where: 'id', 'free' | first %}
+{% assign chooser_live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
+{% assign chooser_tier = chooser_live_tier %}
+{% assign chooser_label = chooser_tier.cta_label %}
+{% if chooser_pro.status == 'live' %}
+  {% assign chooser_tier = chooser_pro %}
+  {% assign chooser_label = billing.trial_label %}
+{% endif %}
 <section class="motif-band motif-band-install" id="choose-your-path" aria-labelledby="compare-heading">
   <div class="section-wrap">
     <div class="motif-strip reveal" aria-hidden="true">
@@ -25,7 +34,14 @@
           <thead>
             <tr>
               <th scope="col">Capability</th>
-              <th scope="col">Hosted Platform <span class="status-badge status-live">Fastest cloud setup</span></th>
+              <th scope="col">
+                Hosted Platform
+                {% if chooser_live_tier %}
+                  <span class="status-badge status-live">Fastest cloud setup</span>
+                {% else %}
+                  <span class="status-badge status-coming-soon">Coming soon</span>
+                {% endif %}
+              </th>
               <th scope="col">Local Open Source <span class="status-badge status-neutral">Full local control &middot; AGPL-3.0</span></th>
             </tr>
           </thead>
@@ -51,7 +67,7 @@
           aria-expanded="false"
           aria-controls="chooser-panel-hosted"
         >
-          Choose Hosted Platform (Cloud sync)
+          {% if chooser_live_tier %}Choose Hosted Platform (Cloud sync){% else %}Hosted Platform (coming soon){% endif %}
         </button>
         <button
           class="button button-secondary chooser-trigger"
@@ -79,31 +95,30 @@
       >
         <div class="chooser-panel-body">
           <p class="eyebrow">Hosted Platform</p>
-          <h3 id="chooser-hosted-heading">Start free on the Hosted Platform. No credit card required.</h3>
-          <p>
-            Create a permanent Free Hosted account or try Pro free for {{ billing.trial_days }} days with synced
-            portfolios across devices, hosted Gatekeeper permission hooks, workspace history, and open-format export.
-          </p>
+          {% if chooser_live_tier %}
+            <h3 id="chooser-hosted-heading">Get started on the Hosted Platform.</h3>
+          {% else %}
+            <h3 id="chooser-hosted-heading">Hosted Platform is coming soon.</h3>
+          {% endif %}
+          <p>Hosted features include synced portfolios across devices, hosted Gatekeeper permission hooks, workspace history, and open-format export.</p>
           <div class="chooser-cta-row">
-            <a
-              class="button button-primary"
-              href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}"
-            >
-              {{ billing.trial_label }}
-            </a>
-            <a
-              class="button button-secondary"
-              href="{{ site.data.pricing.signup_base_url }}?plan=free&amp;interval={{ billing.default_interval }}"
-            >
-              Start with Free Hosted
-            </a>
+            {% if chooser_live_tier %}
+              {% include status-cta.html item=chooser_tier primary=true live_label=chooser_label %}
+            {% else %}
+              <a class="button button-primary" href="{{ chooser_pro.coming_soon_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
+            {% endif %}
+            {% if chooser_free.status == 'live' and chooser_tier.id != chooser_free.id %}
+              {% include status-cta.html item=chooser_free %}
+            {% endif %}
             <a class="chooser-text-link" href="{{ '/pricing/' | relative_url }}">
               Compare all plans &amp; modules
             </a>
           </div>
-          <p class="chooser-note">
-            Already have an account? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>.
-          </p>
+          {% if chooser_live_tier %}
+            <p class="chooser-note">
+              Already have an account? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>.
+            </p>
+          {% endif %}
         </div>
       </section>
 
@@ -152,7 +167,11 @@
           <ul>
             <li>
               <strong>Hosted Platform:</strong>
-              <a href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}">{{ billing.trial_label }}</a>
+              {% if chooser_live_tier %}
+                <a href="{{ chooser_tier.cta_url | escape }}">{{ chooser_label }}</a>
+              {% else %}
+                <a href="{{ chooser_pro.coming_soon_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
+              {% endif %}
               or compare tiers on the <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>.
             </li>
             <li>

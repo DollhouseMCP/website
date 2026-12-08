@@ -34,7 +34,7 @@ modules:
     category: "Core platform"
     tagline: "Hosted portfolio sync, multi-device access, Gatekeeper permissions, and team collaboration."
     description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with hosted sync, version history, and organization policy controls."
-    status: live
+    status: coming_soon
     show_in_nav: true
     nav_url: "/pricing/#hosted-plans"
     cta_label: "Start free 30-day Pro trial"
@@ -67,7 +67,7 @@ modules:
     category: "Supervision and guardrails"
     tagline: "Permission rules, isolated checks on mutating and network actions, approval queues, and audit logs for AI agents."
     description: "Enforce permission rules and run isolated checks on mutating or network actions before agents execute them. Includes human approval queues and audit logs while you bring your own model keys."
-    status: early_access
+    status: coming_soon
     show_in_nav: true
     nav_url: "/pricing/#product-modules"
     cta_label: "Add Supervision Gateway"

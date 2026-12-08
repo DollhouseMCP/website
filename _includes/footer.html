@@ -1,3 +1,4 @@
+{% assign footer_live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
 <footer class="site-footer">
   <p>&copy; 2026 Dollhouse MCP Inc.</p>
   <p class="footer-links">
@@ -9,8 +10,12 @@
     <a href="{{ '/terms/' | relative_url }}">Terms</a>
     <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
     <a href="{{ '/subprocessors/' | relative_url }}">Subprocessors</a>
-    <a href="https://mcp.dollhousemcp.com/console">Sign in</a>
-    <a href="https://mcp.dollhousemcp.com/signup">Sign up</a>
+    {% if footer_live_tier %}
+      <a href="{{ site.data.pricing.console_url }}">Sign in</a>
+      <a href="{{ site.data.pricing.signup_base_url }}">Sign up</a>
+    {% else %}
+      <a href="{{ '/pricing/#hosted-plans' | relative_url }}">Hosted plans coming soon</a>
+    {% endif %}
     <a href="https://dollhouseresearch.com/">Dollhouse Research</a>
     <a href="https://github.com/DollhouseMCP/mcp-server">GitHub</a>
     <a href="https://www.npmjs.com/package/@dollhousemcp/mcp-server">NPM</a>

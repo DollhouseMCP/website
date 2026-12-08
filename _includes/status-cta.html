@@ -5,7 +5,7 @@
 {% assign is_custom = include.custom | default: false %}
 
 {% if item.status == 'live' %}
-  {% assign resolved_cta_label = item.cta_label %}
+  {% assign resolved_cta_label = include.live_label | default: item.cta_label %}
   {% assign resolved_cta_url = item.cta_url %}
   {% assign cta_intent = '' %}
 {% elsif item.status == 'beta' %}
@@ -24,7 +24,7 @@
 
 <a
   class="button {% if is_primary %}button-primary{% else %}button-secondary{% endif %}{% if extra_class != '' %} {{ extra_class }}{% endif %}"
-  href="{{ resolved_cta_url }}"
+  href="{{ resolved_cta_url | escape }}"
   {% if is_custom != true and item.status != 'coming_soon' and item.plan_key %}
   data-signup-link
   data-signup-base="{{ site.data.pricing.signup_base_url }}"

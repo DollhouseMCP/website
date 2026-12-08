@@ -25,7 +25,7 @@ tiers:
     name: "Free Hosted"
     eyebrow: "Individual"
     lane: "core"
-    status: live
+    status: coming_soon
     featured: false
     tagline: "Personal hosted portfolio with multi-device sync and zero credit card required."
     price_monthly: 0
@@ -52,7 +52,7 @@ tiers:
     name: "Pro"
     eyebrow: "Power users"
     lane: "core"
-    status: live
+    status: coming_soon
     featured: true
     badge_note: "30-day free trial"
     tagline: "Expanded hosted sync, hosted permission hooks, workspace history, and priority support."
@@ -80,7 +80,7 @@ tiers:
     name: "Team"
     eyebrow: "Organizations"
     lane: "protocol"
-    status: early_access
+    status: coming_soon
     featured: false
     tagline: "Shared element libraries, role-based access, and org-wide policy controls for teams."
     price_monthly: 25
@@ -107,7 +107,7 @@ tiers:
     name: "Business Bundle"
     eyebrow: "All 3 tools"
     lane: "tooling"
-    status: early_access
+    status: coming_soon
     featured: false
     badge_note: "Save $10/seat/mo"
     tagline: "All three tools together: DollhouseMCP Team, Dollhouse AI Supervision Gateway, and MCP-AQL Hosted Adapters."

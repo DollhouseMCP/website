@@ -7,7 +7,7 @@ const {
   formatCurrency,
   buildSignupUrl,
   parseSeatInput,
-  calculateBundle,
+  calculateBundle: calculateBundleForAvailability,
 } = require("../assets/js/pricing-calc.js");
 
 const MODULES = [
@@ -51,6 +51,19 @@ const RULES = {
   defaultSeats: 10,
 };
 
+const SIGNUP_BASE = "https://mcp.dollhousemcp.com/signup";
+const PRO_TRIAL = { planKey: "pro", label: "Start free 30-day Pro trial" };
+const PRO_WAITLIST = {
+  href: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Pro%20Waitlist",
+  label: "Join Pro waitlist",
+};
+
+const calculateBundle = (input) => calculateBundleForAvailability({
+  signupBase: SIGNUP_BASE,
+  fallbackCta: PRO_TRIAL,
+  ...input,
+});
+
 test("formatCurrency formats whole dollars and fractional cents cleanly", () => {
   assert.equal(formatCurrency(20), "$20");
   assert.equal(formatCurrency(42.5), "$42.50");
@@ -83,6 +96,31 @@ test("0 selected modules prompts selection and links to Pro trial", () => {
   assert.equal(res.selectedSummary, "None selected");
   assert.equal(res.ctaHref, "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual");
   assert.match(res.ctaLabel, /30-day Pro trial/);
+});
+
+test("pre-cutover estimates and empty selections keep the waitlist across billing intervals", () => {
+  const upcoming = MODULES.map((item) => ({
+    ...item,
+    status: "coming_soon",
+    statusLabel: "Coming soon",
+  }));
+
+  for (const interval of ["annual", "monthly"]) {
+    for (let mask = 0; mask < 2 ** upcoming.length; mask += 1) {
+      const res = calculateBundleForAvailability({
+        selectedModules: upcoming.filter((_, index) => mask & (1 << index)),
+        interval,
+        seats: 10,
+        businessStatus: "coming_soon",
+        fallbackCta: PRO_WAITLIST,
+        rules: RULES,
+      });
+
+      assert.equal(res.ctaHref, PRO_WAITLIST.href);
+      assert.equal(res.ctaLabel, PRO_WAITLIST.label);
+      assert.match(res.microcopy, /coming soon/i);
+    }
+  }
 });
 
 test("1 module uses list price and reflects early_access status accurately", () => {
@@ -192,26 +230,48 @@ test("blank seats avoids flashing default total while keeping per-seat math visi
 });
 
 test("enterprise threshold switches CTA to sales mailto at 100+ seats", () => {
-  const below = calculateBundle({
+  const below = calculateBundleForAvailability({
     selectedModules: MODULES,
     interval: "annual",
     seats: 99,
     fullBundleCount: 3,
+    fallbackCta: PRO_WAITLIST,
     rules: RULES,
   });
   assert.equal(below.isEnterprise, false);
-  assert.match(below.ctaHref, /^https:\/\/mcp\.dollhousemcp\.com\/signup/);
+  assert.equal(below.ctaHref, PRO_WAITLIST.href);
 
-  const atThreshold = calculateBundle({
+  const atThreshold = calculateBundleForAvailability({
     selectedModules: MODULES,
     interval: "annual",
     seats: 100,
     fullBundleCount: 3,
+    fallbackCta: PRO_WAITLIST,
     rules: RULES,
   });
   assert.equal(atThreshold.isEnterprise, true);
   assert.match(atThreshold.ctaHref, /^mailto:contact@dollhousemcp\.com\?subject=/);
   assert.match(atThreshold.ctaLabel, /100\+ seats/);
+});
+
+test("cutover offers the live Pro trial when a selection is still coming soon", () => {
+  const team = { ...MODULES[0], status: "coming_soon", statusLabel: "Coming soon" };
+  const res = calculateBundle({ selectedModules: [team], interval: "monthly", seats: 10 });
+  assert.equal(res.ctaHref, `${SIGNUP_BASE}?plan=pro&interval=monthly`);
+  assert.equal(res.ctaLabel, PRO_TRIAL.label);
+  assert.match(res.statusNote, /DollhouseMCP Team \(Coming soon\)/);
+});
+
+test("a coming-soon Business Bundle is gated even if its modules are live", () => {
+  const res = calculateBundle({
+    selectedModules: MODULES.map((item) => ({ ...item, status: "live" })),
+    businessStatus: "coming_soon",
+    interval: "annual",
+    seats: 10,
+    rules: RULES,
+  });
+  assert.equal(res.ctaHref, `${SIGNUP_BASE}?plan=pro&interval=annual`);
+  assert.match(res.statusNote, /Business Bundle is coming soon/);
 });
 
 test("live-only selection omits early-access intent from signup URL", () => {

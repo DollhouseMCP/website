@@ -1,7 +1,15 @@
 {% assign rules = site.data.pricing.bundle_rules %}
 {% assign billing = site.data.pricing.billing %}
 {% assign default_team_tier = site.data.pricing.tiers | where: "id", "team" | first %}
-{% assign default_team_status = default_team_tier.status | default: "early_access" %}
+{% assign default_team_status = default_team_tier.status %}
+{% assign business_tier = site.data.pricing.tiers | where: 'id', 'business' | first %}
+{% assign calc_pro_tier = site.data.pricing.tiers | where: 'id', 'pro' | first %}
+{% assign calc_fallback_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
+{% if calc_pro_tier.status == 'live' %}
+  {% assign calc_fallback_tier = calc_pro_tier %}
+{% endif %}
+{% assign calc_fallback_label = calc_fallback_tier.cta_label | default: calc_pro_tier.coming_soon_cta_label %}
+{% assign calc_fallback_url = calc_fallback_tier.cta_url | default: calc_pro_tier.coming_soon_url %}
 <div
   class="bundle-calculator"
   data-bundle-calculator
@@ -14,8 +22,14 @@
   data-three-monthly="{{ rules.three_module_monthly_per_seat }}"
   data-three-name="{{ rules.three_module_name }}"
   data-three-plan-key="{{ rules.three_module_plan_key }}"
+  data-business-status="{{ business_tier.status }}"
   data-enterprise-threshold="{{ rules.enterprise_seat_threshold }}"
+  {% if calc_fallback_tier %}
   data-signup-base="{{ site.data.pricing.signup_base_url }}"
+  data-fallback-plan="{{ calc_fallback_tier.plan_key }}"
+  {% endif %}
+  data-fallback-label="{{ calc_fallback_label }}"
+  data-fallback-url="{{ calc_fallback_url | escape }}"
   data-sales-email="{{ site.data.pricing.sales_email }}"
 >
   <div class="calculator-grid">
@@ -141,7 +155,7 @@
 
         <div class="callout calc-status-note" data-calc-status-note{% if default_team_status == 'live' %} hidden{% endif %}>
           {% if default_team_status != 'live' %}
-          Includes early-access or upcoming tools: DollhouseMCP Team ({{ site.data.products.statuses[default_team_status].label }}). You can reserve early access when creating your workspace.
+          Includes early-access or upcoming tools: DollhouseMCP Team ({{ site.data.products.statuses[default_team_status].label }}).
           {% endif %}
         </div>
 
@@ -155,13 +169,27 @@
         <div class="calc-actions">
           <a
             class="button button-primary pricing-cta"
-            href="{{ site.data.pricing.signup_base_url }}?plan=team&amp;interval={{ billing.default_interval }}&amp;seats={{ rules.default_seats }}{% if default_team_status != 'live' %}&amp;intent=early-access{% endif %}"
+            {% if calc_fallback_tier and default_team_status != 'coming_soon' %}
+            href="{{ site.data.pricing.signup_base_url }}?plan={{ default_team_tier.plan_key }}&amp;interval={{ billing.default_interval }}&amp;seats={{ rules.default_seats }}{% if default_team_status != 'live' %}&amp;intent=early-access{% endif %}"
+            {% else %}
+            href="{{ calc_fallback_url | escape }}"
+            {% endif %}
             data-calc-cta
           >
-            {% if default_team_status != 'live' %}Request early access ({{ rules.default_seats }} seats){% else %}Continue with selected plan{% endif %}
+            {% if calc_fallback_tier == nil or default_team_status == 'coming_soon' %}
+              {{ calc_fallback_label }}
+            {% elsif default_team_status == 'live' %}
+              Continue with selected plan
+            {% else %}
+              Request early access ({{ rules.default_seats }} seats)
+            {% endif %}
           </a>
           <p class="pricing-microcopy" data-calc-microcopy>
-            Just for yourself? Start a {{ billing.trial_days }}-day free Pro trial with no credit card required.
+            {% if calc_pro_tier.status == 'live' %}
+              Just for yourself? Start a {{ billing.trial_days }}-day free Pro trial with no credit card required.
+            {% elsif calc_fallback_tier == nil %}
+              Hosted plans are coming soon.
+            {% endif %}
           </p>
         </div>
       </div>

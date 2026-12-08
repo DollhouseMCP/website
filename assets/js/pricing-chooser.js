@@ -269,8 +269,12 @@
       monthlyBadge: calculatorRoot.dataset.monthlyBadge || "Monthly billing",
     };
 
-    const signupBase =
-      calculatorRoot.dataset.signupBase || "https://mcp.dollhousemcp.com/signup";
+    const { signupBase, businessStatus } = calculatorRoot.dataset;
+    const fallbackCta = {
+      planKey: calculatorRoot.dataset.fallbackPlan,
+      label: calculatorRoot.dataset.fallbackLabel,
+      href: calculatorRoot.dataset.fallbackUrl,
+    };
     const salesEmail = calculatorRoot.dataset.salesEmail || "contact@dollhousemcp.com";
 
     const update = (interval) => {
@@ -286,6 +290,8 @@
         rules,
         signupBase,
         salesEmail,
+        businessStatus,
+        fallbackCta,
       });
 
       renderCalculatorOutput(elements, calculation, interval, labels);

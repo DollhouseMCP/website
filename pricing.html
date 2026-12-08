@@ -6,6 +6,14 @@ permalink: /pricing/
 ---
 {% assign billing = site.data.pricing.billing %}
 {% assign rules = site.data.pricing.bundle_rules %}
+{% assign pro_tier = site.data.pricing.tiers | where: 'id', 'pro' | first %}
+{% assign live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
+{% assign hero_tier = live_tier %}
+{% assign hero_label = hero_tier.cta_label %}
+{% if pro_tier.status == 'live' %}
+  {% assign hero_tier = pro_tier %}
+  {% assign hero_label = billing.trial_label %}
+{% endif %}
 
 <section class="atelier-hero">
   <div class="hero-grid">
@@ -17,15 +25,11 @@ permalink: /pricing/
         the Hosted Platform for synced portfolios, hosted permission hooks, workspace history, and shared team settings.
       </p>
       <div class="hero-actions">
-        <a
-          class="button button-primary"
-          href="{{ site.data.pricing.signup_base_url }}?plan=pro&amp;interval={{ billing.default_interval }}"
-          data-signup-link
-          data-signup-base="{{ site.data.pricing.signup_base_url }}"
-          data-plan-key="pro"
-        >
-          {{ billing.trial_label }}
-        </a>
+        {% if live_tier %}
+          {% include status-cta.html item=hero_tier primary=true live_label=hero_label %}
+        {% else %}
+          <a class="button button-primary" href="{{ pro_tier.coming_soon_url | escape }}">{{ pro_tier.coming_soon_cta_label }}</a>
+        {% endif %}
         <a class="button button-secondary" href="{{ '/#choose-your-path' | relative_url }}">
           Compare Local vs. Hosted
         </a>
@@ -34,8 +38,12 @@ permalink: /pricing/
         </a>
       </div>
       <p class="section-subtle">
-        Already have a hosted workspace? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>
-        or review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
+        {% if live_tier %}
+          Already have a hosted workspace? <a href="{{ site.data.pricing.console_url }}">Sign in to the console</a>
+          or review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
+        {% else %}
+          Hosted Platform is coming soon. Review <a href="{{ '/licensing.html' | relative_url }}">Local AGPL vs. Hosted licensing</a>.
+        {% endif %}
       </p>
     </div>
 
@@ -60,8 +68,13 @@ permalink: /pricing/
         <p class="eyebrow">Hosted platform plans</p>
         <h2 class="section-heading" id="hosted-plans-heading">Individual and team plans</h2>
         <p class="section-subtle">
-          Every hosted account starts free or with a {{ billing.trial_days }}-day no-card Pro trial. Switch between
-          monthly and annual billing to compare savings.
+          {% assign free_tier = site.data.pricing.tiers | where: 'id', 'free' | first %}
+          {% if free_tier.status == 'live' and pro_tier.status == 'live' %}
+            Every hosted account starts free or with a {{ billing.trial_days }}-day no-card Pro trial.
+          {% elsif live_tier == nil %}
+            Hosted plans are coming soon. Join a waitlist for launch updates.
+          {% endif %}
+          Switch between monthly and annual billing to compare savings.
         </p>
       </div>
 
@@ -100,9 +113,13 @@ permalink: /pricing/
       <p class="eyebrow">Platform add-ons</p>
       <h2 class="section-heading" id="modules-heading">Add extra tools as your team grows</h2>
       <p class="section-subtle">
-        Buy any tool on its own, combine any two for {{ rules.two_module_discount_percent }}% off, or get all three
-        in the {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }}/seat/month billed annually.
-        Badges show what is live now vs. in early access or coming soon.
+        {% if live_tier %}
+          Buy any available tool on its own, or check the badges for upcoming releases.
+        {% else %}
+          Hosted add-ons are coming soon.
+        {% endif %}
+        Combine any two for {{ rules.two_module_discount_percent }}% off, or get all three in the
+        {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }}/seat/month billed annually.
       </p>
     </div>
 
