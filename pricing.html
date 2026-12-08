@@ -114,14 +114,41 @@ permalink: /pricing/
     </div>
 
     <article class="card card-{{ enterprise.lane }} pricing-enterprise reveal" id="enterprise" aria-labelledby="enterprise-heading" data-status="{{ enterprise.status }}">
-      <div class="pricing-enterprise-content">
-        <img src="{{ '/assets/images/dollhouse-org-enterprise-corner.svg' | relative_url }}" width="56" height="56" alt="">
-        <div>
-          <h3 id="enterprise-heading">{{ enterprise.name | escape }}</h3>
-          <p>
-            <strong>Custom annual contracts for {{ enterprise.pricing.min_seats }}+ seats or dedicated deployments.</strong>
-            {{ enterprise.description }}
-          </p>
+      <div class="pricing-enterprise-header">
+        <p class="eyebrow pricing-enterprise-eyebrow">
+          <span>{{ enterprise.name | escape }}</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ enterprise.pricing.min_seats }}+ seats or private deployment</span>
+        </p>
+        <img class="pricing-enterprise-mark" src="{{ '/assets/images/dollhouse-org-enterprise-corner.svg' | relative_url }}" width="88" height="88" alt="">
+        <h3 id="enterprise-heading">Deploy DollhouseMCP on your terms</h3>
+        <p class="pricing-enterprise-lead">
+          Tailor an annual agreement to your hosting, governance, and procurement requirements.
+        </p>
+      </div>
+      <div class="pricing-enterprise-pillars">
+        <div class="pricing-enterprise-pillar">
+          <h4>Dedicated infrastructure &amp; scale</h4>
+          <ul>
+            <li>Planned single-tenant or private VPC deployments with isolated workload capacity</li>
+            <li>Custom portfolio storage and audit-log retention</li>
+          </ul>
+        </div>
+        <div class="pricing-enterprise-pillar">
+          <h4>Identity, security &amp; governance</h4>
+          <ul>
+            <li>Planned SAML SSO and SCIM directory provisioning</li>
+            <li>Organization-wide Gatekeeper policies</li>
+            <li>Scope centralized, tamper-evident audit trails across connected MCP clients</li>
+          </ul>
+        </div>
+        <div class="pricing-enterprise-pillar">
+          <h4>Commercial terms &amp; support</h4>
+          <ul>
+            <li>Non-AGPL commercial licensing and custom uptime SLAs</li>
+            <li>Discuss dedicated onboarding and architecture support</li>
+            <li>Data processing addenda and documentation for enterprise security reviews</li>
+          </ul>
         </div>
       </div>
       <div class="pricing-enterprise-actions">
@@ -129,6 +156,7 @@ permalink: /pricing/
         <div class="pricing-enterprise-links">
           <a class="chooser-text-link" href="{{ '/licensing.html' | relative_url }}">Licensing guide</a>
           <a class="chooser-text-link" href="{{ '/terms/' | relative_url }}">Terms of Service</a>
+          <a class="chooser-text-link" href="{{ '/subprocessors/' | relative_url }}">Subprocessors</a>
         </div>
       </div>
     </article>

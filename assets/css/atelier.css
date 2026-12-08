@@ -2422,60 +2422,156 @@ th {
   --family-2: var(--enterprise-slate);
 }
 
-.pricing-enterprise {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  padding: 1.2rem;
+.card.pricing-enterprise {
+  --enterprise-button-ink: var(--ink-950);
+  --enterprise-divider: color-mix(in srgb, var(--family-2) 40%, var(--line));
+  gap: var(--step-3);
+  margin-top: var(--step-2);
+  padding: clamp(var(--step-1), 4vw, calc(2 * var(--step-3)));
+  border-color: var(--enterprise-divider);
+  border-top: 3px solid var(--family-1);
+  background:
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--family-1) 19%, transparent), transparent 59%),
+    linear-gradient(138deg, color-mix(in srgb, var(--family-2) 16%, var(--paper-strong)), var(--paper-strong) 72%);
+  box-shadow: var(--shadow-card);
   scroll-margin-top: 4.6rem;
 }
 
-.pricing-enterprise-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  flex: 1 1 30rem;
-  min-width: 0;
+[data-theme="dark"] .pricing-enterprise {
+  --enterprise-button-ink: var(--paper);
 }
 
-.pricing-enterprise-content img {
-  flex: none;
+.pricing-enterprise::before {
+  content: none;
+}
+
+.pricing-enterprise:hover {
+  transform: none;
+}
+
+.pricing-enterprise-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem var(--gutter);
+}
+
+.pricing-enterprise-eyebrow {
+  justify-self: start;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--enterprise-divider);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--family-1) 16%, var(--paper-strong));
+  color: var(--ink-950);
+  font-weight: 500;
+}
+
+.pricing-enterprise-mark {
+  grid-area: 1 / 2 / span 3;
+  width: clamp(3rem, 7vw, 5.5rem);
+  height: auto;
 }
 
 .pricing-enterprise h3 {
-  margin: 0 0 0.3rem;
-  font-size: var(--step-2);
+  margin: 0;
+  font-size: var(--step-4);
+  text-wrap: balance;
 }
 
-.pricing-enterprise p {
+.pricing-enterprise-lead {
   margin: 0;
-  max-width: 70ch;
+  max-width: 60ch;
+  color: var(--ink-700);
+}
+
+.pricing-enterprise-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--enterprise-divider);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--family-2) 8%, var(--paper-strong));
+}
+
+.pricing-enterprise-pillar {
+  padding: var(--gutter);
+}
+
+.pricing-enterprise-pillar + .pricing-enterprise-pillar {
+  border-inline-start: 1px solid var(--enterprise-divider);
+}
+
+.pricing-enterprise-pillar h4 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(var(--step-0), 1.6vw, var(--step-1));
+  text-wrap: balance;
+}
+
+.pricing-enterprise-pillar ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-inline-start: 1.1em;
   color: var(--ink-700);
   font-size: var(--step--1);
 }
 
 .pricing-enterprise-actions {
-  display: grid;
-  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem var(--gutter);
 }
 
 .pricing-enterprise-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
+  gap: 0.35rem 1rem;
+}
+
+.pricing-enterprise-links a {
+  color: var(--ink-700);
+}
+
+.pricing-enterprise-links a:hover {
+  color: var(--ink-950);
 }
 
 .pricing-enterprise .button {
-  border-color: color-mix(in srgb, var(--family-2) 50%, var(--line));
-  background: color-mix(in srgb, var(--family-1) 27%, var(--paper-strong));
+  padding: 0.7rem 1.1rem;
+  border-color: var(--family-2);
+  background: var(--family-1);
+  color: var(--enterprise-button-ink);
+  text-align: center;
 }
 
 .pricing-enterprise .button:hover {
-  background: color-mix(in srgb, var(--family-1) 38%, var(--paper-strong));
+  background: color-mix(in srgb, var(--family-1) 86%, var(--ink-on-signal));
+}
+
+.pricing-enterprise a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 47.99rem) {
+  .pricing-enterprise-mark {
+    grid-row: 1;
+  }
+
+  .pricing-enterprise h3,
+  .pricing-enterprise-lead {
+    grid-column: 1 / -1;
+  }
+
+  .pricing-enterprise-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-enterprise-pillar + .pricing-enterprise-pillar {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--enterprise-divider);
+  }
 }
 
 /* Modular product slots */
