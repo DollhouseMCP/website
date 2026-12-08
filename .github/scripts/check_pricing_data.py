@@ -85,26 +85,14 @@ def check_discount_percent(
         )
 
 
-def check_storage_estimate(
-    label: str, storage: object, kb_per_element: int, errors: list[str]
-) -> None:
+def check_storage(label: str, storage: object, errors: list[str]) -> None:
     if not isinstance(storage, dict):
         errors.append(f"{label}: storage must be a mapping")
         return
 
-    allowance = re.fullmatch(r"([1-9]\d*) (MB|GB)", str(storage.get("allowance")), re.ASCII)
+    allowance = re.fullmatch(r"[1-9]\d* (?:MB|GB)", str(storage.get("allowance")), re.ASCII)
     if not allowance or not storage.get("scope"):
         errors.append(f"{label}: storage requires an allowance in MB or GB and a scope")
-        return
-
-    size, unit = allowance.groups()
-    kb_per_unit = {"MB": 1_000, "GB": 1_000_000}
-    estimate = int(size) * kb_per_unit[unit] // kb_per_element
-    if storage.get("typical_elements") != f"{estimate:,}":
-        errors.append(
-            f"{label}: storage.typical_elements must be `{estimate:,}` for "
-            f"{allowance[0]} at {kb_per_element} KB per element"
-        )
 
 
 def check_tiers(
@@ -112,10 +100,6 @@ def check_tiers(
 ) -> dict[str, dict]:
     tiers_by_id: dict[str, dict] = {}
     seen_plan_keys: set[str] = set()
-    kb_per_element = pricing.get("storage_estimate_kb_per_element")
-    valid_estimate = type(kb_per_element) is int and kb_per_element > 0
-    if not valid_estimate:
-        errors.append("_data/pricing.yml: storage_estimate_kb_per_element must be a positive integer")
 
     for tier in pricing.get("tiers", []):
         tid = tier.get("id")
@@ -141,8 +125,7 @@ def check_tiers(
             seen_plan_keys.add(plan_key)
 
         label = f"_data/pricing.yml tier `{tid}`"
-        if valid_estimate:
-            check_storage_estimate(label, tier.get("storage"), kb_per_element, errors)
+        check_storage(label, tier.get("storage"), errors)
 
         check_discount_percent(
             label,

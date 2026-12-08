@@ -101,12 +101,6 @@ permalink: /pricing/
       </fieldset>
     </div>
 
-    <p class="pricing-storage-note">
-      Estimates assume about {{ site.data.pricing.storage_estimate_kb_per_element }} KB per rich element.
-      Concise rules and skills average 1–2 KB, so typical portfolios can hold more.
-      Large knowledge sets made up of multiple memories use the same storage allowance.
-    </p>
-
     <div class="pricing-grid reveal">
       {% for tier in site.data.pricing.tiers %}
         {% include pricing-tier.html tier=tier %}
