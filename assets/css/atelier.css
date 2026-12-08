@@ -2365,17 +2365,6 @@ th {
   white-space: nowrap;
 }
 
-.pricing-storage span {
-  display: block;
-  color: var(--ink-700);
-}
-
-.pricing-storage-note {
-  margin: 0 0 0.85rem;
-  color: var(--ink-700);
-  font-size: var(--step--1);
-}
-
 .pricing-features {
   margin: 0;
   padding-left: 1.15rem;

@@ -20,8 +20,6 @@ billing:
   trial_days: 30
   trial_label: "Start free 30-day Pro trial (no card required)"
 
-storage_estimate_kb_per_element: 10
-
 tiers:
   - id: free
     name: "Free Hosted"
@@ -47,7 +45,6 @@ tiers:
     storage:
       allowance: "50 MB"
       scope: "hosted portfolio"
-      typical_elements: "5,000"
     features:
       - "Hosted MCP endpoint across your personal devices"
       - "Core starter elements and personal portfolio sync"
@@ -79,7 +76,6 @@ tiers:
     storage:
       allowance: "1 GB"
       scope: "hosted portfolio"
-      typical_elements: "100,000"
     features:
       - "Everything in Free Hosted, with unlimited elements within your storage allowance"
       - "Hosted permission hooks and retained audit history"
@@ -110,7 +106,6 @@ tiers:
     storage:
       allowance: "10 GB"
       scope: "shared workspace"
-      typical_elements: "1,000,000"
     features:
       - "Unlimited elements within your storage allowance"
       - "Shared team portfolios with versioned publishing"
@@ -143,7 +138,6 @@ tiers:
     storage:
       allowance: "10 GB"
       scope: "shared workspace"
-      typical_elements: "1,000,000"
     features:
       - "DollhouseMCP Team workspace and shared policies"
       - "Dollhouse AI Supervision Gateway with unlimited rule-based checks"
