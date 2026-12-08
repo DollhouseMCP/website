@@ -35,14 +35,15 @@ hero_videos: true
         <video class="hero-video-player" id="hero-video" controls preload="none" playsinline
           width="1280" height="720" aria-label="{{ first_video.title | escape }}" aria-describedby="hero-video-caption"
           src="{{ first_video.video_url | escape }}" poster="{{ first_video.poster_url | escape }}"></video>
-        <div class="hero-video-options" id="hero-video-options" role="group" aria-label="Choose an explainer" hidden>
+        <fieldset class="hero-video-options" id="hero-video-options" hidden>
+          <legend class="sr-only">Choose an explainer</legend>
           {% for video in hero_videos %}
           <button type="button" aria-controls="hero-video" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
             data-title="{{ video.title | escape }}" data-description="{{ video.description | escape }}"
             data-duration="{{ video.duration | escape }}" data-video-url="{{ video.video_url | escape }}"
             data-poster-url="{{ video.poster_url | escape }}">{{ forloop.index }}. {{ video.title | escape }}</button>
           {% endfor %}
-        </div>
+        </fieldset>
         <p class="hero-video-caption" id="hero-video-caption" aria-live="polite" aria-atomic="true">
           <span id="hero-video-description">{{ first_video.description | escape }}</span>
           <span id="hero-video-duration">{{ first_video.duration | escape }}</span>

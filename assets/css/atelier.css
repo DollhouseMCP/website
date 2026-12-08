@@ -585,7 +585,10 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: var(--radius-sm);
-  margin-top: var(--radius-md);
+  min-inline-size: 0;
+  margin: var(--radius-md) 0 0;
+  padding: 0;
+  border: 0;
 }
 
 .hero-video-options button {
