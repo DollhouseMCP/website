@@ -1709,6 +1709,7 @@ th {
     left: var(--gutter);
     right: var(--gutter);
     top: calc(100% + 0.35rem);
+    max-height: calc(100vh - 100% - 0.7rem);
     max-height: calc(100dvh - 100% - 0.7rem);
     overflow-y: auto;
     overscroll-behavior-y: contain;
@@ -1841,7 +1842,7 @@ th {
 }
 
 .products-menu {
-  /* Keep the panel above the sticky header's decorative divider. */
+  /* Keep the panel above the divider painted by .site-header::after. */
   z-index: 1;
   min-width: 19rem;
   border-color: var(--line);
