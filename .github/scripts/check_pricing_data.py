@@ -92,7 +92,7 @@ def check_storage_estimate(
         errors.append(f"{label}: storage must be a mapping")
         return
 
-    allowance = re.fullmatch(r"([1-9][0-9]*) (MB|GB)", str(storage.get("allowance")))
+    allowance = re.fullmatch(r"([1-9]\d*) (MB|GB)", str(storage.get("allowance")), re.ASCII)
     if not allowance or not storage.get("scope"):
         errors.append(f"{label}: storage requires an allowance in MB or GB and a scope")
         return
