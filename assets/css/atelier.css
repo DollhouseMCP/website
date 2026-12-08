@@ -2264,13 +2264,27 @@ th {
 }
 
 .pricing-card {
-  gap: 0.85rem;
-  padding: 1.2rem;
+  gap: 1rem;
+  padding: 1.35rem 1.2rem;
+}
+
+.pricing-card:hover {
+  transform: none;
 }
 
 .pricing-card-featured {
-  border: 2px solid var(--signal-2);
+  border-color: var(--signal-2);
+  outline: 1px solid var(--signal-2);
+  outline-offset: -2px;
   box-shadow: var(--shadow-card);
+}
+
+.pricing-card > .pricing-card-top {
+  display: grid;
+  align-content: start;
+  justify-content: stretch;
+  justify-items: start;
+  padding-right: 0;
 }
 
 .pricing-card-top {
@@ -2288,10 +2302,17 @@ th {
   gap: 0.35rem;
 }
 
-.pricing-card-head h3,
+.pricing-card-title,
+.module-slot-head h3 {
+  font-size: var(--step-1);
+}
+
+.pricing-card-title {
+  margin: 0;
+}
+
 .module-slot-head h3 {
   margin: 0 0 0.3rem;
-  font-size: var(--step-1);
 }
 
 .pricing-tagline,
@@ -2365,11 +2386,8 @@ th {
   flex: 1 1 auto;
 }
 
-.pricing-card-foot {
-  margin-top: auto;
-  display: grid;
-  gap: 0.45rem;
-  padding-top: 0.4rem;
+.pricing-card > .pricing-features {
+  align-content: start;
 }
 
 .pricing-cta {
@@ -2381,6 +2399,22 @@ th {
   margin: 0;
   font-size: 0.78rem;
   color: var(--ink-500);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .pricing-card {
+    display: grid;
+    /* Status, title, tagline, price, storage, features, CTA, and microcopy. */
+    grid-template-rows: subgrid;
+    grid-row: span 8;
+  }
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .pricing-card {
+    display: grid;
+    grid-template-rows: auto auto auto auto auto 1fr auto auto;
+  }
 }
 
 .card-enterprise {
@@ -2789,6 +2823,11 @@ th {
   .pricing-grid,
   .guarantees-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pricing-card {
+    display: flex;
+    grid-row: auto;
   }
 
   .calculator-option {
