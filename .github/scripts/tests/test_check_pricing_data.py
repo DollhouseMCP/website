@@ -9,6 +9,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_pricing_data as validator
 
 
+class CheckPricingDataStorageTests(unittest.TestCase):
+    def test_repository_storage_estimates_match_allowances(self):
+        pricing = validator.load_yaml(validator.ROOT / "_data/pricing.yml")
+        products = validator.load_yaml(validator.ROOT / "_data/products.yml")
+        errors: list[str] = []
+        validator.check_tiers(pricing, set(products["statuses"]), errors)
+        self.assertEqual(errors, [])
+
+    def test_rejects_stale_storage_estimate_after_allowance_change(self):
+        errors: list[str] = []
+        storage = {
+            "allowance": "2 GB",
+            "scope": "hosted portfolio",
+            "typical_elements": "100,000",
+        }
+        validator.check_storage_estimate("Pro", storage, 10, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("`200,000`", errors[0])
+
+    def test_rejects_missing_storage(self):
+        errors: list[str] = []
+        validator.check_storage_estimate("Free Hosted", None, 10, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("storage must be a mapping", errors[0])
+
+
 class CheckPricingDataCspTests(unittest.TestCase):
     def test_parse_csp_directives_normalizes_case_and_whitespace(self):
         policy = (

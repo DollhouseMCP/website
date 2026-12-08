@@ -20,7 +20,7 @@ billing:
   trial_days: 30
   trial_label: "Start free 30-day Pro trial (no card required)"
 
-storage_note: "Estimates assume about 10 KB per rich element. Concise rules and skills average 1–2 KB, so typical portfolios can hold more. Large knowledge sets made up of multiple memories use the same storage allowance."
+storage_estimate_kb_per_element: 10
 
 tiers:
   - id: free

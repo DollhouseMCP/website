@@ -46,6 +46,8 @@
   --protocol-2: #38bdf8;
   --tooling: #15803d;
   --tooling-2: #34d399;
+  --enterprise-gold: #e6c46a;
+  --enterprise-slate: #64748b;
   --accent: #f97316;
   --accent-soft: #fff2e8;
   --violet: #7c3aed;
@@ -2268,7 +2270,7 @@ th {
 }
 
 .pricing-storage-note {
-  margin: 0.85rem 0 0;
+  margin: 0 0 0.85rem;
   color: var(--ink-700);
   font-size: var(--step--1);
 }
@@ -2302,8 +2304,8 @@ th {
 }
 
 .card-enterprise {
-  --family-1: #e6c46a;
-  --family-2: #64748b;
+  --family-1: var(--enterprise-gold);
+  --family-2: var(--enterprise-slate);
 }
 
 .pricing-enterprise {
@@ -2339,6 +2341,18 @@ th {
   max-width: 70ch;
   color: var(--ink-700);
   font-size: var(--step--1);
+}
+
+.pricing-enterprise-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pricing-enterprise-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
 }
 
 .pricing-enterprise .button {
