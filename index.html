@@ -29,10 +29,10 @@ hero_videos: true
       </p>
     </div>
 
-    <aside class="panel panel-primary hero-video-panel" aria-labelledby="hero-video-heading">
-      <h2 class="panel-head" id="hero-video-heading" aria-live="polite">1 / {{ hero_videos.size }} · {{ first_video.title | escape }}</h2>
+    <aside class="panel panel-primary hero-video-panel" aria-label="DollhouseMCP explainer videos">
+      <h2 class="panel-head" id="hero-video-heading" aria-live="polite" aria-atomic="true">1 / {{ hero_videos.size }} · {{ first_video.title | escape }}</h2>
       <div class="panel-body">
-        <video class="hero-video-player" id="hero-video" controls preload="metadata" playsinline
+        <video class="hero-video-player" id="hero-video" controls preload="none" playsinline
           width="1280" height="720" aria-labelledby="hero-video-heading"
           src="{{ first_video.video_url | escape }}" poster="{{ first_video.poster_url | escape }}"></video>
         <fieldset class="hero-video-options" id="hero-video-options" hidden>
