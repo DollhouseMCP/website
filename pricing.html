@@ -6,6 +6,8 @@ permalink: /pricing/
 ---
 {% assign billing = site.data.pricing.billing %}
 {% assign rules = site.data.pricing.bundle_rules %}
+{% assign enterprise = site.data.products.modules | where: 'id', 'enterprise' | first %}
+{% assign platform_modules = site.data.products.modules | where: 'calculator_included', true %}
 {% assign pro_tier = site.data.pricing.tiers | where: 'id', 'pro' | first %}
 {% assign live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
 {% assign hero_tier = live_tier %}
@@ -104,6 +106,22 @@ permalink: /pricing/
         {% include pricing-tier.html tier=tier %}
       {% endfor %}
     </div>
+
+    <article class="card card-{{ enterprise.lane }} pricing-enterprise reveal" id="enterprise" aria-labelledby="enterprise-heading" data-status="{{ enterprise.status }}">
+      <div class="pricing-enterprise-content">
+        <img src="{{ '/assets/images/dollhouse-org-enterprise-corner.svg' | relative_url }}" width="56" height="56" alt="">
+        <div>
+          <h3 id="enterprise-heading">{{ enterprise.name | escape }}</h3>
+          <p>
+            <strong>Custom annual contracts for {{ enterprise.pricing.min_seats }}+ seats or dedicated deployments.</strong>
+            {{ enterprise.description }}
+          </p>
+        </div>
+      </div>
+      {% include status-cta.html item=enterprise custom=enterprise.pricing.custom %}
+    </article>
+
+    <p class="pricing-storage-note">{{ site.data.pricing.storage_note }}</p>
   </div>
 </section>
 
@@ -124,7 +142,7 @@ permalink: /pricing/
     </div>
 
     <div class="card-grid module-slot-grid reveal">
-      {% for mod in site.data.products.modules %}
+      {% for mod in platform_modules %}
         {% include module-slot.html module=mod %}
       {% endfor %}
     </div>
@@ -154,32 +172,6 @@ permalink: /pricing/
         <p>{{ item.body }}</p>
       </article>
       {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="prose" id="enterprise" aria-labelledby="enterprise-heading">
-  <p class="eyebrow">Enterprise</p>
-  <h2 id="enterprise-heading">Need 100+ seats, custom contracts, or dedicated hosting?</h2>
-  <p>
-    Organizations deploying DollhouseMCP and Dollhouse AI Supervision Gateway at scale can work directly with our team
-    on volume pricing, custom retention policies, custom contracts, and planned Enterprise options including dedicated
-    single-tenant hosting, SAML SSO, and SCIM provisioning.
-  </p>
-
-  <div class="callout callout-inline reveal">
-    <p>
-      Questions about volume pricing, Enterprise roadmap timelines, or Hosted SaaS Terms of Service? Talk directly with
-      our team or review <a href="{{ '/licensing.html' | relative_url }}">Licensing</a> and
-      <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>.
-    </p>
-    <div class="callout-actions">
-      <a class="button button-primary" href="mailto:{{ site.data.pricing.sales_email }}?subject=DollhouseMCP%20Enterprise%20Inquiry">
-        Contact enterprise sales
-      </a>
-      <a class="button button-secondary" href="{{ '/licensing.html' | relative_url }}">
-        Read licensing guide
-      </a>
     </div>
   </div>
 </section>

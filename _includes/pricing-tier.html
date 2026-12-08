@@ -32,6 +32,11 @@
     <p class="pricing-note" data-price-note>{{ tier.annual_note }}</p>
   </div>
 
+  <p class="pricing-storage">
+    <strong>{{ tier.storage.allowance }}</strong> {{ tier.storage.scope }} storage
+    <span>About {{ tier.storage.typical_elements }} typical elements</span>
+  </p>
+
   <ul class="pricing-features">
     {% for item in tier.features %}
     <li>{{ item }}</li>

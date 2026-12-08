@@ -20,6 +20,8 @@ billing:
   trial_days: 30
   trial_label: "Start free 30-day Pro trial (no card required)"
 
+storage_note: "Estimates assume about 10 KB per rich element. Concise rules and skills average 1–2 KB, so typical portfolios can hold more. Large knowledge sets made up of multiple memories use the same storage allowance."
+
 tiers:
   - id: free
     name: "Free Hosted"
@@ -42,6 +44,10 @@ tiers:
     coming_soon_cta_label: "Join waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=Free%20Hosted%20Waitlist"
     microcopy: "No credit card required. Export your portfolio anytime."
+    storage:
+      allowance: "50 MB"
+      scope: "hosted portfolio"
+      typical_elements: "5,000"
     features:
       - "Hosted MCP endpoint across your personal devices"
       - "Core starter elements and personal portfolio sync"
@@ -70,8 +76,12 @@ tiers:
     coming_soon_cta_label: "Join Pro waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Pro%20Waitlist"
     microcopy: "No credit card required for your 30-day trial."
+    storage:
+      allowance: "1 GB"
+      scope: "hosted portfolio"
+      typical_elements: "100,000"
     features:
-      - "Everything in Free Hosted with expanded portfolio capacity"
+      - "Everything in Free Hosted, with unlimited elements within your storage allowance"
       - "Hosted permission hooks and retained audit history"
       - "Multi-client profile sync across Claude, Cursor, VS Code, and CLI"
       - "Portable portfolio export and billing grace window"
@@ -97,7 +107,12 @@ tiers:
     coming_soon_cta_label: "Join Team waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Team%20Waitlist"
     microcopy: "Combine with Supervision Gateway or MCP-AQL Adapters below."
+    storage:
+      allowance: "10 GB"
+      scope: "shared workspace"
+      typical_elements: "1,000,000"
     features:
+      - "Unlimited elements within your storage allowance"
       - "Shared team portfolios with versioned publishing"
       - "Role-based access controls and org-wide Gatekeeper policies"
       - "Centralized audit logs across connected MCP clients"
@@ -125,6 +140,10 @@ tiers:
     coming_soon_cta_label: "Join Business Bundle waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Business%20Bundle%20Waitlist"
     microcopy: "Includes all three tools on one bill as each rolls out."
+    storage:
+      allowance: "10 GB"
+      scope: "shared workspace"
+      typical_elements: "1,000,000"
     features:
       - "DollhouseMCP Team workspace and shared policies"
       - "Dollhouse AI Supervision Gateway with unlimited rule-based checks"

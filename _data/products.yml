@@ -127,10 +127,10 @@ modules:
   - id: enterprise
     name: "Enterprise & Dedicated"
     short_name: "Enterprise"
-    lane: "research"
+    lane: "enterprise"
     category: "Dedicated deployment"
-    tagline: "100+ seats, volume pricing, custom contracts, and planned dedicated hosting."
-    description: "Custom annual contracts for organizations with 100+ seats or custom security requirements, including custom retention and planned dedicated hosting, SAML SSO, and SCIM."
+    tagline: "100+ seats, volume pricing, and dedicated deployment options."
+    description: "Talk with us about custom storage and retention, dedicated or VPC hosting, SAML SSO and SCIM, commercial licensing, and custom SLAs."
     status: live
     show_in_nav: true
     nav_url: "/pricing/#enterprise"
@@ -147,7 +147,3 @@ modules:
       custom: true
       min_seats: 100
       unit: "custom annual contract"
-    highlights:
-      - "100+ seats, volume discounts, and custom contracts"
-      - "Planned Enterprise roadmap: dedicated hosting, SAML SSO, and SCIM"
-      - "Custom SLAs, DPA options, and commercial licensing"
