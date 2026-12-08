@@ -46,6 +46,8 @@
   --protocol-2: #38bdf8;
   --tooling: #15803d;
   --tooling-2: #34d399;
+  --enterprise-gold: #e6c46a;
+  --enterprise-slate: #64748b;
   --accent: #f97316;
   --accent-soft: #fff2e8;
   --violet: #7c3aed;
@@ -2251,6 +2253,28 @@ th {
   color: var(--ink-700);
 }
 
+.pricing-storage {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: var(--step--1);
+}
+
+.pricing-storage strong {
+  color: var(--ink-950);
+  white-space: nowrap;
+}
+
+.pricing-storage span {
+  display: block;
+  color: var(--ink-700);
+}
+
+.pricing-storage-note {
+  margin: 0 0 0.85rem;
+  color: var(--ink-700);
+  font-size: var(--step--1);
+}
+
 .pricing-features {
   margin: 0;
   padding-left: 1.15rem;
@@ -2279,10 +2303,72 @@ th {
   color: var(--ink-500);
 }
 
+.card-enterprise {
+  --family-1: var(--enterprise-gold);
+  --family-2: var(--enterprise-slate);
+}
+
+.pricing-enterprise {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  scroll-margin-top: 4.6rem;
+}
+
+.pricing-enterprise-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1 1 30rem;
+  min-width: 0;
+}
+
+.pricing-enterprise-content img {
+  flex: none;
+}
+
+.pricing-enterprise h3 {
+  margin: 0 0 0.3rem;
+  font-size: var(--step-2);
+}
+
+.pricing-enterprise p {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--ink-700);
+  font-size: var(--step--1);
+}
+
+.pricing-enterprise-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pricing-enterprise-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.pricing-enterprise .button {
+  border-color: color-mix(in srgb, var(--family-2) 50%, var(--line));
+  background: color-mix(in srgb, var(--family-1) 27%, var(--paper-strong));
+}
+
+.pricing-enterprise .button:hover {
+  background: color-mix(in srgb, var(--family-1) 38%, var(--paper-strong));
+}
+
 /* Modular product slots */
 
 .module-slot-grid {
   margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
 .module-slot {
