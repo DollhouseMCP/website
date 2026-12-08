@@ -564,6 +564,120 @@ main {
   color: var(--signal);
 }
 
+.hero-video-panel {
+  min-width: 0;
+}
+
+.hero-video-panel .panel-head {
+  margin: 0;
+}
+
+.hero-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+}
+
+.hero-video-options:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--radius-sm);
+  min-inline-size: 0;
+  margin: var(--radius-md) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.hero-video-options button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: var(--radius-sm) var(--radius-md);
+  color: var(--ink-900);
+  background: var(--surface-2);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-video-options button:hover,
+.hero-video-options button[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--surface-1);
+}
+
+.hero-video-options button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.hero-video-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--radius-md);
+  margin: var(--radius-md) 0 0;
+  color: var(--ink-700);
+  font-size: var(--step--1);
+}
+
+#hero-video-duration {
+  font-family: var(--font-mono);
+}
+
+.hero-video-fallback {
+  margin-bottom: 0;
+}
+
+.hero-video-facts {
+  border-top: 1px solid var(--line);
+  padding: var(--radius-md);
+  background: var(--surface-2);
+  font-size: var(--step--1);
+}
+
+.hero-video-facts h3 {
+  margin: 0 0 var(--radius-sm);
+  font-size: inherit;
+}
+
+.hero-video-facts dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 var(--radius-md);
+  margin: 0;
+}
+
+.hero-video-facts dt {
+  font-weight: 700;
+}
+
+.hero-video-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 52rem) {
+  .hero-grid.hero-grid-with-video {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 64rem) {
+  .hero-video-options:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 1fr;
+  }
+
+  .hero-video-options button {
+    padding-inline: calc(var(--radius-sm) / 2);
+  }
+}
+
 .metric-list {
   list-style: none;
   margin: 0;
