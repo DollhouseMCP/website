@@ -1,0 +1,198 @@
+{% assign rules = site.data.pricing.bundle_rules %}
+{% assign billing = site.data.pricing.billing %}
+{% assign default_team_tier = site.data.pricing.tiers | where: "id", "team" | first %}
+{% assign default_team_status = default_team_tier.status %}
+{% assign business_tier = site.data.pricing.tiers | where: 'id', 'business' | first %}
+{% assign calc_pro_tier = site.data.pricing.tiers | where: 'id', 'pro' | first %}
+{% assign calc_fallback_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
+{% if calc_pro_tier.status == 'live' %}
+  {% assign calc_fallback_tier = calc_pro_tier %}
+{% endif %}
+{% assign calc_fallback_label = calc_fallback_tier.cta_label | default: calc_pro_tier.coming_soon_cta_label %}
+{% assign calc_fallback_url = calc_fallback_tier.cta_url | default: calc_pro_tier.coming_soon_url %}
+<div
+  class="bundle-calculator"
+  data-bundle-calculator
+  data-default-interval="{{ billing.default_interval }}"
+  data-annual-badge="{{ billing.annual_interval_badge }}"
+  data-monthly-badge="{{ billing.monthly_interval_badge }}"
+  data-trial-days="{{ billing.trial_days }}"
+  data-two-discount="{{ rules.two_module_discount_percent }}"
+  data-three-annual="{{ rules.three_module_annual_per_seat }}"
+  data-three-monthly="{{ rules.three_module_monthly_per_seat }}"
+  data-three-name="{{ rules.three_module_name }}"
+  data-three-plan-key="{{ rules.three_module_plan_key }}"
+  data-business-status="{{ business_tier.status }}"
+  data-enterprise-threshold="{{ rules.enterprise_seat_threshold }}"
+  {% if calc_fallback_tier %}
+  data-signup-base="{{ site.data.pricing.signup_base_url }}"
+  data-fallback-plan="{{ calc_fallback_tier.plan_key }}"
+  {% endif %}
+  data-fallback-label="{{ calc_fallback_label }}"
+  data-fallback-url="{{ calc_fallback_url | escape }}"
+  data-sales-email="{{ site.data.pricing.sales_email }}"
+>
+  <div class="calculator-grid">
+    <div class="calculator-controls">
+      <p class="eyebrow">Bundle calculator</p>
+      <h2 id="calculator-heading">Pick only what you need, or get all three together.</h2>
+      <p class="section-subtle">
+        Start with one tool at standard pricing. Combine any two for {{ rules.two_module_discount_percent }}% off, or
+        get all three in the {{ rules.three_module_name }} for ${{ rules.three_module_annual_per_seat }} per seat a
+        month billed annually.
+      </p>
+
+      <fieldset class="calculator-fieldset">
+        <legend>1. Pick your tools</legend>
+        <div class="calculator-module-list">
+          {% for mod in site.data.products.modules %}
+            {% if mod.calculator_included %}
+              {% assign resolved_status = mod.status %}
+              {% if mod.calculator_tier_id %}
+                {% assign linked_tier = site.data.pricing.tiers | where: "id", mod.calculator_tier_id | first %}
+                {% if linked_tier %}
+                  {% assign resolved_status = linked_tier.status %}
+                {% endif %}
+              {% endif %}
+              {% assign status_meta = site.data.products.statuses[resolved_status] %}
+              <label class="calculator-option" data-calc-option>
+                <input
+                  type="checkbox"
+                  name="bundle-module"
+                  value="{{ mod.id }}"
+                  data-calc-module
+                  data-module-name="{{ mod.calculator_name | default: mod.name }}"
+                  data-plan-key="{{ mod.calculator_plan_key | default: mod.plan_key }}"
+                  data-price-annual="{{ mod.pricing.seat_annual }}"
+                  data-price-monthly="{{ mod.pricing.seat_monthly }}"
+                  data-status="{{ resolved_status }}"
+                  data-status-label="{{ status_meta.label }}"
+                  {% if mod.id == 'dollhouse-mcp' %}checked{% endif %}
+                />
+                <span class="calculator-option-main">
+                  <span class="calculator-option-title">
+                    <strong>{{ mod.calculator_name | default: mod.name }}</strong>
+                    <span class="status-badge status-{{ status_meta.tone }}">{{ status_meta.label }}</span>
+                  </span>
+                  <span class="calculator-option-desc">{{ mod.tagline }}</span>
+                </span>
+                <span
+                  class="calculator-option-price"
+                  data-price-display
+                  data-price-monthly="{{ mod.pricing.seat_monthly }}"
+                  data-price-annual="{{ mod.pricing.seat_annual }}"
+                >
+                  <strong data-price-value>${{ mod.pricing.seat_annual }}</strong><span>/seat/mo</span>
+                </span>
+              </label>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="calculator-seats">
+        <label class="calculator-seats-label" for="calculator-seat-input">2. Team size (seats)</label>
+        <div class="calculator-seats-row">
+          <input
+            class="calculator-seat-input"
+            id="calculator-seat-input"
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            value="{{ rules.default_seats }}"
+            inputmode="numeric"
+            data-calc-seats
+          />
+          <fieldset class="calculator-presets">
+            <legend class="sr-only">Quick seat counts</legend>
+            {% for preset in rules.seat_presets %}
+            <button
+              class="seat-preset{% if preset == rules.default_seats %} is-active{% endif %}"
+              type="button"
+              data-seat-preset="{{ preset }}"
+            >
+              {% if preset >= rules.enterprise_seat_threshold %}{{ preset }}+{% else %}{{ preset }}{% endif %}
+            </button>
+            {% endfor %}
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel panel-primary calculator-summary" aria-live="polite">
+      <div class="panel-head">Estimated cost</div>
+      <div class="panel-body">
+        <div class="calc-tier-banner">
+          <strong data-calc-tier-name>1 tool: standard pricing</strong>
+          <span class="status-badge status-neutral" data-calc-interval-badge>{{ billing.annual_interval_badge }}</span>
+        </div>
+
+        <div class="calc-totals">
+          <div class="calc-per-seat">
+            <span class="calc-figure" data-calc-per-seat>$20</span>
+            <span class="calc-unit">/ seat / month</span>
+          </div>
+          <p class="calc-monthly-total" data-calc-total-line>
+            $200 / month for {{ rules.default_seats }} seats ($2,400 billed annually)
+          </p>
+        </div>
+
+        <dl class="calc-breakdown">
+          <div>
+            <dt>Selected tools</dt>
+            <dd data-calc-selected-list>DollhouseMCP Team</dd>
+          </div>
+          <div>
+            <dt>Bought separately</dt>
+            <dd data-calc-subtotal>$20 / seat / mo</dd>
+          </div>
+          <div>
+            <dt>Bundle savings</dt>
+            <dd data-calc-savings>$0 / seat / mo</dd>
+          </div>
+        </dl>
+
+        <div class="callout calc-status-note" data-calc-status-note{% if default_team_status == 'live' %} hidden{% endif %}>
+          {% if default_team_status != 'live' %}
+          Includes early-access or upcoming tools: DollhouseMCP Team ({{ site.data.products.statuses[default_team_status].label }}).
+          {% endif %}
+        </div>
+
+        <div class="callout calc-enterprise-note" data-calc-enterprise-note hidden>
+          <p>
+            <strong>100+ seats selected:</strong> Volume discounts, custom contracts, and dedicated hosting plans are
+            available through our team.
+          </p>
+        </div>
+
+        <div class="calc-actions">
+          <a
+            class="button button-primary pricing-cta"
+            {% if calc_fallback_tier and default_team_status != 'coming_soon' %}
+            href="{{ site.data.pricing.signup_base_url }}?plan={{ default_team_tier.plan_key }}&amp;interval={{ billing.default_interval }}&amp;seats={{ rules.default_seats }}{% if default_team_status != 'live' %}&amp;intent=early-access{% endif %}"
+            {% else %}
+            href="{{ calc_fallback_url | escape }}"
+            {% endif %}
+            data-calc-cta
+          >
+            {% if calc_fallback_tier == nil or default_team_status == 'coming_soon' %}
+              {{ calc_fallback_label }}
+            {% elsif default_team_status == 'live' %}
+              Continue with selected plan
+            {% else %}
+              Request early access ({{ rules.default_seats }} seats)
+            {% endif %}
+          </a>
+          <p class="pricing-microcopy" data-calc-microcopy>
+            {% if calc_pro_tier.status == 'live' %}
+              Just for yourself? Start a {{ billing.trial_days }}-day free Pro trial with no credit card required.
+            {% elsif calc_fallback_tier == nil %}
+              Hosted plans are coming soon.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

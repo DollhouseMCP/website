@@ -6,13 +6,16 @@ on:
       - "**/*.html"
       - "**/*.md"
       - "_config.yml"
+      - "_data/**"
       - "_includes/**"
       - "_layouts/**"
       - "assets/**"
       - "_blog_posts/**"
+      - "tests/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
+      - ".github/scripts/check_pricing_data.py"
   push:
     branches:
       - main
@@ -20,13 +23,16 @@ on:
       - "**/*.html"
       - "**/*.md"
       - "_config.yml"
+      - "_data/**"
       - "_includes/**"
       - "_layouts/**"
       - "assets/**"
       - "_blog_posts/**"
+      - "tests/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
+      - ".github/scripts/check_pricing_data.py"
 
 permissions:
   contents: read
@@ -34,7 +40,7 @@ permissions:
 jobs:
   build:
     name: bundle exec jekyll build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       JEKYLL_ENV: production
     steps:
@@ -43,6 +49,12 @@ jobs:
 
       - name: Run workflow helper tests
         run: python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'
+
+      - name: Validate pricing and product YAML data
+        run: python3 .github/scripts/check_pricing_data.py
+
+      - name: Run pricing calculator unit tests
+        run: node --test tests/pricing-calc.test.mjs
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@3ff19f5e2baf30647122352b96108b1fbe250c64

@@ -1,0 +1,109 @@
+---
+layout: default
+title: Subprocessors
+description: Public Subprocessors Registry for the DollhouseMCP Hosted Platform operated by Dollhouse MCP Inc.
+permalink: /subprocessors/
+main_class: prose
+---
+
+<p class="eyebrow">Legal</p>
+<h1>Public Subprocessors Registry</h1>
+
+<div class="callout">
+  <p>
+    <strong>Last Updated:</strong> December 7, 2026<br>
+    <strong>Operator:</strong> Dollhouse MCP Inc., a Delaware corporation
+  </p>
+</div>
+
+<p>
+  Dollhouse MCP Inc. uses the following vetted subprocessors to operate and secure the DollhouseMCP Hosted Platform
+  (<code>mcp.dollhousemcp.com</code>). Local Open Source installations (<code>@dollhousemcp/mcp-server</code>) run on
+  your own hardware and do not use these subprocessors unless you explicitly connect to the Hosted Platform.
+</p>
+
+<h2>Active Subprocessors</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Subprocessor</th>
+      <th>Purpose</th>
+      <th>Data Categories Processed</th>
+      <th>Processing Region</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Hetzner Online GmbH / Hetzner Cloud</strong></td>
+      <td>Primary application compute, PostgreSQL database hosting, and backups</td>
+      <td>Account records, hosted portfolio content, workspace/audit metadata</td>
+      <td>United States and/or European Union</td>
+    </tr>
+    <tr>
+      <td><strong>Cloudflare, Inc.</strong></td>
+      <td>DNS, TLS edge proxy, WAF/DDoS protection, and Cloudflare Turnstile anti-bot verification on signup</td>
+      <td>IP addresses, HTTP request metadata, Turnstile verification telemetry</td>
+      <td>Global edge (US / EU)</td>
+    </tr>
+    <tr>
+      <td><strong>Stripe, Inc.</strong></td>
+      <td>Payment processing, Stripe Checkout, Customer Portal, invoicing, tax/receipt delivery, and subscription webhooks</td>
+      <td>Name, billing email, billing address, payment method (handled solely by Stripe), subscription/invoice metadata</td>
+      <td>United States / Global</td>
+    </tr>
+    <tr>
+      <td><strong>GitHub, Inc.</strong> <em>(optional &mdash; user-selected)</em></td>
+      <td>User sign-in (GitHub OAuth) and optional repository portfolio sync</td>
+      <td>GitHub user ID, username, verified email, scoped OAuth tokens (only if you choose GitHub login or connect GitHub sync)</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td><strong>Resend, Inc.</strong></td>
+      <td>Transactional email delivery (magic-link login emails and account invitations) over mandatory STARTTLS/TLS</td>
+      <td>Recipient email address and transactional email content</td>
+      <td>United States (AWS <code>us-east-1</code> default)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Optional / Planned Future Subprocessors</h2>
+<p><em>Not active on current Free Hosted or Pro plans.</em></p>
+<table>
+  <thead>
+    <tr>
+      <th>Subprocessor</th>
+      <th>Planned Purpose</th>
+      <th>Data Categories Processed</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Amazon Web Services (AWS)</strong></td>
+      <td>Planned credential vault for future MCP-AQL Hosted Adapters and optional Enterprise Dedicated hosting when elected</td>
+      <td>Connector vault metadata or dedicated enterprise workloads (only if elected)</td>
+      <td>Planned / Optional</td>
+    </tr>
+    <tr>
+      <td><strong>Zero-Data-Retention (ZDR) Supervisor Model Provider</strong> <em>(to be named prior to launch)</em></td>
+      <td>Planned clean-room LLM evaluation for optional Dollhouse AI Supervision Gateway escalations</td>
+      <td>Sanitized action metadata, policy rules, bounded trajectory summary (zero raw file bodies; zero retention; bypassed for Enterprise BYOK/VPC)</td>
+      <td>Planned (not active on Free Hosted or Pro)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Advance Notice of Subprocessor Changes</h2>
+<p>
+  We maintain this registry at <code>/subprocessors/</code> and will provide at least <strong>30 days&rsquo; advance
+  notice</strong> to customers under a Data Processing Addendum before authorizing a new subprocessor for Customer
+  Personal Data. Questions? Contact <a href="mailto:privacy@dollhousemcp.com">privacy@dollhousemcp.com</a>.
+</p>
+
+<div class="callout">
+  <p>
+    Related resources: <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>,
+    <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>, and
+    <a href="{{ '/security/' | relative_url }}">Security</a>.
+  </p>
+</div>

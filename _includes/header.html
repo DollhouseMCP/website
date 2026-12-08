@@ -1,3 +1,4 @@
+{% assign nav_live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
 <header class="site-header">
   <a class="brand" href="{{ '/' | relative_url }}">
     <img class="brand-logo" src="{{ '/assets/images/dollhouse-org-orange-chimney.svg' | relative_url }}" alt="DollhouseMCP logo" />
@@ -19,13 +20,41 @@
 
   <nav class="site-nav" id="site-nav" aria-label="Primary">
     <a href="{{ '/' | relative_url }}">Home</a>
+    {% if site.data.products.modules %}
+    <details class="nav-ecosystem nav-products" data-nav-dropdown>
+      <summary>Products</summary>
+      <div class="ecosystem-menu products-menu">
+        {% for mod in site.data.products.modules %}
+          {% if mod.show_in_nav %}
+            {% assign mod_status = site.data.products.statuses[mod.status] %}
+            <a href="{{ mod.nav_url | relative_url }}">
+              <span class="products-menu-row">
+                <strong>{{ mod.short_name | default: mod.name }}</strong>
+                <span class="status-badge status-{{ mod_status.tone }}">{{ mod_status.label }}</span>
+              </span>
+              <span class="products-menu-tagline">{{ mod.tagline }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+    <a href="{{ '/pricing/' | relative_url }}">Pricing</a>
     <a href="{{ '/blog/' | relative_url }}">Blog</a>
     <a href="{{ '/security/' | relative_url }}">Security</a>
-    <a href="{{ '/about.html' | relative_url }}">About</a>
     <a href="{{ '/licensing.html' | relative_url }}">Licensing</a>
+    <a href="{{ '/about.html' | relative_url }}">About</a>
     <a class="nav-key-link" href="https://dollhouseresearch.com/">Dollhouse Research</a>
     <a class="nav-key-link" href="https://github.com/DollhouseMCP/mcp-server">GitHub</a>
     <a class="nav-key-link" href="https://www.npmjs.com/package/@dollhousemcp/mcp-server">NPM</a>
     <a class="nav-key-link" href="https://collection.dollhousemcp.com/">Collection</a>
+    <span class="nav-auth-group">
+      {% if nav_live_tier %}
+        <a class="nav-auth-link" href="{{ site.data.pricing.console_url }}">Sign in</a>
+        <a class="nav-cta-link" href="{{ site.data.pricing.signup_base_url }}">Get started</a>
+      {% else %}
+        <a class="nav-cta-link" href="{{ '/pricing/#hosted-plans' | relative_url }}">Hosted plans coming soon</a>
+      {% endif %}
+    </span>
   </nav>
 </header>
