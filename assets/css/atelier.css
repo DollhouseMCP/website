@@ -1709,6 +1709,10 @@ th {
     left: var(--gutter);
     right: var(--gutter);
     top: calc(100% + 0.35rem);
+    max-height: calc(100vh - 100% - 0.7rem);
+    max-height: calc(100dvh - 100% - 0.7rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     padding: 0.5rem;
@@ -1838,7 +1842,12 @@ th {
 }
 
 .products-menu {
+  /* Keep the panel above the divider painted by .site-header::after. */
+  z-index: 1;
   min-width: 19rem;
+  border-color: var(--line);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-card);
 }
 
 .products-menu a {
