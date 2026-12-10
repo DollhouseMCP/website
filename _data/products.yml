@@ -34,14 +34,14 @@ modules:
     category: "Core platform"
     tagline: "Hosted portfolio sync, multi-device access, Gatekeeper permissions, and team collaboration."
     description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with hosted sync, version history, and organization policy controls."
-    status: coming_soon
+    status: live
     show_in_nav: true
     nav_url: "/pricing/#hosted-plans"
     cta_label: "Start free 30-day Pro trial"
     cta_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual"
     plan_key: "pro"
     early_access_cta_label: "Request platform early access"
-    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual&intent=early-access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join platform waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Platform%20Updates"
     docs_url: "/building-blocks.html"

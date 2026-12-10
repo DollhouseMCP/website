@@ -10,6 +10,15 @@ permalink: /pricing/
 {% assign platform_modules = site.data.products.modules | where: 'calculator_included', true %}
 {% assign pro_tier = site.data.pricing.tiers | where: 'id', 'pro' | first %}
 {% assign live_tier = site.data.pricing.tiers | where: 'status', 'live' | first %}
+{% assign has_live_module = false %}
+{% for _mod in platform_modules %}
+  {% assign _m_resolved = _mod.status %}
+  {% if _mod.calculator_tier_id %}
+    {% assign _m_tier = site.data.pricing.tiers | where: 'id', _mod.calculator_tier_id | first %}
+    {% if _m_tier %}{% assign _m_resolved = _m_tier.status %}{% endif %}
+  {% endif %}
+  {% if _m_resolved == 'live' %}{% assign has_live_module = true %}{% endif %}
+{% endfor %}
 {% assign hero_tier = live_tier %}
 {% assign hero_label = hero_tier.cta_label %}
 {% if pro_tier.status == 'live' %}
@@ -163,7 +172,7 @@ permalink: /pricing/
       <p class="eyebrow">Platform add-ons</p>
       <h2 class="section-heading" id="modules-heading">Add extra tools as your team grows</h2>
       <p class="section-subtle">
-        {% if live_tier %}
+        {% if has_live_module %}
           Buy any available tool on its own, or check the badges for upcoming releases.
         {% else %}
           Hosted add-ons are coming soon.
