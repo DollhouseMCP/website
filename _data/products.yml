@@ -34,7 +34,7 @@ modules:
     category: "Core platform"
     tagline: "Hosted portfolio sync, multi-device access, Gatekeeper permissions, and team collaboration."
     description: "Manage personas, skills, templates, agents, memories, and ensembles across every MCP client with hosted sync, version history, and organization policy controls."
-    status: coming_soon
+    status: live
     show_in_nav: true
     nav_url: "/pricing/#hosted-plans"
     cta_label: "Start free 30-day Pro trial"
