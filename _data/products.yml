@@ -41,7 +41,7 @@ modules:
     cta_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual"
     plan_key: "pro"
     early_access_cta_label: "Request platform early access"
-    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual&intent=early-access"
+    early_access_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join platform waitlist"
     coming_soon_url: "mailto:contact@dollhousemcp.com?subject=DollhouseMCP%20Platform%20Updates"
     docs_url: "/building-blocks.html"
