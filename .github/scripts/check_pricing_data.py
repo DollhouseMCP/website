@@ -2,7 +2,6 @@
 """Validate _data/products.yml, _data/pricing.yml, CSS token hygiene, and public safety."""
 
 import argparse
-from collections import Counter
 from html.parser import HTMLParser
 import json
 import pathlib
@@ -248,7 +247,7 @@ class _PricingWaitlistParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.forms: list[tuple[str | None, str | None]] = []
-        self.options: list[str | None] = []
+        self.options: list[str] = []
         self.in_product_select = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -260,7 +259,7 @@ class _PricingWaitlistParser(HTMLParser):
         elif tag == "option" and self.in_product_select:
             value = attributes.get("value")
             if value != "":
-                self.options.append(value)
+                self.options.append(value or "")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "select":
@@ -290,9 +289,9 @@ def active_waitlist_keys(items: list[dict], errors: list[str]) -> set[str]:
 
 
 def check_waitlist(
-    items: list[dict], rendered_pricing: pathlib.Path | None, errors: list[str]
+    items: list[dict], check_built_site: bool, errors: list[str]
 ) -> None:
-    active_keys = active_waitlist_keys(items, errors)
+    expected = sorted(active_waitlist_keys(items, errors))
     worker_json = subprocess.check_output(
         [
             "node", "--input-type=module", "-e",
@@ -303,19 +302,19 @@ def check_waitlist(
         text=True,
     )
     worker = json.loads(worker_json)
-    expected = Counter(active_keys)
-    if Counter(worker["waitlistProducts"]) != expected:
-        errors.append(f"Worker waitlist products must match active YAML keys: {sorted(active_keys)}")
-    if rendered_pricing is not None:
+    if sorted(worker["waitlistProducts"]) != expected:
+        errors.append(f"Worker waitlist products must match active YAML keys: {expected}")
+    if check_built_site:
         page = _PricingWaitlistParser()
+        rendered_pricing = ROOT / "_site/pricing/index.html"
         page.feed(rendered_pricing.read_text(encoding="utf-8"))
-        if Counter(page.options) != expected:
-            errors.append(f"Rendered waitlist options must match active YAML keys: {sorted(active_keys)}")
+        if sorted(page.options) != expected:
+            errors.append(f"Rendered waitlist options must match active YAML keys: {expected}")
         if page.forms != [("post", worker["waitlistPath"])]:
             errors.append("Rendered waitlist form must post to the Worker route")
 
 
-def check_data_consistency(errors: list[str], rendered_pricing: pathlib.Path | None) -> None:
+def check_data_consistency(errors: list[str], check_built_site: bool) -> None:
     products = load_yaml(ROOT / "_data/products.yml")
     pricing = load_yaml(ROOT / "_data/pricing.yml")
 
@@ -329,7 +328,7 @@ def check_data_consistency(errors: list[str], rendered_pricing: pathlib.Path | N
         products, valid_statuses, tiers_by_id, errors
     )
     check_bundle_math(pricing, tiers_by_id, calc_annual_sum, calc_monthly_sum, errors)
-    check_waitlist(pricing.get("tiers", []) + products.get("modules", []), rendered_pricing, errors)
+    check_waitlist(pricing.get("tiers", []) + products.get("modules", []), check_built_site, errors)
 
 
 def check_css_tokens(errors: list[str]) -> None:
@@ -512,10 +511,10 @@ def check_inline_hygiene(errors: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rendered-pricing", type=pathlib.Path, help="built pricing HTML to validate")
+    parser.add_argument("--check-built-site", action="store_true", help="also validate built pricing HTML")
     args = parser.parse_args()
     errors: list[str] = []
-    check_data_consistency(errors, args.rendered_pricing)
+    check_data_consistency(errors, args.check_built_site)
     check_css_tokens(errors)
     check_csp_strict(errors)
     check_inline_hygiene(errors)

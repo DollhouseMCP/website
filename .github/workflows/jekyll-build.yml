@@ -70,7 +70,7 @@ jobs:
         run: bundle exec jekyll build --trace
 
       - name: Validate pricing data and rendered waitlist
-        run: python3 .github/scripts/check_pricing_data.py --rendered-pricing _site/pricing/index.html
+        run: python3 .github/scripts/check_pricing_data.py --check-built-site
 
       - name: Verify built site output
         run: |
