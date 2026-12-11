@@ -2,15 +2,24 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import worker from "../_waitlist/worker.mjs";
+import worker, { waitlistProducts } from "../_waitlist/worker.mjs";
 
 const origin = "https://dollhousemcp.com";
 const endpoint = `${origin}/api/pricing/waitlist`;
 const sample = "test@example.test";
 function request(fields = { product: "team", email: sample }, headers = {}, path = endpoint) {
+  const requestHeaders = new Headers({
+    Origin: origin,
+    Accept: "application/json",
+    "CF-Connecting-IP": "192.0.2.1",
+  });
+  for (const [name, value] of Object.entries(headers)) {
+    if (value === null) requestHeaders.delete(name);
+    else requestHeaders.set(name, value);
+  }
   return new Request(path, {
     method: "POST",
-    headers: { Origin: origin, Accept: "application/json", "CF-Connecting-IP": "192.0.2.1", ...headers },
+    headers: requestHeaders,
     body: new URLSearchParams(fields),
   });
 }
@@ -47,6 +56,51 @@ test("stores an interest once per email and product, including case-insensitive 
   }
   assert.equal(count(), 4);
   assert.equal(db.prepare("SELECT email FROM pricing_waitlist WHERE product = 'team'").get().email, sample);
+});
+
+test("accepts every configured waitlist option and rejects unlisted products", async (t) => {
+  const { env, count } = fixture(t);
+  for (const product of waitlistProducts) {
+    const response = await worker.fetch(request({ product, email: sample }), env);
+    assert.equal(response.status, 200, product);
+  }
+  for (const product of ["free", "pro", "dollhouse-mcp", "enterprise"]) {
+    const response = await worker.fetch(request({ product, email: sample }), env);
+    assert.equal(response.status, 400, product);
+  }
+  assert.equal(count(), waitlistProducts.length);
+});
+
+test("negotiates JSON with a mixed-case Accept value and multiple media types", async (t) => {
+  const { env } = fixture(t);
+  const response = await worker.fetch(request(undefined, { Accept: "Application/JSON, */*" }), env);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /^application\/json\b/);
+  assert.equal((await response.json()).joined, true);
+});
+
+test("uses same-origin fallbacks only when Origin is absent", async (t) => {
+  const { env, count } = fixture(t);
+  for (const headers of [
+    { Origin: null, "Sec-Fetch-Site": "same-origin" },
+    { Origin: null, Referer: `${origin}/pricing/?plan=team` },
+  ]) {
+    assert.equal((await worker.fetch(request(undefined, headers), env)).status, 200);
+  }
+  for (const headers of [
+    { Origin: null },
+    { Origin: null, "Sec-Fetch-Site": "same-site" },
+    { Origin: null, Referer: "not a URL" },
+    { Origin: null, Referer: `${origin}.example/pricing/` },
+    { Origin: null, Referer: "http://dollhousemcp.com/pricing/" },
+    { Origin: null, Referer: "https://dollhousemcp.com:8443/pricing/" },
+    { Origin: "null", "Sec-Fetch-Site": "same-origin" },
+    { Origin: "", Referer: `${origin}/pricing/` },
+    { Origin: "https://other.example", "Sec-Fetch-Site": "same-origin", Referer: `${origin}/pricing/` },
+  ]) {
+    assert.equal((await worker.fetch(request(undefined, headers), env)).status, 403, JSON.stringify(headers));
+  }
+  assert.equal(count(), 1);
 });
 
 test("rejects invalid origin, method, host, route, body, product, email, and bot trap", async (t) => {

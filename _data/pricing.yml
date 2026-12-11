@@ -40,7 +40,7 @@ tiers:
     early_access_cta_label: "Request Free Hosted access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=free&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=free#pricing-waitlist"
     waitlist_key: "free"
     microcopy: "No credit card required. Export your portfolio anytime."
     storage:
@@ -72,7 +72,7 @@ tiers:
     early_access_cta_label: "Request Pro early access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join Pro waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=pro#pricing-waitlist"
     waitlist_key: "pro"
     microcopy: "No credit card required for your 30-day trial."
     storage:
@@ -103,7 +103,7 @@ tiers:
     early_access_cta_label: "Request Team early access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=team&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join Team waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=team#pricing-waitlist"
     waitlist_key: "team"
     microcopy: "Combine with Supervision Gateway or MCP-AQL Adapters below."
     storage:
@@ -136,7 +136,7 @@ tiers:
     early_access_cta_label: "Request Business Bundle early access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=business-bundle&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join Business Bundle waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=business#pricing-waitlist"
     waitlist_key: "business"
     microcopy: "Includes all three tools on one bill as each rolls out."
     storage:

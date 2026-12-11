@@ -3,19 +3,32 @@
   const form = document.querySelector("[data-pricing-waitlist]");
   if (!form) return;
   const { product, email } = form.elements;
+  const section = document.getElementById("pricing-waitlist");
   const button = form.querySelector('button[type="submit"]');
   const status = form.querySelector("[data-waitlist-status]");
   let pending = false;
 
+  function selectProduct(key) {
+    if (!key || !Array.from(product.options).some((option) => option.value === key)) return false;
+    product.value = key;
+    return true;
+  }
+
+  selectProduct(new URLSearchParams(window.location.search).get("plan"));
+
   document.querySelectorAll("[data-waitlist-key]").forEach((link) => {
     link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || pending) return;
-      const key = link.dataset.waitlistKey;
-      if (!Array.from(product.options).some((option) => option.value === key)) return;
-      product.value = key;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (pending) {
+        event.preventDefault();
+        return;
+      }
+      if (!selectProduct(link.dataset.waitlistKey)) return;
+      event.preventDefault();
+      window.history.replaceState(window.history.state, "", link.href);
       status.textContent = "";
-      // Keep the real fragment URL so opening a new tab and no-script both work.
-      setTimeout(() => email.focus({ preventScroll: true }), 0);
+      section.scrollIntoView();
+      email.focus({ preventScroll: true });
     });
   });
 
@@ -52,7 +65,6 @@
       product.disabled = false;
       button.disabled = false;
       pending = false;
-      status.focus();
     }
   });
 })();

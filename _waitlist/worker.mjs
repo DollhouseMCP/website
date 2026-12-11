@@ -1,6 +1,6 @@
-const path = "/api/pricing/waitlist";
-const products = new Set(["free", "pro", "team", "business", "dollhouse-mcp",
-  "supervision-gateway", "mcp-aql-adapters"]);
+export const waitlistPath = "/api/pricing/waitlist";
+export const waitlistProducts = Object.freeze(["team", "business", "supervision-gateway", "mcp-aql-adapters"]);
+const products = new Set(waitlistProducts);
 const maxBody = 4096;
 const retentionSeconds = 365 * 24 * 60 * 60;
 
@@ -30,7 +30,7 @@ function reply(request, status, message) {
   const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
   if (status === 405) headers.Allow = "POST";
   if (status === 429) headers["Retry-After"] = "60";
-  if (request.headers.get("accept") === "application/json") {
+  if (request.headers.get("accept")?.toLowerCase().includes("application/json")) {
     return Response.json({ joined: status === 200, message }, { status, headers });
   }
   // Only fixed strings are rendered; never reflect submission data.
@@ -44,16 +44,24 @@ function reply(request, status, message) {
   );
 }
 
+function isSameOrigin(request, siteOrigin) {
+  const origin = request.headers.get("origin");
+  if (origin !== null) return origin === siteOrigin;
+  if (request.headers.get("sec-fetch-site") === "same-origin") return true;
+  const referer = request.headers.get("referer");
+  return referer !== null && URL.canParse(referer) && new URL(referer).origin === siteOrigin;
+}
+
 export default {
   async fetch(request, env) {
     const send = (status, message) => reply(request, status, message);
     const url = new URL(request.url);
-    if (url.pathname !== path || url.origin !== env.SITE_ORIGIN) return send(404, "Not found.");
+    if (url.pathname !== waitlistPath || url.origin !== env.SITE_ORIGIN) return send(404, "Not found.");
     if (request.method !== "POST") return send(405, "Use the pricing page to join.");
     if (env.INTAKE_ENABLED !== "true" || !env.WAITLIST_DB || !env.WAITLIST_RATE_LIMITER) {
       return send(503, "The waitlist is temporarily unavailable.");
     }
-    if (request.headers.get("origin") !== env.SITE_ORIGIN) return send(403, "Use the pricing page to join.");
+    if (!isSameOrigin(request, env.SITE_ORIGIN)) return send(403, "Use the pricing page to join.");
     if (request.headers.get("content-type")?.split(";")[0].trim() !== "application/x-www-form-urlencoded") {
       return send(415, "Use the pricing page to join.");
     }
@@ -63,7 +71,7 @@ export default {
       const limit = await env.WAITLIST_RATE_LIMITER.limit({ key: ip });
       if (!limit.success) return send(429, "Too many requests. Try again later.");
       const fields = await readFields(request).catch(() => null);
-      if (!fields || fields.getAll("product").length !== 1 || fields.getAll("email").length !== 1 ||
+      if (fields?.getAll("product").length !== 1 || fields.getAll("email").length !== 1 ||
           fields.getAll("website").length > 1 || fields.get("website")) {
         return send(400, "Please check your request.");
       }

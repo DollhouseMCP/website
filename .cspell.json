@@ -55,6 +55,7 @@
     "tmpfs",
     "untracked",
     "visidelta",
+    "waitlist",
     "wcag",
     "wayback",
     "zoomable",

@@ -44,7 +44,6 @@ modules:
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=pro&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join platform waitlist"
     coming_soon_url: "/pricing/#pricing-waitlist"
-    waitlist_key: "dollhouse-mcp"
     docs_url: "/building-blocks.html"
     calculator_included: true
     calculator_name: "DollhouseMCP Team"
@@ -77,7 +76,7 @@ modules:
     early_access_cta_label: "Request early access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=supervision-gateway&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=supervision-gateway#pricing-waitlist"
     waitlist_key: "supervision-gateway"
     docs_url: "/agent-runtime.html"
     calculator_included: true
@@ -110,7 +109,7 @@ modules:
     early_access_cta_label: "Request early access"
     early_access_url: "https://mcp.dollhousemcp.com/signup?plan=mcp-aql-adapters&interval=annual&intent=early-access"
     coming_soon_cta_label: "Join waitlist"
-    coming_soon_url: "/pricing/#pricing-waitlist"
+    coming_soon_url: "/pricing/?plan=mcp-aql-adapters#pricing-waitlist"
     waitlist_key: "mcp-aql-adapters"
     docs_url: "/mcp-aql.html"
     calculator_included: true

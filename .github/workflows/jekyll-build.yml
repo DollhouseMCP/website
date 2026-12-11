@@ -52,9 +52,6 @@ jobs:
       - name: Run workflow helper tests
         run: python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'
 
-      - name: Validate pricing and product YAML data
-        run: python3 .github/scripts/check_pricing_data.py
-
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -71,6 +68,9 @@ jobs:
 
       - name: Build site
         run: bundle exec jekyll build --trace
+
+      - name: Validate pricing data and rendered waitlist
+        run: python3 .github/scripts/check_pricing_data.py --rendered-pricing _site/pricing/index.html
 
       - name: Verify built site output
         run: |
