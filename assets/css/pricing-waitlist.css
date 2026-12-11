@@ -1,0 +1,26 @@
+/* On-page pricing waitlist */
+#pricing-waitlist {
+  scroll-margin-top: 6rem;
+}
+
+.pricing-waitlist-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 32rem;
+}
+
+.pricing-waitlist-form input,
+.pricing-waitlist-form select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-strong);
+  color: var(--ink-950);
+  font: inherit;
+}
+
+.pricing-waitlist-form button {
+  justify-self: start;
+}

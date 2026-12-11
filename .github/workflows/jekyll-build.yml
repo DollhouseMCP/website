@@ -12,6 +12,7 @@ on:
       - "assets/**"
       - "_blog_posts/**"
       - "tests/**"
+      - "_waitlist/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
@@ -29,6 +30,7 @@ on:
       - "assets/**"
       - "_blog_posts/**"
       - "tests/**"
+      - "_waitlist/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
@@ -53,8 +55,13 @@ jobs:
       - name: Validate pricing and product YAML data
         run: python3 .github/scripts/check_pricing_data.py
 
-      - name: Run pricing calculator unit tests
-        run: node --test tests/pricing-calc.test.mjs
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+
+      - name: Run pricing and waitlist tests
+        run: node --test tests/pricing-calc.test.mjs tests/pricing-waitlist.test.mjs
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@3ff19f5e2baf30647122352b96108b1fbe250c64

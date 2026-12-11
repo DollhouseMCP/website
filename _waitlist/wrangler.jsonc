@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "dollhouse-pricing-waitlist",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "SITE_ORIGIN": "https://dollhousemcp.com", "INTAKE_ENABLED": "false" },
+  "d1_databases": [{
+    "binding": "WAITLIST_DB",
+    "database_name": "dollhouse-pricing-waitlist",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }],
+  "ratelimits": [{
+    "name": "WAITLIST_RATE_LIMITER",
+    "namespace_id": "20261211",
+    "simple": { "limit": 5, "period": 60 }
+  }],
+  "triggers": { "crons": ["17 4 * * *"] }
+}

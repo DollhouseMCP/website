@@ -1,0 +1,31 @@
+<section class="showcase showcase-slab" id="pricing-waitlist" aria-labelledby="pricing-waitlist-heading">
+  <div class="section-wrap">
+    <h2 class="section-heading" id="pricing-waitlist-heading">Join the waitlist</h2>
+    <p>Get an email when the plan or add-on you choose becomes available.</p>
+    <form class="pricing-waitlist-form" action="{{ '/api/pricing/waitlist' | relative_url }}" method="post" data-pricing-waitlist>
+      <label for="waitlist-product">Plan or add-on</label>
+      <select id="waitlist-product" name="product" required>
+        <option value="">Choose a plan or add-on</option>
+        {% for tier in site.data.pricing.tiers %}
+          {% if tier.status == 'coming_soon' and tier.waitlist_key %}
+          <option value="{{ tier.waitlist_key | escape }}">{{ tier.name | escape }}</option>
+          {% endif %}
+        {% endfor %}
+        {% for mod in site.data.products.modules %}
+          {% if mod.status == 'coming_soon' and mod.waitlist_key and mod.calculator_tier_id == nil %}
+          <option value="{{ mod.waitlist_key | escape }}">{{ mod.name | escape }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+      <label for="waitlist-email">Email address</label>
+      <input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <div hidden>
+        <label for="waitlist-website">Leave this blank</label>
+        <input id="waitlist-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p id="waitlist-privacy">We’ll use your email for launch updates for your selection. <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></p>
+      <button class="button button-primary" type="submit" aria-describedby="waitlist-privacy">Join waitlist</button>
+      <p data-waitlist-status role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</section>
