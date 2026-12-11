@@ -48,6 +48,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - tests
+  - _waitlist
 
 # Include specific files
 include:

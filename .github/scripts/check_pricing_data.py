@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate _data/products.yml, _data/pricing.yml, CSS token hygiene, and public safety."""
 
+import argparse
 from html.parser import HTMLParser
 import json
 import pathlib
@@ -18,6 +19,7 @@ PRICING_CHOOSER_TEMPLATES = (
     "_includes/compare-local-hosted.html",
     "_includes/module-slot.html",
     "_includes/pricing-tier.html",
+    "_includes/pricing-waitlist.html",
     "_includes/status-cta.html",
     "_includes/header.html",
     "_includes/footer.html",
@@ -26,6 +28,7 @@ PRICING_CHOOSER_TEMPLATES = (
 PRICING_CHOOSER_SCRIPTS = (
     "assets/js/pricing-calc.js",
     "assets/js/pricing-chooser.js",
+    "assets/js/pricing-waitlist.js",
 )
 
 FORBIDDEN_JS_PATTERNS = (
@@ -240,7 +243,78 @@ def check_bundle_math(
         )
 
 
-def check_data_consistency(errors: list[str]) -> None:
+class _PricingWaitlistParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.forms: list[tuple[str | None, str | None]] = []
+        self.options: list[str] = []
+        self.in_product_select = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "form" and "data-pricing-waitlist" in attributes:
+            self.forms.append((attributes.get("method"), attributes.get("action")))
+        elif tag == "select" and attributes.get("id") == "waitlist-product":
+            self.in_product_select = True
+        elif tag == "option" and self.in_product_select:
+            value = attributes.get("value")
+            if value != "":
+                self.options.append(value or "")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "select":
+            self.in_product_select = False
+
+
+def active_waitlist_keys(items: list[dict], errors: list[str]) -> set[str]:
+    keys: set[str] = set()
+    active_keys: set[str] = set()
+    for item in items:
+        if "waitlist_key" not in item:
+            continue
+        key = item["waitlist_key"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            errors.append(f"Waitlist item {item.get('id')}: invalid key {key!r}")
+            continue
+        if key in keys:
+            errors.append(f"Duplicate waitlist key: {key}")
+        keys.add(key)
+        if item.get("calculator_tier_id"):
+            errors.append(f"Waitlist item {key}: use the linked tier's waitlist key")
+        if item.get("coming_soon_url") != f"/pricing/?plan={key}#pricing-waitlist":
+            errors.append(f"Waitlist item {key}: CTA URL must preselect that key")
+        if item.get("status") == "coming_soon":
+            active_keys.add(key)
+    return active_keys
+
+
+def check_waitlist(
+    items: list[dict], check_built_site: bool, errors: list[str]
+) -> None:
+    expected = sorted(active_waitlist_keys(items, errors))
+    worker_json = subprocess.check_output(
+        [
+            "node", "--input-type=module", "-e",
+            "import {waitlistPath, waitlistProducts} from './_waitlist/worker.mjs';"
+            "console.log(JSON.stringify({waitlistPath, waitlistProducts}));",
+        ],
+        cwd=ROOT,
+        text=True,
+    )
+    worker = json.loads(worker_json)
+    if sorted(worker["waitlistProducts"]) != expected:
+        errors.append(f"Worker waitlist products must match active YAML keys: {expected}")
+    if check_built_site:
+        page = _PricingWaitlistParser()
+        rendered_pricing = ROOT / "_site/pricing/index.html"
+        page.feed(rendered_pricing.read_text(encoding="utf-8"))
+        if sorted(page.options) != expected:
+            errors.append(f"Rendered waitlist options must match active YAML keys: {expected}")
+        if page.forms != [("post", worker["waitlistPath"])]:
+            errors.append("Rendered waitlist form must post to the Worker route")
+
+
+def check_data_consistency(errors: list[str], check_built_site: bool) -> None:
     products = load_yaml(ROOT / "_data/products.yml")
     pricing = load_yaml(ROOT / "_data/pricing.yml")
 
@@ -254,6 +328,7 @@ def check_data_consistency(errors: list[str]) -> None:
         products, valid_statuses, tiers_by_id, errors
     )
     check_bundle_math(pricing, tiers_by_id, calc_annual_sum, calc_monthly_sum, errors)
+    check_waitlist(pricing.get("tiers", []) + products.get("modules", []), check_built_site, errors)
 
 
 def check_css_tokens(errors: list[str]) -> None:
@@ -435,8 +510,11 @@ def check_inline_hygiene(errors: list[str]) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-built-site", action="store_true", help="also validate built pricing HTML")
+    args = parser.parse_args()
     errors: list[str] = []
-    check_data_consistency(errors)
+    check_data_consistency(errors, args.check_built_site)
     check_css_tokens(errors)
     check_csp_strict(errors)
     check_inline_hygiene(errors)
@@ -448,7 +526,7 @@ def main() -> int:
         return 1
 
     print(
-        "All pricing YAML, bundle math, CSS token, CSP, and inline-hygiene checks passed."
+        "All pricing YAML, waitlist, bundle math, CSS token, CSP, and inline-hygiene checks passed."
     )
     return 0
 

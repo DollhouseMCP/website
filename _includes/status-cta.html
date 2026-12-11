@@ -24,7 +24,8 @@
 
 <a
   class="button {% if is_primary %}button-primary{% else %}button-secondary{% endif %}{% if extra_class != '' %} {{ extra_class }}{% endif %}"
-  href="{{ resolved_cta_url | escape }}"
+  href="{% if item.status == 'coming_soon' and item.waitlist_key %}{{ resolved_cta_url | relative_url | escape }}{% else %}{{ resolved_cta_url | escape }}{% endif %}"
+  {% if item.status == 'coming_soon' and item.waitlist_key %}data-waitlist-key="{{ item.waitlist_key | escape }}"{% endif %}
   {% if is_custom != true and item.status != 'coming_soon' and item.plan_key %}
   data-signup-link
   data-signup-base="{{ site.data.pricing.signup_base_url }}"

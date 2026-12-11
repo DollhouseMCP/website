@@ -20,6 +20,9 @@ exclude = [
   # Internal correctness is still fully checked: lychee resolves
   # root-relative links against the local _site build (--root-dir _site).
   "^https?://(www\\.)?dollhousemcp\\.com(/.*)?$",
+  # The pricing form POSTs to the Worker. The pricing validator checks this
+  # action against the Worker route because Jekyll does not emit a static file.
+  "^file:///.*/_site/api/pricing/waitlist$",
   # TODO(DollhouseMCP/mcp-server#3377): Remove this narrow exclusion once the
   # Phase 1 hosted console and signup routes are live on mcp.dollhousemcp.com.
   "^https?://mcp\\.dollhousemcp\\.com/(console|signup)(\\?.*)?$",

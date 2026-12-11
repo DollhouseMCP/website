@@ -12,6 +12,7 @@ on:
       - "assets/**"
       - "_blog_posts/**"
       - "tests/**"
+      - "_waitlist/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
@@ -29,6 +30,7 @@ on:
       - "assets/**"
       - "_blog_posts/**"
       - "tests/**"
+      - "_waitlist/**"
       - "Gemfile"
       - "Gemfile.lock"
       - ".github/workflows/jekyll-build.yml"
@@ -50,11 +52,13 @@ jobs:
       - name: Run workflow helper tests
         run: python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'
 
-      - name: Validate pricing and product YAML data
-        run: python3 .github/scripts/check_pricing_data.py
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
 
-      - name: Run pricing calculator unit tests
-        run: node --test tests/pricing-calc.test.mjs
+      - name: Run pricing and waitlist tests
+        run: node --test tests/pricing-calc.test.mjs tests/pricing-waitlist.test.mjs
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@3ff19f5e2baf30647122352b96108b1fbe250c64
@@ -64,6 +68,9 @@ jobs:
 
       - name: Build site
         run: bundle exec jekyll build --trace
+
+      - name: Validate pricing data and rendered waitlist
+        run: python3 .github/scripts/check_pricing_data.py --check-built-site
 
       - name: Verify built site output
         run: |

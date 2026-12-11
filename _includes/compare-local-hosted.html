@@ -105,7 +105,7 @@
             {% if chooser_live_tier %}
               {% include status-cta.html item=chooser_tier primary=true live_label=chooser_label %}
             {% else %}
-              <a class="button button-primary" href="{{ chooser_pro.coming_soon_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
+              <a class="button button-primary" href="{{ chooser_pro.coming_soon_url | relative_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
             {% endif %}
             {% if chooser_free.status == 'live' and chooser_tier.id != chooser_free.id %}
               {% include status-cta.html item=chooser_free %}
@@ -170,7 +170,7 @@
               {% if chooser_live_tier %}
                 <a href="{{ chooser_tier.cta_url | escape }}">{{ chooser_label }}</a>
               {% else %}
-                <a href="{{ chooser_pro.coming_soon_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
+                <a href="{{ chooser_pro.coming_soon_url | relative_url | escape }}">{{ chooser_pro.coming_soon_cta_label }}</a>
               {% endif %}
               or compare tiers on the <a href="{{ '/pricing/' | relative_url }}">Pricing page</a>.
             </li>

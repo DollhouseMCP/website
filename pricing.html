@@ -39,7 +39,7 @@ permalink: /pricing/
         {% if live_tier %}
           {% include status-cta.html item=hero_tier primary=true live_label=hero_label %}
         {% else %}
-          <a class="button button-primary" href="{{ pro_tier.coming_soon_url | escape }}">{{ pro_tier.coming_soon_cta_label }}</a>
+          {% include status-cta.html item=pro_tier primary=true %}
         {% endif %}
         <a class="button button-secondary" href="{{ '/#choose-your-path' | relative_url }}">
           Compare Local vs. Hosted
@@ -195,6 +195,8 @@ permalink: /pricing/
     {% include bundle-calculator.html %}
   </div>
 </section>
+
+{% include pricing-waitlist.html %}
 
 <section class="showcase showcase-slab" id="guarantees" aria-labelledby="guarantees-heading">
   <div class="section-wrap">
